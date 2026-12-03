@@ -42,7 +42,7 @@ export function WrongAnswerReview({
         <SpeakButton text={pl} size="sm" variant="tinted" />
         <SlowButton text={pl} size="sm" variant="tinted" />
         <Text variant="small" selectable>
-          <Text tone="polish" weight="bold">
+          <Text tone="french" weight="bold">
             {pl}
           </Text>{" "}
           — {meaning}
@@ -60,7 +60,7 @@ export function WrongAnswerReview({
             <Inline key={example.pl} gap={2} align="top">
               <SpeakButton text={example.pl} size="sm" />
               <Stack gap={1}>
-                <Text variant="small" tone="polish" selectable>
+                <Text variant="small" tone="french" selectable>
                   {example.pl}
                 </Text>
                 <Text variant="caption" tone="dim" selectable>

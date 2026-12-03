@@ -34,7 +34,7 @@ scripts/check-design.mjs   enforces the mechanical rules; runs in `bun run build
 7. **Explanations hide behind ⓘ.** Screens stay short; `info` on `Screen` or
    `Section` opens the detail in a sheet.
 8. **French is the content.** French words and sentences are `selectable`;
-   the sentence to remember is set in `tone="polish"`; English is `dim`.
+   the sentence to remember is set in `tone="french"`; English is `dim`.
 
 ## Tokens
 

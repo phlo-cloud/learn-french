@@ -178,7 +178,7 @@ pub fn validate(keys: &[String]) -> Result<Vec<&'static Tag>> {
     }
     if !unknown.is_empty() {
         return Err(Error::msg(format!(
-            "Unknown grammar tags: {}. Use only keys from the list (e.g. \"w-locative\", \"accusative\", \"past\").",
+            "Unknown grammar tags: {}. Use only keys from the list (e.g. \"partitive-article\", \"passe-compose-avoir\", \"present\").",
             unknown.join(", ")
         )));
     }

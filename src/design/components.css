@@ -14,6 +14,18 @@
   position: relative;
   top: var(--app-offset-top, 0px);
 }
+.app::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--tricolore);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: var(--z-raised);
+}
 .app:not(.app-tabs) {
   --nav-height: 0px;
 }
@@ -322,7 +334,8 @@
   transition-duration: var(--duration-fast);
 }
 
-/* The one gradient surface: the top thing on a screen that matters most. */
+/* The one gradient surface: the top thing on a screen that matters most,
+   crowned with a crisp French tricolore ribbon. */
 .hero {
   position: relative;
   border-radius: var(--radius-xl);
@@ -332,11 +345,22 @@
   color: var(--on-hero);
   box-shadow: var(--shadow);
 }
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--tricolore);
+  pointer-events: none;
+  z-index: 1;
+}
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 90% at 85% 0%, rgba(255, 255, 255, 0.22), transparent 60%);
+  background: radial-gradient(120% 90% at 85% 0%, rgba(255, 253, 249, 0.2), transparent 60%);
   pointer-events: none;
 }
 .hero > * {
@@ -520,7 +544,7 @@ button.list-item__main:active {
 .button[data-variant="primary"] {
   background: var(--brand-gradient);
   color: var(--on-brand);
-  box-shadow: 0 10px 24px -14px rgba(124, 92, 255, 0.9);
+  box-shadow: var(--brand-shadow);
 }
 .button[data-variant="secondary"] {
   background: var(--surface);
@@ -544,7 +568,7 @@ button.list-item__main:active {
 .button[data-variant="inverse"] {
   background: var(--inverse-bg);
   color: var(--inverse-ink);
-  box-shadow: 0 10px 24px -12px rgba(15, 5, 60, 0.7);
+  box-shadow: var(--inverse-shadow);
 }
 .button[data-variant="success"] {
   background: var(--success-gradient);
@@ -637,7 +661,7 @@ button.list-item__main:active {
 .icon-button[data-variant="inverse-solid"] {
   background: var(--inverse-bg);
   color: var(--inverse-ink);
-  box-shadow: 0 12px 24px -12px rgba(10, 5, 50, 0.8);
+  box-shadow: var(--inverse-shadow);
 }
 .icon-button[data-off="true"] {
   opacity: 0.5;

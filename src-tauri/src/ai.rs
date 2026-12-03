@@ -432,16 +432,16 @@ pub async fn generate_image_shaped(
 }
 
 /// What every agent the learner writes with is told about the audio player
-/// it can put in a reply: `[[say: …]]` shows the Polish with 🔊 (normal) and
+/// it can put in a reply: `[[say: …]]` shows the French with 🔊 (normal) and
 /// 🐢 (slow) buttons.
 pub const SAY_PLAYER: &str = "\
 Audio: write [[say: bonjour]] to give the learner a small player for French — they can hear \
 it normally and slowly. Use it for the French words and example sentences in your reply, in \
 place of italics: [[say: Je suis au café.]] (\"I'm at the café.\"). French \
 only, one word, phrase or sentence per tag; keep the translation outside it. Only whole words: \
-never tag syllables or pieces of a word (a voice can't say \"grzew\" on its own) — write a \
-breakdown as plain text (roz-grzew-ka) and give the whole word a player; its slow version says \
-every syllable clearly. For a man's voice: [[say:m: Dzień dobry]].";
+never tag syllables or pieces of a word (a voice can't say \"ssant\" on its own) — write a \
+breakdown as plain text (crois-sant) and give the whole word a player; its slow version says \
+every syllable clearly. For a man's voice: [[say:m: Bonjour]].";
 
 /// Text with each `[[say: …]]` player reduced to its words, for places that
 /// show plain text (previews, notifications).

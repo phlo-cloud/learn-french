@@ -706,7 +706,7 @@ fn check(input: &NewScene) -> Result<()> {
         let wrong: Vec<&String> = s.wrong.iter().filter(|w| !w.trim().is_empty()).collect();
         if wrong.is_empty() || wrong.len() > 3 || wrong.iter().any(|w| same(w, &s.phrase)) {
             return Err(Error::msg(format!(
-                "“{}”: give 1–3 wrong phrases, each a different place for the same thing (\"na stole\" for \"pod stołem\").",
+                "“{}”: give 1–3 wrong phrases, each a different place for the same thing (\"sur la table\" for \"sous la table\").",
                 s.pl
             )));
         }

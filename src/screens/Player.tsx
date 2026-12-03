@@ -302,7 +302,7 @@ function BridgeLines({ bridge }: { bridge: Bridge }) {
         <ListItem
           key={index}
           title={
-            <Text tone="polish" selectable>
+            <Text tone="french" selectable>
               {line.text}
             </Text>
           }

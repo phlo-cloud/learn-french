@@ -120,16 +120,16 @@ fn explore(drill: &Drill, card: &SceneCard) -> Exercise {
     }
 }
 
-/// "Gdzie jest zegar?" — tap it in the picture.
+/// "Où est l'horloge ?" — tap it in the picture.
 fn find(w: &WordRow, is_new: bool, card: &SceneCard) -> Exercise {
-    let verb = if w.pos == "n-pl" { "są" } else { "jest" };
+    let verb = if w.pos == "n-pl" { "sont" } else { "est" };
     Exercise {
         key: format!("w{}-find", w.id),
         kind: "sceneFind".into(),
         item_kind: "word".into(),
         item_id: w.id.to_string(),
         is_new,
-        prompt: format!("Gdzie {verb} {}?", w.pl),
+        prompt: format!("Où {verb} {} ?", w.pl),
         answer: w.pl.clone(),
         pl: w.pl.clone(),
         meaning: w.meaning.clone(),

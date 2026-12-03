@@ -889,7 +889,7 @@ pub async fn learning_log_export(app: tauri::AppHandle, db: State<'_, Db>, filte
         let rows = all_rows(conn, &filter)?;
         let offset = db::get_setting_i64(conn, "tz_offset_minutes", 0);
         let (y, m, d) = crate::commands::civil_date(db::today(conn));
-        (export_text(&rows, &format, offset)?, format!("polski-learning-log-{y:04}-{m:02}-{d:02}.{format}"))
+        (export_text(&rows, &format, offset)?, format!("francais-learning-log-{y:04}-{m:02}-{d:02}.{format}"))
     };
     let (sender, receiver) = tokio::sync::oneshot::channel();
     app.dialog()

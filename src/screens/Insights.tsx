@@ -299,7 +299,7 @@ function AttemptRow({
         ) : null}
       </Inline>
       {showItem && attempt.item ? (
-        <Text weight="bold" tone="polish" selectable>
+        <Text weight="bold" tone="french" selectable>
           {attempt.item}
         </Text>
       ) : null}
@@ -495,7 +495,7 @@ function WordsPage({ nav }: { nav: Nav }) {
           w.en.toLowerCase().includes(q)),
     );
     if (sort === "az")
-      return [...list].sort((a, b) => a.pl.localeCompare(b.pl, "pl"));
+      return [...list].sort((a, b) => a.pl.localeCompare(b.pl, "fr"));
     if (sort === "recent")
       return [...list].sort((a, b) => (b.lastAt ?? 0) - (a.lastAt ?? 0));
     return list;
@@ -627,7 +627,7 @@ function WordRow({ word, onOpen }: { word: MetWord; onOpen: () => void }) {
         ) : undefined
       }
       title={
-        <Text tone="polish" weight="bold">
+        <Text tone="french" weight="bold">
           {word.pl}
         </Text>
       }
@@ -685,7 +685,7 @@ function WordPage({ nav, wordId }: { nav: Nav; wordId: WordId }) {
                 {data.examples.map((e) => (
                   <ListItem
                     key={e.pl}
-                    title={<Text tone="polish">{e.pl}</Text>}
+                    title={<Text tone="french">{e.pl}</Text>}
                     subtitle={e.en}
                     selectable
                   />
@@ -761,7 +761,7 @@ function WordHead({
         ) : null}
         <Inline justify="between" gap={2}>
           <Stack gap={1}>
-            <Text variant="display" tone="polish" selectable>
+            <Text variant="display" tone="french" selectable>
               {w.pl}
             </Text>
             <Text tone="dim" selectable>
@@ -1046,7 +1046,7 @@ function StructureBody({ data, nav }: { data: StructureDetail; nav: Nav }) {
               {data.examples.map((e) => (
                 <ListItem
                   key={e.itemId}
-                  title={<Text tone="polish">{e.pl}</Text>}
+                  title={<Text tone="french">{e.pl}</Text>}
                   subtitle={`${e.en}${e.attempts ? ` · missed ${e.wrong} of ${e.attempts}` : ""}`}
                   onClick={() => nav.open({ page: "item", itemId: e.itemId })}
                 />
@@ -1398,7 +1398,7 @@ function HardRow({ item, nav }: { item: HardItem; nav: Nav }) {
     <ListItem
       title={
         item.kind === "word" || item.kind === "sentence" ? (
-          <Text tone="polish" weight="bold">
+          <Text tone="french" weight="bold">
             {item.title}
           </Text>
         ) : (
@@ -1845,7 +1845,7 @@ function ItemPage({ nav, itemId }: { nav: Nav; itemId: string }) {
           <Card>
             <Stack gap={3}>
               <Inline justify="between" gap={2}>
-                <Text variant="title" tone="polish" selectable>
+                <Text variant="title" tone="french" selectable>
                   {data.pl}
                 </Text>
                 <StrengthBadge strength={data.strength} />
@@ -2081,7 +2081,7 @@ function WordsInContext({
       {words.map((w) => (
         <ListItem
           key={w.wordId}
-          title={<Text tone="polish">{w.pl}</Text>}
+          title={<Text tone="french">{w.pl}</Text>}
           subtitle={`${w.en}${formsOf(w)} · ${w.correct} of ${w.attempts} right`}
           trailing={
             <Badge
@@ -2386,7 +2386,7 @@ function RawLogRow({
         )}
       </Inline>
       {row.item ? (
-        <Text weight="bold" tone="polish">
+        <Text weight="bold" tone="french">
           {row.item}
         </Text>
       ) : null}
@@ -2598,7 +2598,7 @@ function RawDetail({ row, nav }: { row: RawRow; nav: Nav }) {
                     : undefined
                 }
               >
-                <b className="polish">{l.form || l.pl}</b>
+                <b className="french">{l.form || l.pl}</b>
                 <span>
                   {l.form && l.form.toLowerCase() !== l.pl.toLowerCase()
                     ? `${l.pl} · `

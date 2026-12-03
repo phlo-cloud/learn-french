@@ -23,7 +23,9 @@ body {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  background: radial-gradient(120% 50% at 50% -10%, var(--bg-glow), transparent 60%) no-repeat,
+  background:
+    radial-gradient(90% 45% at 15% -10%, var(--bg-glow), transparent 62%) no-repeat,
+    radial-gradient(80% 40% at 88% -8%, var(--bg-glow-warm), transparent 58%) no-repeat,
     var(--bg);
   color: var(--text);
   overscroll-behavior-y: none;
@@ -98,10 +100,11 @@ p {
 
 h1,
 .t-headline {
+  font-family: var(--font-display-family);
   font-size: var(--font-headline);
   line-height: var(--leading-headline);
-  font-weight: var(--weight-heavy);
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.015em;
   margin: 0;
 }
 h2,
@@ -120,10 +123,11 @@ h3,
   margin: 0;
 }
 .t-display {
+  font-family: var(--font-display-family);
   font-size: var(--font-display);
   line-height: var(--leading-display);
-  font-weight: var(--weight-heavy);
-  letter-spacing: -0.02em;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.015em;
 }
 .t-body {
   font-size: var(--font-body);
@@ -187,7 +191,7 @@ h3,
 .tone-bad {
   color: var(--bad);
 }
-.tone-polish {
+.tone-french {
   color: var(--crimson-ink);
 }
 

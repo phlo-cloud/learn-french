@@ -104,7 +104,7 @@ export function Text({
   children,
 }: {
   variant?: TextVariant;
-  tone?: "dim" | "faint" | "brand" | "ok" | "bad" | "polish";
+  tone?: "dim" | "faint" | "brand" | "ok" | "bad" | "french";
   weight?: "regular" | "medium" | "bold";
   align?: "center";
   ellipsis?: boolean;

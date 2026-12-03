@@ -337,7 +337,7 @@ pub const EVENT_KINDS: &[(&str, &str)] = &[
     ("spot_explored", "a thing tapped in a scene's picture"),
     ("meaning_tapped", "a word's meaning opened in lyrics or a story (word)"),
     ("talk_opened", "\"Talk about it\" opened on a word, sentence or line"),
-    ("audio_played", "Polish played outside an answer (slow)"),
+    ("audio_played", "French played outside an answer (slow)"),
     ("card_skipped", "a card left out (reason: speaking_off, mic_refused, no_mic)"),
     ("game_started", "a quick game started (game)"),
     ("game_finished", "a quick game finished (game, ms, answered)"),

@@ -112,7 +112,7 @@ export async function sendTestNotification(): Promise<boolean> {
   if (!(await ensurePermission())) return false;
   try {
     await sendNotification({
-      title: "Cześć! 👋",
+      title: "Bonjour ! 👋",
       body: "Reminders are working. See you at practice time.",
     });
     return true;

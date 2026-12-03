@@ -1033,7 +1033,7 @@ function SongPage({
         <Cover fileId={song.tracks[0]?.imageFileId ?? null} size={112} />
         <Stack gap={1} className="grow">
           <h2>{song.title}</h2>
-          <Text weight="bold" tone="polish" selectable>
+          <Text weight="bold" tone="french" selectable>
             {podcast ? song.chorusPl : `„${song.chorusPl}”`}
           </Text>
           <Text variant="small" tone="dim">

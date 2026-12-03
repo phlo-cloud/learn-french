@@ -62,7 +62,7 @@ writeFileSync(
   resolve(icons, "android/values/ic_launcher_background.xml"),
   `<?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="ic_launcher_background">#1842B8</color>
+  <color name="ic_launcher_background">#002395</color>
 </resources>
 `,
 );

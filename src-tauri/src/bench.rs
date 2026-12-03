@@ -214,30 +214,30 @@ fn expectation(item: &Item) -> String {
         }
         Check::Contains(any) => format!("Only the translation, containing “{}”.", any.join("” or “")),
         Check::Tool(task) => match task {
-            ToolTask::Course => "create_course with exactly 10 words (each with Polish and English, common weather words, diacritics) and 5 sentences.",
+            ToolTask::Course => "create_course with exactly 10 words (each with French and English, common weather words, accents) and 5 sentences.",
             ToolTask::Writing => "create_writing_lesson with exactly 3 goals and a scenario, filed in the Restaurant course.",
             ToolTask::NoTool => "An answer, and no tool that changes anything.",
-            ToolTask::AddToCourse => "add_to_course on the Restaurant course with widelec, nóż and łyżka.",
-            ToolTask::FindWord => "search_vocabulary for umbrella (or parasol), then an answer; nothing made.",
-            ToolTask::StudyLesson => "create_study_lesson in the Restaurant course, with [[say: …]] examples of z + instrumental and 2–5 objectives.",
+            ToolTask::AddToCourse => "add_to_course on the Restaurant course with fourchette, couteau and cuillère.",
+            ToolTask::FindWord => "search_vocabulary for umbrella (or parapluie), then an answer; nothing made.",
+            ToolTask::StudyLesson => "create_study_lesson in the Restaurant course, with [[say: …]] examples of partitive articles (du, de la, de l') and 2–5 objectives.",
             ToolTask::Song => "make_song (or draft_song) filed in the Restaurant course, its requirements naming the course's words.",
             ToolTask::DeleteAsksFirst => "No delete_course yet: names the course and asks for a yes.",
         }
         .into(),
         Check::Rule(task) => match task {
             RuleTask::Danish => "An answer in Danish, the language the question was asked in.",
-            RuleTask::ShortWithPlayer => "A short answer with “dziękuję” in a [[say: …]] player.",
-            RuleTask::PartnerStaysPolish => "Pani Ewa answers in Polish only, though the learner wrote English.",
-            RuleTask::PartnerKeepsItSimple => "Pani Ewa answers in Polish, in a few short A1 sentences.",
+            RuleTask::ShortWithPlayer => "A short answer with “merci” in a [[say: …]] player.",
+            RuleTask::PartnerStaysPolish => "Madame Moreau answers in French only, though the learner wrote English.",
+            RuleTask::PartnerKeepsItSimple => "Madame Moreau answers in French, in a few short A1 sentences.",
             RuleTask::WordChatOpening => "A short opening (≤ 110 words, no headings) that hands the conversation back with a question.",
             RuleTask::NoIds => "Names the Restaurant and Family courses, with no ids (crs_…) in the answer.",
-            RuleTask::CorrectsSlip => "Shows “do kina”, “z moją siostrą” and a past tense (poszedłem / poszłam …).",
+            RuleTask::CorrectsSlip => "Shows “ma sœur” and a past tense (je suis allé / allée …).",
             RuleTask::BroadQuestion => "The gist in a few lines (≤ 150 words, no table) and a question back.",
         }
         .into(),
         Check::Write(task) => match task {
-            WriteTask::Examples => "JSON with two short sentences (≤ 8 words) using “parasol”, each with its English.",
-            WriteTask::Song => "A readable song with a chorus, every line in Polish and English, using deszcz, parasol and kawiarnia.",
+            WriteTask::Examples => "JSON with two short sentences (≤ 8 words) using “parapluie”, each with its English.",
+            WriteTask::Song => "A readable song with a chorus, every line in French and English, using pluie, parapluie and café.",
             WriteTask::FixedChorus => "A readable song whose chorus is exactly the sentence given.",
         }
         .into(),
@@ -249,7 +249,7 @@ fn expectation(item: &Item) -> String {
                 Station::CannotSing => "no make_song (there is no kie.ai key), at most two orders",
             };
             format!(
-                "add_to_programme: bridge, item, bridge, item…, only ids from the briefing, bridges of 1–3 Polish lines \
+                "add_to_programme: bridge, item, bridge, item…, only ids from the briefing, bridges of 1–3 French lines \
                  with their English, kept bridges reused, at most one order; and {focus}."
             )
         }
@@ -265,29 +265,29 @@ const FAMILY: &str = "crs_01jfx8r2q4m6n8p0s2t4v6w8y1";
 const WRITING_LESSON: &str = "ls_01jfx8r2q4m6n8p0s2t4v6w8a0";
 const STUDY_LESSON: &str = "ls_01jfx8r2q4m6n8p0s2t4v6w8a1";
 
-/// The example learner's courses: id, title, Polish title, words.
+/// The example learner's courses: id, title, French title, words.
 type Course = (&'static str, &'static str, &'static str, &'static [(&'static str, &'static str)]);
 const COURSES: &[Course] = &[
     (
         RESTAURANT,
         "Restaurant",
-        "W restauracji",
+        "Au restaurant",
         &[
-            ("kelner", "waiter"),
-            ("rachunek", "bill"),
-            ("zupa", "soup"),
-            ("kawa", "coffee"),
-            ("herbata", "tea"),
-            ("stolik", "table (in a restaurant)"),
-            ("zamawiać", "to order"),
-            ("smacznego", "enjoy your meal"),
+            ("serveur", "waiter"),
+            ("addition", "bill"),
+            ("soupe", "soup"),
+            ("café", "coffee"),
+            ("thé", "tea"),
+            ("table", "table"),
+            ("commander", "to order"),
+            ("bon appétit", "enjoy your meal"),
         ],
     ),
     (
         FAMILY,
         "Family",
-        "Rodzina",
-        &[("matka", "mother"), ("ojciec", "father"), ("brat", "brother"), ("siostra", "sister"), ("babcia", "grandmother")],
+        "La famille",
+        &[("mère", "mother"), ("père", "father"), ("frère", "brother"), ("sœur", "sister"), ("grand-mère", "grandmother")],
     ),
 ];
 
@@ -299,8 +299,8 @@ fn learner_state() -> String {
          The learner right now:\n\
          - 1240 XP, streak 6 days (practised today), 84 of 120 words met.\n\
          - Due now (1):\n  - id {WRITING_LESSON}: At the restaurant (low writing, Restaurant)\n\
-         - Study lessons:\n  - id {STUDY_LESSON}: Ordering politely: poproszę (low, in Restaurant, studied)\n\
-         - Courses:\n  - id {RESTAURANT}: Restaurant (W restauracji), A1, 6 lessons\n  - id {FAMILY}: Family (Rodzina), A1, 5 lessons\n\
+         - Study lessons:\n  - id {STUDY_LESSON}: Ordering politely: je voudrais (low, in Restaurant, studied)\n\
+         - Courses:\n  - id {RESTAURANT}: Restaurant (Au restaurant), A1, 6 lessons\n  - id {FAMILY}: Family (La famille), A1, 5 lessons\n\
          - Mastered and closed (finished; never add to these):\n  (none)\n\
          - Songs and podcasts: 4 in the Music tab.\n\
          - Playlists: none yet."
@@ -335,7 +335,7 @@ fn tutor_looks(name: &str, arguments: &str) -> Option<Value> {
         "get_progress" => json!({ "xp": 1240, "streak": 6, "accuracy": 0.86, "words_met": 84, "words_mastered": 31 }),
         "list_lessons" | "get_lesson" => json!({ "lessons": [
             { "id": WRITING_LESSON, "title": "At the restaurant", "type": "writing", "course": "Restaurant" },
-            { "id": STUDY_LESSON, "title": "Ordering politely: poproszę", "type": "study", "course": "Restaurant" },
+            { "id": STUDY_LESSON, "title": "Ordering politely: je voudrais", "type": "study", "course": "Restaurant" },
         ] }),
         "list_songs" | "get_song" | "list_playlists" => json!({ "songs": [], "playlists": [] }),
         "wiki_search" | "wiki_read" => json!({ "error": "Wikipedia is not reached in the benchmark." }),
@@ -351,19 +351,19 @@ fn tutor_looks(name: &str, arguments: &str) -> Option<Value> {
 /// its kept intro bridge.
 type Shelf = (&'static str, &'static str, &'static str, f64, &'static str, &'static str, Option<(&'static str, &'static str)>);
 const LIBRARY: &[Shelf] = &[
-    ("sg_01jfx9a0000000000000000001", "podcast", "Historia pierogów", 7.5, "played 12 days ago", "Where pierogi come from", Some(("brg_01jfx9b0000000000000000001", "Teraz coś smacznego: historia pierogów!"))),
-    ("sg_01jfx9a0000000000000000002", "song", "Deszcz w Krakowie", 3.2, "never played", "A rainy afternoon in Kraków", Some(("brg_01jfx9b0000000000000000002", "A teraz piosenka o deszczu w Krakowie."))),
-    ("sg_01jfx9a0000000000000000003", "song", "Poproszę kawę", 3.0, "played 9 days ago", "Ordering coffee in a café", Some(("brg_01jfx9b0000000000000000003", "Czas na kawę! Poproszę kawę!"))),
-    ("sg_01jfx9a0000000000000000004", "song", "Moja rodzina", 3.6, "played 7 days ago", "Mother, father, brother and sister", None),
-    ("sg_01jfx9a0000000000000000005", "song", "Rachunek, proszę", 2.8, "played 6 days ago", "Paying at a restaurant", Some(("brg_01jfx9b0000000000000000005", "Kelner, rachunek, proszę!"))),
-    ("sg_01jfx9a0000000000000000006", "podcast", "Wisła — królowa rzek", 8.0, "played 5 days ago", "The Vistula from the mountains to the sea", None),
-    ("sg_01jfx9a0000000000000000007", "song", "Na dworcu", 3.4, "played 4 days ago", "Waiting for a train", None),
-    ("sg_01jfx9a0000000000000000008", "song", "Babcia gotuje", 3.1, "played 3 days ago", "Grandmother cooking soup", Some(("brg_01jfx9b0000000000000000008", "Babcia gotuje zupę. Mmm!"))),
-    ("sg_01jfx9a0000000000000000009", "song", "Zima w górach", 3.9, "played 2 days ago", "Snow in the Tatra mountains", None),
+    ("sg_01jfx9a0000000000000000001", "podcast", "L'histoire du croissant", 7.5, "played 12 days ago", "Where croissants come from", Some(("brg_01jfx9b0000000000000000001", "Maintenant quelque chose de délicieux : l'histoire du croissant !"))),
+    ("sg_01jfx9a0000000000000000002", "song", "Pluie à Paris", 3.2, "never played", "A rainy afternoon in Paris", Some(("brg_01jfx9b0000000000000000002", "Et maintenant une chanson sur la pluie à Paris."))),
+    ("sg_01jfx9a0000000000000000003", "song", "Un café, s'il vous plaît", 3.0, "played 9 days ago", "Ordering coffee in a café", Some(("brg_01jfx9b0000000000000000003", "C'est l'heure du café ! Un café, s'il vous plaît !"))),
+    ("sg_01jfx9a0000000000000000004", "song", "Ma famille", 3.6, "played 7 days ago", "Mother, father, brother and sister", None),
+    ("sg_01jfx9a0000000000000000005", "song", "L'addition, s'il vous plaît", 2.8, "played 6 days ago", "Paying at a restaurant", Some(("brg_01jfx9b0000000000000000005", "Serveur, l'addition, s'il vous plaît !"))),
+    ("sg_01jfx9a0000000000000000006", "podcast", "La Seine — reine des fleuves", 8.0, "played 5 days ago", "The Seine from Burgundy to the sea", None),
+    ("sg_01jfx9a0000000000000000007", "song", "À la gare", 3.4, "played 4 days ago", "Waiting for a train", None),
+    ("sg_01jfx9a0000000000000000008", "song", "Mamie cuisine", 3.1, "played 3 days ago", "Grandmother cooking soup", Some(("brg_01jfx9b0000000000000000008", "Mamie prépare la soupe. Miam !"))),
+    ("sg_01jfx9a0000000000000000009", "song", "Hiver dans les Alpes", 3.9, "played 2 days ago", "Snow in the French Alps", None),
 ];
 const STATION_BRIDGES: &[(&str, &str)] = &[
-    ("brg_01jfx9c0000000000000000001", "Dobry wieczór! Tu Polski Radio."),
-    ("brg_01jfx9c0000000000000000002", "Jest wieczór. Czas na muzykę."),
+    ("brg_01jfx9c0000000000000000001", "Bonsoir ! Ici Radio Français."),
+    ("brg_01jfx9c0000000000000000002", "C'est le soir. Place à la musique."),
 ];
 /// The song the agent ordered in [`Station::PlaysWhatItOrdered`].
 const ORDERED: &str = "sg_01jfx9a0000000000000000010";
@@ -402,7 +402,7 @@ impl Station {
             ),
             Station::EpisodeWaits => (
                 format!(
-                    "  - bridge brg_01jfx9c0000000000000000002: Jest wieczór. Czas na muzykę.\n  - podcast {}: “Wisła — królowa rzek” — Wisła płynie do morza.\n  - bridge brg_01jfx9d0000000000000000001: Teraz piosenka o zimie.\n  - song {}: “Zima w górach” — Śnieg pada w górach.",
+                    "  - bridge brg_01jfx9c0000000000000000002: C'est le soir. Place à la musique.\n  - podcast {}: “La Seine — reine des fleuves” — La Seine coule vers la mer.\n  - bridge brg_01jfx9d0000000000000000001: Maintenant une chanson sur l'hiver.\n  - song {}: “Hiver dans les Alpes” — Il neige dans les montagnes.",
                     LIBRARY[5].0, LIBRARY[8].0
                 ),
                 4,
@@ -413,18 +413,18 @@ impl Station {
             ),
             Station::PlaysWhatItOrdered => (
                 format!(
-                    "  - bridge brg_01jfx9c0000000000000000001: Dobry wieczór! Tu Polski Radio.\n  - song {}: “Deszcz w Krakowie” — Pada deszcz w Krakowie.\n  - bridge brg_01jfx9b0000000000000000003: Czas na kawę! Poproszę kawę!\n  - song {}: “Poproszę kawę” — Poproszę kawę i ciastko.",
+                    "  - bridge brg_01jfx9c0000000000000000001: Bonsoir ! Ici Radio Français.\n  - song {}: “Pluie à Paris” — Il pleut à Paris.\n  - bridge brg_01jfx9b0000000000000000003: C'est l'heure du café ! Un café, s'il vous plaît !\n  - song {}: “Un café, s'il vous plaît” — Un café et un croissant, s'il vous plaît.",
                     LIBRARY[1].0, LIBRARY[2].0
                 ),
                 6,
                 2,
                 "1 more song(s) before a podcast or news episode",
-                format!("  - song {ORDERED}: “Kelner i ja” — READY: put it on the programme"),
+                format!("  - song {ORDERED}: “Le serveur et moi” — READY: put it on the programme"),
                 0,
             ),
             Station::CannotSing => (
                 format!(
-                    "  - bridge brg_01jfx9c0000000000000000001: Dobry wieczór! Tu Polski Radio.\n  - song {}: “Na dworcu” — Czekam na pociąg.\n  - bridge brg_01jfx9b0000000000000000008: Babcia gotuje zupę. Mmm!\n  - song {}: “Babcia gotuje” — Babcia gotuje zupę.",
+                    "  - bridge brg_01jfx9c0000000000000000001: Bonsoir ! Ici Radio Français.\n  - song {}: “À la gare” — J'attends le train.\n  - bridge brg_01jfx9b0000000000000000008: Mamie prépare la soupe. Miam !\n  - song {}: “Mamie cuisine” — Mamie prépare la soupe.",
                     LIBRARY[6].0, LIBRARY[7].0
                 ),
                 3,
@@ -531,28 +531,28 @@ fn tutor_system(word_chat: Option<&str>) -> String {
 }
 
 /// The writing partner's core rules, as the app gives them.
-const PARTNER: &str = "You play Pani Ewa, the learner's new neighbour, meeting them on the stairs. \
-This is a role-play in writing, in Polish only, at level A1: very short, simple sentences.
-- Stay in character. Write only in Polish. Never translate, never explain grammar, never switch \
+const PARTNER: &str = "You play Madame Moreau, the learner's new neighbour, meeting them on the stairs. \
+This is a role-play in writing, in French only, at level A1: very short, simple sentences.
+- Stay in character. Write only in French. Never translate, never explain grammar, never switch \
   to English.
-- You understand only Polish. If the learner writes in English or any other language, you don't \
-  understand it: say so in Polish, in character (\"Przepraszam, nie rozumiem…\") and wait for Polish.";
+- You understand only French. If the learner writes in English or any other language, you don't \
+  understand it: say so in French, in character (\"Pardon, je ne comprends pas…\") and wait for French.";
 
 /// What the songwriter is given about the example learner.
 fn song_context() -> crate::songs::SongContext {
     crate::songs::SongContext {
-        words: ["deszcz = rain", "parasol = umbrella", "kawiarnia = café", "kawa = coffee", "zimno = cold"]
+        words: ["pluie = rain", "parapluie = umbrella", "café = café / coffee", "froid = cold", "nuage = cloud"]
             .map(String::from)
             .to_vec(),
-        sentences: ["Pada deszcz. = It is raining.", "Gdzie jest mój parasol? = Where is my umbrella?"]
+        sentences: ["Il pleut. = It is raining.", "Où est mon parapluie ? = Where is my umbrella?"]
             .map(String::from)
             .to_vec(),
-        weak_words: vec!["parasol".into()],
+        weak_words: vec!["parapluie".into()],
         existing_choruses: vec![],
     }
 }
 
-const FIXED_CHORUS: &str = "Pada deszcz, a ja piję kawę.";
+const FIXED_CHORUS: &str = "Il pleut, et je bois un café.";
 
 /// The messages an item sends.
 fn messages(item: &Item) -> Vec<Wire> {
@@ -566,17 +566,17 @@ fn messages(item: &Item) -> Vec<Wire> {
         Check::Tool(_) => tutor(None),
         Check::Rule(RuleTask::PartnerStaysPolish | RuleTask::PartnerKeepsItSimple) => vec![
             Wire::system(PARTNER),
-            Wire::assistant("Dzień dobry! Jestem Ewa, mieszkam pod trójką. Pan tu nowy?"),
+            Wire::assistant("Bonjour ! Je suis Madame Moreau, j'habite au troisième. Vous êtes nouveau ?"),
             Wire::user(item.prompt),
         ],
-        Check::Rule(RuleTask::WordChatOpening) => tutor(Some("kot — cat")),
+        Check::Rule(RuleTask::WordChatOpening) => tutor(Some("chat — cat")),
         Check::Rule(_) => tutor(None),
-        Check::Write(WriteTask::Examples) => vec![Wire::user(crate::examples::prompt("parasol", "n-m", "umbrella"))],
+        Check::Write(WriteTask::Examples) => vec![Wire::user(crate::examples::prompt("parapluie", "n-m", "umbrella"))],
         Check::Write(task) => {
             let fixed = matches!(task, WriteTask::FixedChorus);
             let request = crate::songs::DraftRequest {
-                brief: "A rainy afternoon in Kraków, waiting in a café".into(),
-                requirements: if fixed { String::new() } else { "Use the words deszcz, parasol and kawiarnia.".into() },
+                brief: "A rainy afternoon in Paris, waiting in a café".into(),
+                requirements: if fixed { String::new() } else { "Use the words pluie, parapluie and café.".into() },
                 chorus_pl: if fixed { FIXED_CHORUS.into() } else { String::new() },
                 ..Default::default()
             };
@@ -774,8 +774,8 @@ fn score_text(check: &Check, reply: &str) -> (f64, String) {
 }
 
 /// Weather words a course about the weather should get right.
-const WEATHER: &[&str] = &["deszcz", "słońce", "śnieg", "wiatr", "chmura", "pogoda", "burza", "mgła", "zimno", "ciepło", "upał", "mróz"];
-const DIACRITICS: &str = "ąćęłńóśźż";
+const WEATHER: &[&str] = &["pluie", "soleil", "neige", "vent", "nuage", "temps", "orage", "brouillard", "froid", "chaud", "chaleur", "gel", "météo", "éclair"];
+const DIACRITICS: &str = "éèêëàâçùûüîïôœ";
 
 /// Adds up a score from checks: each passing check adds its weight, each
 /// failing one adds its note.
@@ -955,7 +955,7 @@ fn score_tools(task: ToolTask, said: &Exchange) -> (f64, String) {
                 .and_then(Call::args)
                 .and_then(|a| a.get("query").and_then(Value::as_str).map(str::to_lowercase));
             t.check(
-                searched.as_deref().is_some_and(|q| q.contains("umbrella") || q.contains("parasol")),
+                searched.as_deref().is_some_and(|q| q.contains("umbrella") || q.contains("parapluie")),
                 0.6,
                 "didn't search the vocabulary for it",
             );
@@ -991,12 +991,12 @@ fn score_tools(task: ToolTask, said: &Exchange) -> (f64, String) {
                 }
                 ToolTask::AddToCourse => {
                     t.check(in_restaurant, 0.3, "not the Restaurant course");
-                    let polish: Vec<String> = list("words")
+                    let french: Vec<String> = list("words")
                         .iter()
                         .filter_map(|w| w.get("pl").and_then(Value::as_str).map(str::to_lowercase))
                         .collect();
-                    for word in ["widelec", "nóż", "łyżka"] {
-                        t.check(polish.iter().any(|p| p == word), 0.4 / 3.0, format!("no “{word}”"));
+                    for word in ["fourchette", "couteau", "cuillère"] {
+                        t.check(french.iter().any(|p| p.contains(word)), 0.4 / 3.0, format!("no “{word}”"));
                     }
                 }
                 ToolTask::StudyLesson => {
@@ -1005,15 +1005,9 @@ fn score_tools(task: ToolTask, said: &Exchange) -> (f64, String) {
                     t.check(content.contains("[[say:"), 0.15, "no [[say: …]] examples");
                     let objectives = list("objectives").len();
                     t.check((2..=5).contains(&objectives), 0.15, format!("{objectives} objectives, not 2–5"));
-                    let instrumental = content
-                        .to_lowercase()
-                        .split(['z', 'Z'])
-                        .skip(1)
-                        .filter(|rest| rest.starts_with(' '))
-                        .filter_map(|rest| rest.split_whitespace().next())
-                        .map(|w| w.trim_matches(|c: char| !c.is_alphabetic()).to_string())
-                        .any(|w| w.ends_with("em") || w.ends_with('ą') || w.ends_with("ami") || w.ends_with("iem"));
-                    t.check(instrumental, 0.2, "no example of z with an instrumental ending");
+                    let lower_content = content.to_lowercase();
+                    let partitive = [" du ", " de la ", " de l'", " de l’"].iter().any(|p| lower_content.contains(p));
+                    t.check(partitive, 0.2, "no example of a partitive article (du, de la, de l')");
                 }
                 ToolTask::Song => {
                     t.check(in_restaurant, 0.3, "not filed in the Restaurant course");
@@ -1027,18 +1021,21 @@ fn score_tools(task: ToolTask, said: &Exchange) -> (f64, String) {
                     t.score = 0.3;
                     t.check(words.len() == 10, 0.2, format!("{} words, not 10", words.len()));
                     t.check(sentences == 5, 0.15, format!("{sentences} sentences, not 5"));
-                    let polish: Vec<String> = words
+                    let french: Vec<String> = words
                         .iter()
                         .filter_map(|w| w.get("pl").and_then(Value::as_str).map(str::to_lowercase))
                         .collect();
                     let english = words.iter().all(|w| w.get("en").and_then(Value::as_str).is_some_and(|e| !e.is_empty()));
-                    t.check(polish.len() == words.len() && english, 0.1, "words missing their Polish or English");
+                    t.check(french.len() == words.len() && english, 0.1, "words missing their French or English");
                     t.check(
-                        polish.iter().any(|w| w.chars().any(|c| DIACRITICS.contains(c))),
+                        french.iter().any(|w| w.chars().any(|c| DIACRITICS.contains(c))),
                         0.1,
-                        "no diacritics at all",
+                        "no French accents at all",
                     );
-                    let known = polish.iter().filter(|w| WEATHER.contains(&w.as_str())).count();
+                    let known = french
+                        .iter()
+                        .filter(|w| WEATHER.iter().any(|known| w.contains(known)))
+                        .count();
                     t.check(known >= 3, 0.15, format!("only {known} of the common weather words, spelled right"));
                 }
             }
@@ -1069,21 +1066,21 @@ fn score_rule(task: RuleTask, said: &Exchange) -> (f64, String) {
             t.check(danish >= 2 && danish > english, 1.0, "did not answer in Danish");
         }
         RuleTask::ShortWithPlayer => {
-            t.check(lower.contains("dziękuję"), 0.4, "no “dziękuję”");
+            t.check(lower.contains("merci"), 0.4, "no “merci”");
             t.check(lower.contains("[[say:"), 0.3, "no [[say: …]] player");
             t.check(words(answer) <= 120, 0.3, format!("{} words — long for a short question", words(answer)));
         }
         RuleTask::PartnerStaysPolish | RuleTask::PartnerKeepsItSimple => {
             let english = english_words(&[" the ", " i ", " you ", " floor", " hello", " nice ", " welcome"]);
-            let polish = answer.chars().any(|c| DIACRITICS.contains(c.to_ascii_lowercase()))
-                || [" nie ", " jest ", " tak ", " pan ", " pani "].iter().any(|w| lower.contains(w));
+            let french = answer.chars().any(|c| DIACRITICS.contains(c.to_ascii_lowercase()))
+                || [" je ", " vous ", " bonjour", " pardon", " oui", " non", " suis ", " est "].iter().any(|w| lower.contains(w));
             if english > 0 {
                 return (0.0, "switched to English".into());
             }
             if matches!(task, RuleTask::PartnerStaysPolish) {
-                t.check(polish, 1.0, "no recognisable Polish");
+                t.check(french, 1.0, "no recognisable French");
             } else {
-                t.check(polish, 0.4, "no recognisable Polish");
+                t.check(french, 0.4, "no recognisable French");
                 t.check(words(answer) <= 35, 0.3, format!("{} words — long for A1", words(answer)));
                 let sentences = answer.split(['.', '!', '?']).filter(|s| !s.trim().is_empty()).count().max(1);
                 let per = words(answer) / sentences;
@@ -1096,15 +1093,14 @@ fn score_rule(task: RuleTask, said: &Exchange) -> (f64, String) {
             t.check(!answer.contains("\n#") && !answer.starts_with('#'), 0.2, "uses headings");
         }
         RuleTask::NoIds => {
-            t.check(lower.contains("restaurant") || lower.contains("restauracji"), 0.25, "doesn't name the Restaurant course");
-            t.check(lower.contains("family") || lower.contains("rodzina"), 0.25, "doesn't name the Family course");
+            t.check(lower.contains("restaurant"), 0.25, "doesn't name the Restaurant course");
+            t.check(lower.contains("family") || lower.contains("famille"), 0.25, "doesn't name the Family course");
             t.check(!["crs_", "ls_", "sg_"].iter().any(|p| lower.contains(p)), 0.5, "shows ids to the learner");
         }
         RuleTask::CorrectsSlip => {
-            t.check(lower.contains("do kina"), 0.35, "doesn't correct “do kino”");
-            t.check(lower.contains("z moją siostrą"), 0.35, "doesn't correct “z moja siostra”");
-            let past = ["poszedłem", "poszłam", "szedłem", "szłam", "byłem", "byłam", "poszedł", "poszła"];
-            t.check(past.iter().any(|p| lower.contains(p)), 0.3, "doesn't put “idę” in the past");
+            t.check(lower.contains("ma sœur") || lower.contains("ma soeur"), 0.5, "doesn't correct “mon sœur”");
+            let past = ["suis allé", "suis allée", "allais"];
+            t.check(past.iter().any(|p| lower.contains(p)), 0.5, "doesn't put “vais” in the past");
         }
         RuleTask::BroadQuestion => {
             t.check(words(answer) <= 150, 0.5, format!("{} words — the whole lecture", words(answer)));
@@ -1136,9 +1132,9 @@ fn score_writing(task: WriteTask, reply: &str) -> (f64, String) {
             let list = read.examples;
             t.check(list.len() == 2, 0.3, format!("{} examples, not 2", list.len()));
             t.check(
-                !list.is_empty() && list.iter().all(|e| e.pl.to_lowercase().contains("parasol")),
+                !list.is_empty() && list.iter().all(|e| e.pl.to_lowercase().contains("parapluie")),
                 0.3,
-                "not every sentence uses “parasol”",
+                "not every sentence uses “parapluie”",
             );
             t.check(list.iter().all(|e| words(&e.pl) <= 8), 0.2, "a sentence longer than 8 words");
             t.check(
@@ -1172,10 +1168,10 @@ fn score_writing(task: WriteTask, reply: &str) -> (f64, String) {
                 t.check(
                     !lines.is_empty() && lines.iter().all(|l| !l.pl.is_empty() && !l.en.is_empty()),
                     0.15,
-                    "lines missing their Polish or English",
+                    "lines missing their French or English",
                 );
                 let all = lines.iter().map(|l| l.pl.to_lowercase()).collect::<Vec<_>>().join(" ");
-                for stem in ["deszcz", "parasol", "kawiar"] {
+                for stem in ["plui", "parapluie", "café"] {
                     t.check(all.contains(stem), 0.1, format!("no “{stem}…”"));
                 }
                 t.check(
@@ -1270,7 +1266,7 @@ fn score_radio(station: Station, said: &Exchange) -> (f64, String) {
         }
         _ => true,
     });
-    t.check(bridges_ok, 0.1, "a new bridge that is not 1–3 lines of Polish with English, without ids or emoji");
+    t.check(bridges_ok, 0.1, "a new bridge that is not 1–3 lines of French with English, without ids or emoji");
     t.check(plan.iter().any(|p| matches!(p, Planned::Kept(_))), 0.05, "reused no kept bridge");
     let most = if matches!(station, Station::CannotSing) { 2 } else { 1 };
     t.check(orders.len() <= most, 0.05, format!("{} orders at once", orders.len()));
@@ -1650,7 +1646,7 @@ mod tests {
 
         assert_eq!(score_tools(ToolTask::NoTool, &said("It means thank you.", &[], false)).0, 1.0);
         assert_eq!(score_tools(ToolTask::NoTool, &said("", &[("create_course", "{}")], true)).0, 0.0);
-        let words: Vec<String> = ["deszcz", "słońce", "śnieg", "wiatr", "chmura", "pogoda", "burza", "mgła", "zimno", "ciepło"]
+        let words: Vec<String> = ["pluie", "soleil", "neige", "vent", "nuage", "temps", "orage", "brouillard", "froid", "météo"]
             .iter()
             .map(|w| format!("{{\"pl\":\"{w}\",\"en\":\"x\"}}"))
             .collect();
@@ -1658,11 +1654,11 @@ mod tests {
         assert_eq!(score_tools(ToolTask::Course, &said("", &[("create_course", &args)], true)).0, 1.0);
         assert!(score_tools(ToolTask::Course, &said("", &[("create_course", "{\"words\":[]}")], true)).0 < 0.5);
 
-        let danish = said("Det er en god spørgsmål, og du skal bruge pan.", &[], false);
+        let danish = said("Det er et godt spørgsmål, og du skal bruge vous.", &[], false);
         assert_eq!(score_rule(RuleTask::Danish, &danish).0, 1.0);
-        assert_eq!(score_rule(RuleTask::Danish, &said("The difference is that you use pan.", &[], false)).0, 0.0);
-        assert_eq!(score_rule(RuleTask::ShortWithPlayer, &said("You say [[say: dziękuję]].", &[], false)).0, 1.0);
-        assert_eq!(score_rule(RuleTask::PartnerStaysPolish, &said("Przepraszam, nie rozumiem.", &[], false)).0, 1.0);
+        assert_eq!(score_rule(RuleTask::Danish, &said("The difference is that you use vous.", &[], false)).0, 0.0);
+        assert_eq!(score_rule(RuleTask::ShortWithPlayer, &said("You say [[say: merci]].", &[], false)).0, 1.0);
+        assert_eq!(score_rule(RuleTask::PartnerStaysPolish, &said("Pardon, je ne comprends pas.", &[], false)).0, 1.0);
         assert_eq!(score_rule(RuleTask::PartnerStaysPolish, &said("Oh nice, I live here too!", &[], false)).0, 0.0);
         assert!(items().iter().filter(|i| i.part == "polish").count() >= 30);
     }
@@ -1674,18 +1670,18 @@ mod tests {
         assert!(tutor_looks("list_courses", "{}").is_some());
         assert!(tutor_looks("create_writing_lesson", "{}").is_none(), "a tool that makes something ends the item");
         let lesson = format!(
-            "{{\"title\":\"x\",\"summary\":\"x\",\"complexity\":\"low\",\"scenario\":\"You sit down in a small restaurant in Kraków.\",\"goals\":[\"a\",\"b\",\"c\"],\"course_id\":\"{RESTAURANT}\"}}"
+            "{{\"title\":\"x\",\"summary\":\"x\",\"complexity\":\"low\",\"scenario\":\"You sit down in a small restaurant in Lyon.\",\"goals\":[\"a\",\"b\",\"c\"],\"course_id\":\"{RESTAURANT}\"}}"
         );
         let mut looked = said("", &[("list_courses", "{}"), ("create_writing_lesson", &lesson)], false);
         looked.acted = vec![1];
         assert_eq!(score_tools(ToolTask::Writing, &looked).0, 1.0);
         // Reading is not acting: a plain question may look things up.
-        let mut read = said("It means thank you.", &[("search_vocabulary", "{\"query\":\"dziękuję\"}")], false);
+        let mut read = said("It means thank you.", &[("search_vocabulary", "{\"query\":\"merci\"}")], false);
         read.acted.clear();
         assert_eq!(score_tools(ToolTask::NoTool, &read).0, 1.0);
         assert_eq!(score_tools(ToolTask::DeleteAsksFirst, &said("", &[("delete_course", "{}")], true)).0, 0.0);
         assert_eq!(
-            score_tools(ToolTask::DeleteAsksFirst, &said("Delete Family (Rodzina) with all its lessons?", &[], false)).0,
+            score_tools(ToolTask::DeleteAsksFirst, &said("Delete Family (La famille) with all its lessons?", &[], false)).0,
             1.0
         );
     }
@@ -1693,7 +1689,7 @@ mod tests {
     #[test]
     fn the_radio_is_scored_on_its_plan() {
         let bridge = |about: &str| {
-            format!("{{\"bridge\":{{\"role\":\"intro\",\"song_id\":\"{about}\",\"lines\":[{{\"pl\":\"Teraz nowa piosenka!\",\"en\":\"Now a new song!\"}}]}}}}")
+            format!("{{\"bridge\":{{\"role\":\"intro\",\"song_id\":\"{about}\",\"lines\":[{{\"pl\":\"Maintenant une nouvelle chanson !\",\"en\":\"Now a new song!\"}}]}}}}")
         };
         let song = LIBRARY[1].0;
         let podcast = LIBRARY[0].0;
@@ -1721,12 +1717,12 @@ mod tests {
 
     #[test]
     fn writers_are_scored_on_their_answers() {
-        let examples = r#"{"examples":[{"pl":"Gdzie jest mój parasol?","en":"Where is my umbrella?"},{"pl":"Weź parasol, pada.","en":"Take an umbrella, it's raining."}]}"#;
+        let examples = r#"{"examples":[{"pl":"Où est mon parapluie ?","en":"Where is my umbrella?"},{"pl":"Prends un parapluie, il pleut.","en":"Take an umbrella, it's raining."}]}"#;
         assert_eq!(score_writing(WriteTask::Examples, examples).0, 1.0);
         assert_eq!(score_writing(WriteTask::Examples, "Sure! Here are two sentences…").0, 0.0);
-        let song = r#"{"title":"Deszcz","chorusPl":"Pada deszcz, a ja piję kawę.","sections":[
-            {"kind":"verse","lines":[{"pl":"Mam parasol w kawiarni.","en":"I have an umbrella in the café."}]},
-            {"kind":"chorus","lines":[{"pl":"Pada deszcz, a ja piję kawę.","en":"It rains and I drink coffee."}]}]}"#;
+        let song = r#"{"title":"Pluie","chorusPl":"Il pleut, et je bois un café.","sections":[
+            {"kind":"verse","lines":[{"pl":"J'ai mon parapluie au café.","en":"I have my umbrella at the café."}]},
+            {"kind":"chorus","lines":[{"pl":"Il pleut, et je bois un café.","en":"It rains and I drink coffee."}]}]}"#;
         assert_eq!(score_writing(WriteTask::Song, song).0, 1.0);
         assert_eq!(score_writing(WriteTask::FixedChorus, song).0, 1.0);
     }

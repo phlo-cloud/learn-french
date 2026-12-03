@@ -208,7 +208,7 @@ fn clean_lines(lines: Vec<BridgeLine>) -> Result<Vec<BridgeLine>> {
         .filter(|l| !l.pl.is_empty())
         .collect();
     if lines.is_empty() {
-        return Err(Error::msg("A bridge needs at least one line with its Polish."));
+        return Err(Error::msg("A bridge needs at least one line with its French."));
     }
     if lines.len() > BRIDGE_LINES {
         return Err(Error::msg(format!("A bridge is at most {BRIDGE_LINES} lines.")));

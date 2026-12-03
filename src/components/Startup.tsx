@@ -68,7 +68,7 @@ export function Startup({
       <Stack gap={4} align="center">
         {failed ? null : <Spinner />}
         <Text tone="dim">
-          {failed ? "Something went wrong while starting" : "Przygotowuję…"}
+          {failed ? "Something went wrong while starting" : "Préparation…"}
         </Text>
         {upgrading ? (
           <Text variant="small" tone="dim" align="center">

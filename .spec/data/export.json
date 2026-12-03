@@ -53,7 +53,7 @@
     {
       "id": "export.file-name",
       "type": "text",
-      "value": "polski-YYYY-MM-DD.sqlite",
+      "value": "francais-YYYY-MM-DD.sqlite",
       "description": "The file name an export suggests."
     }
   ],

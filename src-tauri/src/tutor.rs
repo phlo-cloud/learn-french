@@ -395,13 +395,13 @@ fn sentence_schema() -> Value {
                 "en": { "type": "string" },
                 "endings": {
                     "type": "array",
-                    "description": "The sentence's words that stand in another form than their dictionary form (a case ending, a conjugated verb), for the word-order tiles: the learner sees the dictionary form and picks the ending. Leave out words already in their dictionary form.",
+                    "description": "The sentence's words that stand in another form than their dictionary form (a conjugated verb, an agreed adjective), for the word-order tiles: the learner sees the dictionary form and picks the form. Leave out words already in their dictionary form.",
                     "items": {
                         "type": "object",
                         "properties": {
-                            "form": { "type": "string", "description": "The word exactly as it stands in the sentence, e.g. \"kawę\"" },
-                            "base": { "type": "string", "description": "Its dictionary form, e.g. \"kawa\"" },
-                            "wrong": { "type": "array", "items": { "type": "string" }, "description": "Two other real forms of the same word that are wrong here, e.g. [\"kawy\", \"kawą\"]" }
+                            "form": { "type": "string", "description": "The word exactly as it stands in the sentence, e.g. \"parlons\"" },
+                            "base": { "type": "string", "description": "Its dictionary form, e.g. \"parler\"" },
+                            "wrong": { "type": "array", "items": { "type": "string" }, "description": "Two other real forms of the same word that are wrong here, e.g. [\"parlez\", \"parlent\"]" }
                         },
                         "required": ["form", "base", "wrong"]
                     }
@@ -570,7 +570,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "title": { "type": "string", "description": "Short, e.g. \"Where do you live?\"" },
                     "summary": { "type": "string", "description": "One sentence: what the learner does" },
                     "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "How much French it takes: low — a few simple sentences; medium — a short exchange; high — a real conversation. How simply the partner writes follows the course's level (or the lesson's own)." },
-                    "scenario": { "type": "string", "description": "The situation in English, to the learner: where they are and who they are writing with, e.g. \"You've just moved in. Your new neighbour Pani Ewa stops you on the stairs.\"" },
+                    "scenario": { "type": "string", "description": "The situation in English, to the learner: where they are and who they are writing with, e.g. \"You've just moved in. Your new neighbour Madame Moreau stops you on the stairs.\"" },
                     "goals": { "type": "array", "items": { "type": "string" }, "description": "1–4 things the learner has to get across, e.g. \"Say which city you live in\", \"Say who you live with\"" },
                     "period_days": { "type": "integer", "description": "Days between check-ins; leave out for the default" },
                     "course_id": { "type": "string", "pattern": "^crs_[0-7][0-9a-hjkmnp-tv-z]{25}$", "description": "The course to file it in; leave out only for a one-off that fits no course (it goes in \"Other lessons\")" }
@@ -637,7 +637,7 @@ pub fn tool_definitions() -> Vec<Tool> {
             json!({
                 "type": "object",
                 "properties": {
-                    "title": { "type": "string", "description": "Short, e.g. \"Iść — to go (on foot)\"" },
+                    "title": { "type": "string", "description": "Short, e.g. \"Aller — to go\"" },
                     "summary": { "type": "string", "description": "One sentence: what the lesson covers" },
                     "complexity": { "type": "string", "enum": ["low", "medium", "high"], "description": "By how hard the subject is: low ≈ 1–2 min, medium ≈ 5–10 min, high ≈ 20+ min" },
                     "content": { "type": "string", "description": "The lesson in markdown: explanation, a table or examples with translations. Correct French only. Write every French example as [[say: …]] so it can be heard, its translation outside the tag." },
@@ -714,17 +714,17 @@ pub fn tool_definitions() -> Vec<Tool> {
                     "things": word_schema(),
                     "statements": {
                         "type": "array",
-                        "description": "Optional, 0–6 \"Where is it?\" sentences about where two of the things are in the scene, for learners ready for prepositions with cases. The picture is drawn to match, and a sentence it does not bear out is left out.",
+                        "description": "Optional, 0–6 \"Where is it?\" sentences about where two of the things are in the scene, for learners ready for spatial prepositions. The picture is drawn to match, and a sentence it does not bear out is left out.",
                         "items": {
                             "type": "object",
                             "properties": {
-                                "pl": { "type": "string", "description": "e.g. \"Kot jest pod stołem.\"" },
+                                "pl": { "type": "string", "description": "e.g. \"Le chat est sous la table.\"" },
                                 "en": { "type": "string", "description": "e.g. \"The cat is under the table.\"" },
                                 "subject": { "type": "string", "description": "The thing that is somewhere: its French exactly as in things, e.g. \"chat\"" },
                                 "preposition": { "type": "string", "enum": crate::scenes::PREPOSITIONS },
                                 "object": { "type": "string", "description": "The thing it is placed by: its French exactly as in things, e.g. \"table\"" },
-                                "phrase": { "type": "string", "description": "The words of pl that say where, exactly as written there, e.g. \"pod stołem\"" },
-                                "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 phrases for a clearly different place, correctly inflected, e.g. [\"na stole\", \"obok stołu\"] — never one that could also be true (not \"nad\" for \"na\")" }
+                                "phrase": { "type": "string", "description": "The words of pl that say where, exactly as written there, e.g. \"sous la table\"" },
+                                "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 phrases for a clearly different place, e.g. [\"sur la table\", \"à côté de la table\"] — never one that could also be true (not \"au-dessus\" for \"sur\")" }
                             },
                             "required": ["pl", "en", "subject", "preposition", "object", "phrase", "wrong"]
                         }
@@ -764,7 +764,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                         "items": {
                             "type": "object",
                             "properties": {
-                                "name": { "type": "string", "description": "As written in the story, e.g. \"Ola\"" },
+                                "name": { "type": "string", "description": "As written in the story, e.g. \"Camille\"" },
                                 "look": { "type": "string", "description": "How they look, in English, short and concrete: \"a girl of about ten with a red raincoat and two dark plaits\"" },
                                 "gender": { "type": "string", "enum": ["f", "m"], "description": "The voice their lines are read in." }
                             },
@@ -796,7 +796,7 @@ pub fn tool_definitions() -> Vec<Tool> {
                                     "type": "object",
                                     "description": "Asked after this panel: who, what or where.",
                                     "properties": {
-                                        "prompt": { "type": "string", "description": "e.g. \"Who is looking for the dog?\" or \"Gdzie śpi Burek?\"" },
+                                        "prompt": { "type": "string", "description": "e.g. \"Who is looking for the dog?\" or \"Où dort Milou ?\"" },
                                         "answer": { "type": "string" },
                                         "wrong": { "type": "array", "items": { "type": "string" }, "description": "1–3 wrong answers, as long as the right one" }
                                     },
@@ -3574,7 +3574,7 @@ pub async fn tutor_talk_about(
             // line as the meaning: the word itself is what is not known).
             "line" | "lyric" | "story" => match (polish, meaning) {
                 (Some(pl), Some(en)) if !pl.trim().is_empty() => (pl.trim().to_string(), en.trim().to_string()),
-                _ => return Err(Error::msg("A line needs its Polish and meaning.")),
+                _ => return Err(Error::msg("A line needs its French and meaning.")),
             },
             other => return Err(Error::msg(format!("Cannot talk about a '{other}'."))),
         };

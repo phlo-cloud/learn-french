@@ -84,7 +84,7 @@ export function WordPopover({ tapped, gloss, onAsk }: { tapped: Tapped; gloss: G
       aria-label={`“${tapped.word}”`}
       style={{ "--top": `${top}px`, "--left": `${tapped.left}px` }}
     >
-      <Text variant="lead" weight="bold" tone="polish" selectable>
+      <Text variant="lead" weight="bold" tone="french" selectable>
         {tapped.word}
       </Text>
       {gloss ? (

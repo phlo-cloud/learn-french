@@ -27,9 +27,9 @@ import type { Lesson, LessonOverview, Stats, CourseProgress } from "../lib/schem
 
 function greeting(): string {
   const hour = new Date().getHours();
-  if (hour < 11) return "Bonjour";
-  if (hour < 18) return "Salut";
-  return "Dobry wieczór";
+  if (hour < 12) return "Bonjour";
+  if (hour < 18) return "Bon après-midi";
+  return "Bonsoir";
 }
 
 /** What "Add levels" asks the tutor. */
@@ -55,11 +55,11 @@ function masteredLine(stats: Stats): string {
 /** A celebration for a finished day, varied by the day. */
 function celebration(day: number): string {
   const lines = [
-    "Today's lessons are done! 🎉",
-    "Brilliant — all done! 🎉",
-    "That's the day done! 🌟",
-    "Well done! 🎉",
-    "All done for today! 🙌",
+    "Bravo — today's lessons are done! 🎉",
+    "Très bien — all done! 🎉",
+    "C'est fait — that's the day done! 🌟",
+    "Chapeau — well done! 🎉",
+    "Magnifique — all done for today! 🙌",
   ];
   return lines[((day % lines.length) + lines.length) % lines.length];
 }

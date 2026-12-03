@@ -508,7 +508,7 @@ pub async fn export_database( app: tauri::AppHandle, db: State<'_, Db>, include_
             .bind::<Text, _>(snapshot.to_string_lossy().to_string())
             .execute(conn)?;
         let (y, m, d) = civil_date(db::today(conn));
-        format!("polski-{y:04}-{m:02}-{d:02}.sqlite")
+        format!("francais-{y:04}-{m:02}-{d:02}.sqlite")
     };
 
     if !include_keys {

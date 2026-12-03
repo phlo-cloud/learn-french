@@ -869,12 +869,12 @@ pub async fn writing_scaffold(db: State<'_, Db>, lesson_id: LessonId) -> Result<
         return Ok(help);
     }
     let prompt = format!(
-        "A beginner learning Polish is about to write a short chat in Polish. The situation:\n{}\n\n\
+        "A beginner learning French is about to write a short chat in French. The situation:\n{}\n\n\
          Their goals:\n{}\n\n\
          For each goal give a simple sentence starter they can finish, and 4–6 useful words or \
          short phrases (in the form they would use them in the sentence), each with its English \
-         meaning. Simple, correct, everyday Polish (A1). Reply with only JSON: \
-         {{\"goals\": [{{\"goal\": \"…\", \"starter\": {{\"pl\": \"Mam…\", \"en\": \"I have…\"}}, \
+         meaning. Simple, correct, everyday French (A1). Reply with only JSON: \
+         {{\"goals\": [{{\"goal\": \"…\", \"starter\": {{\"pl\": \"J'ai…\", \"en\": \"I have…\"}}, \
          \"words\": [{{\"pl\": \"…\", \"en\": \"…\"}}]}}]}}",
         detail.content,
         detail.objectives.iter().map(|o| format!("- {o}")).collect::<Vec<_>>().join("\n"),
@@ -920,12 +920,12 @@ pub async fn writing_hint(db: State<'_, Db>, checkin_id: CheckinId) -> Result<St
         .collect::<Vec<_>>()
         .join("\n");
     let prompt = format!(
-        "A beginner is writing a chat in Polish. Goals:\n{}\n\nThe chat so far:\n{}\n\n\
-         Give one hint for their next message: a short, simple Polish sentence that answers the \
+        "A beginner is writing a chat in French. Goals:\n{}\n\nThe chat so far:\n{}\n\n\
+         Give one hint for their next message: a short, simple French sentence that answers the \
          partner and moves toward a goal not reached yet, with one or two key words left as \
          blanks (___) for them to fill in, then the English meaning in parentheses, then the \
          missing words' English in brackets. One line, nothing else. Example: \
-         Mam ___ i ___. (I have a kitchen and a bedroom.) [kitchen, bedroom]",
+         J'ai ___ et ___. (I have a kitchen and a bedroom.) [a kitchen, a bedroom]",
         detail.objectives.iter().map(|o| format!("- {o}")).collect::<Vec<_>>().join("\n"),
         if chat.is_empty() { "(nothing yet)".into() } else { chat },
     );

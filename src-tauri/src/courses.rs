@@ -367,8 +367,8 @@ pub fn grammar_course(conn: &mut Conn) -> Result<CourseId> {
         conn,
         "grammar-essentials",
         "Grammar essentials",
-        "Podstawy gramatyki",
-        "Być and mieć, verb patterns, gender, the cases, and when to say ty or Pan.",
+        "Les bases de la grammaire",
+        "Être and avoir, verb groups, gender, articles, and when to say tu or vous.",
     )?;
     diesel::update(courses::table.find(id)).set(courses::created_at.eq(0)).execute(conn)?;
     Ok(id)

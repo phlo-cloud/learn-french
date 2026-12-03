@@ -48,8 +48,8 @@ fn listening_objectives(complexity: &str) -> Vec<String> {
         objectives.push("Fill in a missing word in a line of the song".into());
     }
     if complexity == "high" {
-        objectives.push("Explain the grammar of a line (case, verb form, agreement)".into());
-        objectives.push("Retell what the song is about in simple Polish".into());
+        objectives.push("Explain the grammar of a line (tense, gender, agreement)".into());
+        objectives.push("Retell what the song is about in simple French".into());
     }
     objectives
 }

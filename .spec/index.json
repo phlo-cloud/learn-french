@@ -1,15 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
-  "title": "Polski",
-  "summary": "A Polish learning app for English speakers: small lessons filed in courses, built to order by an AI tutor.",
+  "title": "Français",
+  "summary": "A French learning app for English speakers: small lessons filed in courses, built to order by an AI tutor.",
   "order": 0,
-  "description": "Polski teaches Polish to an adult who speaks English, in small lessons filed in courses that a tutor builds to order. It is a native Android and macOS app that keeps everything on the learner's devices. The AI features are optional and run on the learner's own keys.\n\nDansk is the same product for Danish, in a separate codebase.",
+  "description": "Français teaches French to an adult who speaks English, in small lessons filed in courses that a tutor builds to order. It is a native Android and macOS app that keeps everything on the learner's devices. The AI features are optional and run on the learner's own keys.",
   "stories": [
     {
       "id": "US-POL-1",
-      "as": "an adult who speaks English and wants Polish for something in their own life",
+      "as": "an adult who speaks English and wants French for something in their own life",
       "want": "lessons made for exactly that",
-      "soThat": "I learn the Polish I will use",
+      "soThat": "I learn the French I will use",
       "requirements": [
         "#POL-3",
         "#PRIN-1"

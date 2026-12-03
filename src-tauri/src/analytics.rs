@@ -220,7 +220,7 @@ pub struct AttemptView {
 pub fn exercise_label(kind: &str) -> String {
     match kind {
         "recognise" => "Pick the meaning",
-        "produce" => "Pick the Polish",
+        "produce" => "Pick the French",
         "type" => "Write it",
         "wordOrder" => "Build the sentence",
         "wordOrderTwo" => "Build it, two endings",

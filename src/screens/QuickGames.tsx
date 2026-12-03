@@ -37,7 +37,7 @@ const GAMES: { kind: QuickGameKind; title: string; icon: string; blurb: string }
   { kind: "match", title: "Match pairs", icon: "🔗", blurb: "Eight pairs against the clock" },
   { kind: "flip", title: "Flip and match", icon: "🃏", blurb: "Memory cards: a word and its picture" },
   { kind: "dictation", title: "Dictation", icon: "✍️", blurb: "Write down five sentences you hear" },
-  { kind: "sounds", title: "Sound pairs", icon: "👂", blurb: "Proszę or prosię? Tell them apart" },
+  { kind: "sounds", title: "Sound pairs", icon: "👂", blurb: "Tout or tu? Tell them apart" },
   { kind: "say", title: "Say it", icon: "🎙️", blurb: "Say five sentences you've met out loud" },
 ];
 
