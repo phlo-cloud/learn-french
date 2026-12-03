@@ -94,7 +94,7 @@ export function SongComposer({
                   <textarea
                     rows={2}
                     value={brief}
-                    placeholder="e.g. ordering breakfast in a café in Kraków"
+                    placeholder="e.g. ordering breakfast in a café in Lyon"
                     onChange={(event) => setBrief(event.target.value)}
                   />
                 </Field>
@@ -107,7 +107,7 @@ export function SongComposer({
                 {chorusChoice === "custom" ? (
                   <input
                     value={customChorus}
-                    placeholder="Polish sentence, e.g. Poproszę kawę z mlekiem"
+                    placeholder="French sentence, e.g. Un café au lait, s'il vous plaît"
                     onChange={(event) => setCustomChorus(event.target.value)}
                   />
                 ) : null}
@@ -181,7 +181,7 @@ export function SongComposer({
               <Field label="Title">
                 <input value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
               </Field>
-              <Field label="Chorus (Polish)">
+              <Field label="Chorus (French)">
                 <input
                   value={draft.chorusPl}
                   onChange={(event) => setDraft({ ...draft, chorusPl: event.target.value })}
@@ -198,7 +198,7 @@ export function SongComposer({
               </Field>
               <Field
                 label="Lyrics"
-                hint="One phrase per line: English | Polish. Verses sing the English, then the Polish; the chorus only the Polish. Section names go in brackets, like [Chorus]."
+                hint="One phrase per line: English | French. Verses sing the English, then the French; the chorus only the French. Section names go in brackets, like [Chorus]."
               >
                 <textarea
                   className="lyrics-editor"

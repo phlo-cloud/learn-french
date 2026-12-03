@@ -43,7 +43,7 @@ function bridge(n: number): QueueItem {
     id: id("brg", n),
     songId: null,
     role: "station",
-    lines: [{ pl: "Słuchasz Polskiego Radia.", en: "You are listening to Polski Radio." }],
+    lines: [{ pl: "Vous écoutez Français Radio.", en: "You are listening to Français Radio." }],
     format: "pairs",
     audioFileId: id("fl", 100 + n),
     audioPath: "",

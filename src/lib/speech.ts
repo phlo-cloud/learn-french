@@ -29,19 +29,19 @@ const aiVoiceReady = () => hasKey && hasVoice;
 /** Names the actual blocker, rather than blaming whichever engine ran last. */
 function unavailableReason(): string {
   if (hasVoice && !hasKey) {
-    return "Add your OpenRouter API key in Settings → AI — the Polish voice needs it.";
+    return "Add your OpenRouter API key in Settings → AI — the French voice needs it.";
   }
   if (hasKey && !hasVoice) {
-    return "Choose a Polish voice in Settings → Voices & sound to hear this.";
+    return "Choose a French voice in Settings → Voices & sound to hear this.";
   }
-  return "No speech on this device yet. Set up an OpenRouter key in Settings → AI to hear Polish.";
+  return "No speech on this device yet. Set up an OpenRouter key in Settings → AI to hear French.";
 }
 
 // ---------------------------------------------------------------- native path
 
 let cachedVoice: SpeechSynthesisVoice | null | undefined;
 
-function polishVoice(): SpeechSynthesisVoice | null {
+function frenchVoice(): SpeechSynthesisVoice | null {
   if (cachedVoice !== undefined) return cachedVoice;
   if (typeof speechSynthesis === "undefined") {
     cachedVoice = null;
@@ -50,7 +50,7 @@ function polishVoice(): SpeechSynthesisVoice | null {
   const voices = speechSynthesis.getVoices();
   // Voices load asynchronously on some platforms; don't cache an empty answer.
   if (voices.length === 0) return null;
-  cachedVoice = voices.find((v) => v.lang.toLowerCase().startsWith("pl")) ?? null;
+  cachedVoice = voices.find((v) => v.lang.toLowerCase().startsWith("fr")) ?? null;
   return cachedVoice;
 }
 
@@ -69,9 +69,9 @@ function speakNatively(text: string, rate: number): boolean {
   try {
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "pl-PL";
+    utterance.lang = "fr-FR";
     utterance.rate = rate * speed;
-    const voice = polishVoice();
+    const voice = frenchVoice();
     if (voice) utterance.voice = voice;
     speechSynthesis.speak(utterance);
     return true;

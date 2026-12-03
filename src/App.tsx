@@ -815,7 +815,7 @@ export default function App() {
       <nav className="nav" aria-label="Main navigation">
         <div className="nav-brand" aria-hidden="true">
           <Logo size={40} />
-          <span>Polski</span>
+          <span>Français</span>
         </div>
         {TABS.map((entry) => {
           const Icon = NavIcon[entry.icon];

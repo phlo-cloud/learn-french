@@ -1,4 +1,4 @@
-package com.polski.songplayer
+package cloud.phlo.francais.songplayer
 
 import androidx.core.content.FileProvider
 

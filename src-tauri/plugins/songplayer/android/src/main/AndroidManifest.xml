@@ -11,7 +11,7 @@
 
     <application>
         <service
-            android:name="com.polski.songplayer.PlaybackService"
+            android:name="cloud.phlo.francais.songplayer.PlaybackService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -20,13 +20,13 @@
             </intent-filter>
         </service>
         <service
-            android:name="com.polski.songplayer.WorkService"
+            android:name="cloud.phlo.francais.songplayer.WorkService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
         <!-- Hands a song's MP3 to another app through the share sheet. A
              subclass, so it never collides with another library's provider. -->
         <provider
-            android:name="com.polski.songplayer.ShareFileProvider"
+            android:name="cloud.phlo.francais.songplayer.ShareFileProvider"
             android:authorities="${applicationId}.songplayer.share"
             android:exported="false"
             android:grantUriPermissions="true">

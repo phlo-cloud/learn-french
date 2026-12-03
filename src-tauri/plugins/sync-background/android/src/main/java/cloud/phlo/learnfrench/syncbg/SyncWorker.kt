@@ -1,4 +1,4 @@
-package com.madsbuch.learnpolish.syncbg
+package cloud.phlo.learnfrench.syncbg
 
 import android.content.Context
 import android.util.Log
@@ -24,8 +24,8 @@ class SyncWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     }
 
     companion object {
-        const val TAG = "Polski"
-        const val NAME = "polski-sync"
+        const val TAG = "Français"
+        const val NAME = "francais-sync"
         const val KEY_DB_PATH = "dbPath"
     }
 }

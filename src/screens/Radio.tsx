@@ -92,7 +92,7 @@ export function RadioCard({ onOpen }: { onOpen: () => void }) {
     }
   }
 
-  const title = !on ? "Polski Radio" : !current ? "Starting…" : current.bridge ? "Between songs" : current.song.title;
+  const title = !on ? "Français Radio" : !current ? "Starting…" : current.bridge ? "Between songs" : current.song.title;
   const detail = !on
     ? "Your songs and podcasts, new ones made as it plays, and the news"
     : minutes > 0
@@ -203,11 +203,11 @@ export function RadioScreen({
       info={
         <>
           <p>
-            Polski Radio plays your songs and podcasts, and keeps making new ones for you while it plays: songs from
+            Français Radio plays your songs and podcasts, and keeps making new ones for you while it plays: songs from
             the words you are learning, podcasts on what interests you, and the day's news.
           </p>
           <p>
-            Short spoken bridges link what plays, in Polish with the English. Everything new lands in your library
+            Short spoken bridges link what plays, in French with the English. Everything new lands in your library
             and stays there; the radio orders nothing while it is paused.
           </p>
         </>
@@ -218,9 +218,9 @@ export function RadioScreen({
       {!on ? (
         <Hero>
           <Stack gap={2} align="center">
-            <h2 className="t-center">Polski Radio</h2>
+            <h2 className="t-center">Français Radio</h2>
             <Text align="center" tone="dim">
-              Your library, new songs and podcasts, and the news — in Polish, between your other things.
+              Your library, new songs and podcasts, and the news — in French, between your other things.
             </Text>
             <Button variant="primary" wide loading={starting} onClick={() => void start()}>
               Tune in
@@ -316,15 +316,15 @@ export function RadioScreen({
           <List>
             <SettingRow
               label="How bridges are spoken"
-              description="Each line in English, then in Polish; or only in Polish, with the English shown."
+              description="Each line in English, then in French; or only in French, with the English shown."
               stacked
               control={
                 <Segmented
                   value={format}
                   onChange={changeFormat}
                   options={[
-                    { value: "pairs", label: "English, then Polish" },
-                    { value: "immersion", label: "Only Polish" },
+                    { value: "pairs", label: "English, then French" },
+                    { value: "immersion", label: "Only French" },
                   ]}
                 />
               }

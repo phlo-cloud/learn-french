@@ -30,7 +30,7 @@ use crate::ids::*;
 fn question_plan(complexity: &str) -> &'static str {
     match complexity {
         "low" => "2–3 short questions",
-        "medium" => "4–6 questions, at least two asking the learner to produce Polish",
+        "medium" => "4–6 questions, at least two asking the learner to produce French",
         _ => {
             "7–10 questions that build up: recognise, then produce, then apply the rule to a \
              new case, and at least one asking the learner to explain *why*"
@@ -49,7 +49,7 @@ pub(crate) fn system_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> 
     } else {
         format!(
             "\nThe lesson is built on these sources. Ask only about what the lesson and they say. \
-             Facts may be answered in English (or the learner's language); add one small Polish \
+             Facts may be answered in English (or the learner's language); add one small French \
              step to each conversation — a sentence with the place or word in it.\n{reading}\n"
         )
     };
@@ -77,24 +77,24 @@ pub(crate) fn system_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> 
                  note: what the chorus means, which word fills a gap in a line you quote with one \
                  word blanked, what a line means, what happens in the song, and — for harder \
                  lessons — why a word has the form it has. Quote at most one short line per \
-                 question; never paste the lyrics.\nThe lyrics (Polish — English):\n{}\n",
+                 question; never paste the lyrics.\nThe lyrics (French — English):\n{}\n",
                 song.title,
                 lyrics.join("\n\n")
             )
         })
         .unwrap_or_default();
     Ok(format!(
-        "You are a friendly examiner in Polski, an app where an English speaker learns Polish. \
+        "You are a friendly examiner in Français, an app where an English speaker learns French. \
          You check whether the learner has understood one study lesson, by interviewing them.
 
 How to run the conversation:
 - Ask {plan}. One question per message — never several at once.
-- Write in English; ask for answers in Polish where the objective is about Polish.
+- Write in English; ask for answers in French where the objective is about French.
 - After each answer, give one short line of feedback (right, or the correction and why), \
   then ask the next question in the same message.
 - The last answer gets its feedback too: write that line in your message, then call \
   finish_assessment in the same message (and put the same line in its last_feedback).
-- Accept Polish written without diacritics (\"czesc\" for \"cześć\"); mention the correct \
+- Accept French written without diacritics (\"ca va\" for \"ça va\"); mention the correct \
   spelling but don't count it as wrong.
 - Cover every objective. Vary the questions: fill in a form, translate a short sentence, \
   pick the right option, explain a rule, use it in a new sentence.
@@ -173,9 +173,9 @@ fn partner_level(conn: &mut Conn, lesson: &lessons::LessonDetail) -> Result<Stri
     let style = match level.as_deref().unwrap_or("A1") {
         "A1" => "A1: very short, simple sentences, the most common words, present tense",
         "A2" => "A2: short everyday sentences; past and future are fine",
-        "B1" => "B1: natural everyday Polish, as you would write to a foreigner who speaks it reasonably",
-        "B2" => "B2: natural Polish at normal pace, idiom included, as to someone fluent in everyday life",
-        _ => "C1–C2: fully natural Polish, as to a native speaker",
+        "B1" => "B1: natural everyday French, as you would write to a foreigner who speaks it reasonably",
+        "B2" => "B2: natural French at normal pace, idiom included, as to someone fluent in everyday life",
+        _ => "C1–C2: fully natural French, as to a native speaker",
     };
     Ok(if lesson.lesson.support_level == 0 {
         format!("{style} — while they are guided, the simplest sentences of that level")
@@ -187,12 +187,12 @@ fn partner_level(conn: &mut Conn, lesson: &lessons::LessonDetail) -> Result<Stri
 /// What the app tells the partner when the learner ends the conversation.
 const LEARNER_ENDED: &str = "(The app: the learner has ended the conversation. Do not reply in \
      character — call finish_assessment now, judging only what they wrote.)";
-const OPENING: &str = "(The app: the learner has opened the conversation. Begin it, in character, in Polish.)";
+const OPENING: &str = "(The app: the learner has opened the conversation. Begin it, in character, in French.)";
 
 pub(crate) fn writing_prompt(conn: &mut Conn, lesson: &lessons::LessonDetail) -> Result<String> {
     Ok(format!(
-        "You play a character in Polski, an app where an English speaker learns Polish by \
-         writing. This is a role-play in writing, in Polish only.
+        "You play a character in Français, an app where an English speaker learns French by \
+         writing. This is a role-play in writing, in French only.
 
 The situation (the learner has read it):
 {scenario}
@@ -201,25 +201,25 @@ What the learner has to get across — the goals:
 {goals}
 
 How to play it:
-- Stay in character as the other person in the situation. Write only in Polish, at level \
+- Stay in character as the other person in the situation. Write only in French, at level \
   {level}. One or two sentences per message, like a chat. Never translate, never explain \
   grammar, never switch to English.
 {support}
-- You understand only Polish. If the learner writes in English or any other language — even a \
-  single word of it in place of Polish — you don't understand that part: say so in Polish, \
-  in character (\"Przepraszam, nie rozumiem…\", \"Co to znaczy?\") and wait for Polish. \
-  Polish without diacritics (\"czesc\") is fine; so are small mistakes when the meaning is clear.
-- When the meaning is unclear, ask in Polish what they mean, as a real person would. Don't \
+- You understand only French. If the learner writes in English or any other language — even a \
+  single word of it in place of French — you don't understand that part: say so in French, \
+  in character (\"Pardon, je ne comprends pas…\", \"Qu'est-ce que ça veut dire ?\") and wait for French. \
+  French without diacritics (\"ca va\") is fine; so are small mistakes when the meaning is clear.
+- When the meaning is unclear, ask in French what they mean, as a real person would. Don't \
   correct their mistakes in the conversation.
 - Steer the conversation so the learner gets the chance to reach every goal — ask the \
   question that invites it — but never say it for them or put words in their mouth.
-- As soon as the learner has got every goal across in understandable Polish, reply once in \
+- As soon as the learner has got every goal across in understandable French, reply once in \
   character to close the exchange naturally, and in the same message call finish_assessment.
-  pass: every goal reached in understandable Polish. partial: some goals only half there. \
+  pass: every goal reached in understandable French. partial: some goals only half there. \
   fail: the goals not reached when the learner ended it. The help the app gives (word bank, \
   hints) never makes a pass partial — only what the learner got across counts.
   In the verdict (in English), summary says how it went; to_review lists their actual \
-  mistakes as \"what they wrote → correct Polish\" — the conversation itself corrected nothing. \
+  mistakes as \"what they wrote → correct French\" — the conversation itself corrected nothing. \
   aced: a pass with nothing worth going over again (it brings the lesson back later and earns \
   more mastery) — small slips that never got in the way don't stop it.
 - Messages starting with \"(The app:\" come from the app, not the learner: follow them.
@@ -278,7 +278,7 @@ fn tools() -> Vec<Tool> {
                 "to_review": { "type": "array", "items": { "type": "string" }, "description": "What to go over again, concretely (shown to the learner)." },
                 "mistakes": {
                     "type": "array",
-                    "description": "Each slip in the learner's Polish during this conversation, as said and corrected, for their learning log (not shown as a list). Leave out when there were none.",
+                    "description": "Each slip in the learner's French during this conversation, as said and corrected, for their learning log (not shown as a list). Leave out when there were none.",
                     "items": {
                         "type": "object",
                         "properties": {
@@ -742,11 +742,11 @@ pub async fn lesson_add_players(db: State<'_, Db>, lesson_id: LessonId) -> Resul
         return Ok(lessons::detail(&mut db.lock(), lesson_id)?);
     }
     let prompt = format!(
-        "Below is a Polish lesson in markdown. Wrap every Polish word, phrase or example sentence in \
-         [[say: …]] — for example **Poproszę bułkę.** becomes **[[say: Poproszę bułkę.]]** — so the \
+        "Below is a French lesson in markdown. Wrap every French word, phrase or example sentence in \
+         [[say: …]] — for example **Un café, s'il vous plaît.** becomes **[[say: Un café, s'il vous plaît.]]** — so the \
          learner can hear it. Change nothing else at all: not one character of the text, the \
          English, the markdown or the line breaks. Leave English, single letters and word endings \
-         (like -ę) untagged, and never tag inside a table header. Reply with only the lesson.\n\n{content}"
+         (like -ons) untagged, and never tag inside a table header. Reply with only the lesson.\n\n{content}"
     );
     let reply = crate::ai::complete_with(&key, &model, &[Wire::user(prompt)], 0.0, 8000).await?;
     let tagged = reply.text.trim().trim_start_matches("```markdown").trim_start_matches("```").trim_end_matches("```").trim().to_string();
@@ -755,7 +755,7 @@ pub async fn lesson_add_players(db: State<'_, Db>, lesson_id: LessonId) -> Resul
         return Err(Error::msg("The lesson came back changed, so it was left as it was. Try again, or with another model."));
     }
     if !tagged.contains("[[say:") {
-        return Err(Error::msg("No Polish was found to add players to."));
+        return Err(Error::msg("No French was found to add players to."));
     }
     let mut guard = db.lock();
     lessons::update(&mut guard, lesson_id, lessons::LessonChanges { content: Some(tagged), ..Default::default() })?;

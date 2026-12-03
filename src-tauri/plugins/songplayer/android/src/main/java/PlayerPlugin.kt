@@ -1,4 +1,4 @@
-package com.polski.songplayer
+package cloud.phlo.francais.songplayer
 
 import android.app.Activity
 import android.content.ClipData
@@ -243,7 +243,7 @@ class PlayerPlugin(private val activity: Activity) : Plugin(activity) {
         val metadata = MediaMetadata.Builder()
             .setTitle(item.title)
             .setArtist(item.artist)
-            .setAlbumTitle("Polski")
+            .setAlbumTitle("Français")
             .setArtworkUri(item.artwork?.let { Uri.fromFile(File(it)) })
             .build()
         return MediaItem.Builder()
@@ -478,7 +478,7 @@ class PlayerPlugin(private val activity: Activity) : Plugin(activity) {
             if (args.enabled) {
                 if (multicastLock == null) {
                     val wifi = activity.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-                    multicastLock = wifi.createMulticastLock("polski:discovery").apply {
+                    multicastLock = wifi.createMulticastLock("francais:discovery").apply {
                         setReferenceCounted(false)
                         acquire()
                     }

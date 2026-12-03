@@ -1,4 +1,4 @@
-package com.polski.songplayer
+package cloud.phlo.francais.songplayer
 
 import android.os.Handler
 import android.os.Looper

@@ -130,8 +130,8 @@ async fn post_once(key: &str, body: &impl Serialize) -> std::result::Result<(req
         .post(format!("{BASE_URL}/chat/completions"))
         .bearer_auth(key)
         // OpenRouter uses these for attribution on its dashboard.
-        .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("HTTP-Referer", "https://github.com/phlo-cloud/learn-french")
+        .header("X-Title", "Français")
         .json(body)
         .send()
         .await?;
@@ -435,9 +435,9 @@ pub async fn generate_image_shaped(
 /// it can put in a reply: `[[say: …]]` shows the Polish with 🔊 (normal) and
 /// 🐢 (slow) buttons.
 pub const SAY_PLAYER: &str = "\
-Audio: write [[say: rozgrzewka]] to give the learner a small player for Polish — they can hear \
-it normally and slowly. Use it for the Polish words and example sentences in your reply, in \
-place of italics: [[say: Siedzę przy kominku.]] (\"I'm sitting by the fireplace.\"). Polish \
+Audio: write [[say: bonjour]] to give the learner a small player for French — they can hear \
+it normally and slowly. Use it for the French words and example sentences in your reply, in \
+place of italics: [[say: Je suis au café.]] (\"I'm at the café.\"). French \
 only, one word, phrase or sentence per tag; keep the translation outside it. Only whole words: \
 never tag syllables or pieces of a word (a voice can't say \"grzew\" on its own) — write a \
 breakdown as plain text (roz-grzew-ka) and give the whole word a player; its slow version says \
@@ -1236,8 +1236,8 @@ async fn stream_once(
     let response = crate::http::ai()
         .post(format!("{BASE_URL}/chat/completions"))
         .bearer_auth(key)
-        .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("HTTP-Referer", "https://github.com/phlo-cloud/learn-french")
+        .header("X-Title", "Français")
         .header("Accept", "text/event-stream")
         .json(&ChatRequest {
             model,
@@ -1449,13 +1449,13 @@ pub fn speech_prompt(text: &str, slow: bool) -> String {
     if slow {
         // The slow version: for a line the learner needs to hear clearly.
         format!(
-            "Read the following Polish text aloud slowly and very clearly, as a teacher does for a \
-             learner: native Polish pronunciation, every syllable distinct, a short pause between \
-             words. It is Polish, not English. Say exactly this and nothing else: {text}"
+            "Read the following French text aloud slowly and very clearly, as a teacher does for a \
+             learner: native French pronunciation, every syllable distinct, a short pause between \
+             words. It is French, not English. Say exactly this and nothing else: {text}"
         )
     } else {
         format!(
-            "Read the following Polish text aloud with native Polish pronunciation. It is Polish, \
+            "Read the following French text aloud with native French pronunciation. It is French, \
              not English. Say exactly this and nothing else: {text}"
         )
     }
@@ -1492,8 +1492,8 @@ async fn speech_request(key: &str, model: &str, voice: &str, prompt: &str, forma
     let response = crate::http::api()
         .post(format!("{BASE_URL}/audio/speech"))
         .bearer_auth(key)
-        .header("HTTP-Referer", "https://github.com/madsbuch/learn-polish")
-        .header("X-Title", "Polski")
+        .header("HTTP-Referer", "https://github.com/phlo-cloud/learn-french")
+        .header("X-Title", "Français")
         .json(&SpeechRequest {
             model,
             input: prompt,

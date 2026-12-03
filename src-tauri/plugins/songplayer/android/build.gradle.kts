@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.polski.songplayer"
+    namespace = "cloud.phlo.francais.songplayer"
     compileSdk = 36
 
     defaultConfig {

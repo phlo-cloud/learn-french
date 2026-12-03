@@ -69,7 +69,7 @@ function MarkedLetters({ right, typed }: { right: string; typed: string }) {
 
 const STATUS_LABEL: Record<DiffWord["status"], string> = {
   right: "right",
-  accents: "right, mind the Polish letters",
+  accents: "right, mind the French accents",
   wrong: "wrong",
   missing: "missing",
   extra: "not in the sentence",
@@ -113,7 +113,7 @@ export function DictationDiff({ words, label = "What you wrote, word by word" }:
       </p>
       {accents > 0 ? (
         <Text variant="caption" tone="dim">
-          Polish letters marked: accepted without them, but mind them.
+          French accents marked: accepted without them, but mind them.
         </Text>
       ) : null}
     </Stack>

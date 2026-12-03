@@ -256,7 +256,7 @@ pub async fn fetch(lang: &str, title: &str) -> Result<Article> {
             ("rvprop", "ids"),
             ("piprop", "thumbnail"),
             ("pithumbsize", "640"),
-            ("lllang", "pl"),
+            ("lllang", "fr"),
             ("inprop", "url"),
         ],
     )
@@ -516,7 +516,7 @@ pub async fn attach_to(db: &Db, owner: Owner, lang: &str, title: &str) -> Result
     let article = fetch_with_layout(lang, title).await?;
     // Reading practice: the Polish version, when there is one.
     let polish = match (&article.polish_title, lang) {
-        (Some(pl), l) if l != "pl" => fetch_with_layout("pl", pl).await.ok(),
+        (Some(pl), l) if l != "fr" => fetch_with_layout("fr", pl).await.ok(),
         _ => None,
     };
     let picture = match &article.thumbnail {
@@ -669,7 +669,7 @@ pub async fn fact_check(db: &Db, lesson_id: LessonId, force: bool) -> Result<Fac
         changed = true;
         let article = fetch_with_layout(lang, article_title).await?;
         let polish = match (&article.polish_title, lang.as_str()) {
-            (Some(pl), l) if l != "pl" => fetch_with_layout("pl", pl).await.ok(),
+            (Some(pl), l) if l != "fr" => fetch_with_layout("fr", pl).await.ok(),
             _ => None,
         };
         store(&mut db.lock(), lesson_id, &article, polish.as_ref(), None)?;
@@ -708,14 +708,14 @@ async fn correct_lesson(db: &Db, lesson_id: LessonId) -> Result<Option<String>> 
     }
     let messages = vec![
         crate::ai::Wire::system(
-            "You keep a short lesson in a Polish-learning app accurate against its sources. You \
+            "You keep a short lesson in a French-learning app accurate against its sources. You \
              answer with JSON only.",
         ),
         crate::ai::Wire::user(format!(
             "The lesson:\n{content}\n\nWhat the learner should be able to do: {objectives}\n\n\
              The sources, as they read today:\n{reading}\n\n\
              Is anything in the lesson now wrong or out of date according to the sources — a figure, \
-             a name, an officeholder, a date? Wording, style, the Polish teaching, and things the \
+             a name, an officeholder, a date? Wording, style, the French teaching, and things the \
              sources do not mention are fine: do not touch those.\n\
              Answer {{\"outdated\": false}}, or {{\"outdated\": true, \"changes\": \"one or two \
              sentences: what was out of date and what it is now\", \"lesson\": \"the whole lesson, \
@@ -808,7 +808,7 @@ pub async fn source_article(db: State<'_, Db>, source_id: SourceId, polish: bool
     let (lang, title, url, content, html, pl_title, pl_url, pl_content, pl_html) = row;
     let (mut view, in_polish) = match (polish, pl_title, pl_url, pl_content) {
         (true, Some(title), Some(url), Some(content)) => {
-            (ArticleView { lang: "pl".into(), title, url, content, html: pl_html }, true)
+            (ArticleView { lang: "fr".into(), title, url, content, html: pl_html }, true)
         }
         _ => (ArticleView { lang, title, url, content, html }, false),
     };

@@ -1,4 +1,4 @@
-package com.madsbuch.learnpolish
+package cloud.phlo.learnfrench
 
 import android.content.res.Configuration
 import android.graphics.Color
@@ -84,7 +84,7 @@ class MainActivity : TauriActivity() {
 
   private companion object {
     // --bg in src/design/tokens.css.
-    val LIGHT_BACKGROUND = Color.parseColor("#f6f5fb")
-    val DARK_BACKGROUND = Color.parseColor("#0c0b16")
+    val LIGHT_BACKGROUND = Color.parseColor("#f7f5f0")
+    val DARK_BACKGROUND = Color.parseColor("#0a0d16")
   }
 }

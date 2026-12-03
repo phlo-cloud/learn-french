@@ -54,7 +54,7 @@ pub const FAILED: &str = "failed";
 /// How every panel is drawn, so a story's pictures read as one book — and
 /// as the app's other pictures.
 pub const STORY_STYLE: &str = "Style: a flat, colourful vector illustration with simple shapes and soft \
-    light, like a picture book, the same in every panel of the story. A hint of Poland where it fits. \
+    light, like a picture book, the same in every panel of the story. A hint of France where it fits. \
     Landscape, 4:3. No text, letters, words, numbers or speech bubbles anywhere in the image.";
 
 // ---------------------------------------------------------------------------
@@ -310,7 +310,7 @@ fn in_panel<'a>(characters: &'a [Character], picture: &str, lines: &[Line]) -> V
 /// the same thing.
 pub fn panel_prompt(number: usize, total: usize, picture: &str, setting: &str, characters: &[Character], lines: &[Line]) -> String {
     let mut prompt = format!(
-        "Draw picture {number} of {total} of an illustrated children's story for a Polish lesson. This picture shows: {}.",
+        "Draw picture {number} of {total} of an illustrated children's story for a French lesson. This picture shows: {}.",
         picture.trim().trim_end_matches('.')
     );
     if !setting.trim().is_empty() {
@@ -434,7 +434,7 @@ pub fn check(input: &NewStory) -> Result<()> {
         }
         for line in &panel.lines {
             if line.pl.trim().is_empty() || line.en.trim().is_empty() {
-                problems.push(format!("{at}: every sentence needs its Polish and its English."));
+                problems.push(format!("{at}: every sentence needs its French and its English."));
             }
             if !line.speaker.trim().is_empty() && !input.characters.iter().any(|c| same(&c.name, &line.speaker)) {
                 problems.push(format!(
@@ -466,7 +466,7 @@ pub fn check(input: &NewStory) -> Result<()> {
     let mut unseen: Vec<&str> = Vec::new();
     for (i, word) in input.words.iter().enumerate() {
         if word.pl.trim().is_empty() || word.en.trim().is_empty() {
-            problems.push("Every word needs its Polish and its English.".into());
+            problems.push("Every word needs its French and its English.".into());
         } else if !in_story(&word.pl, &text, &forms) {
             unseen.push(word.pl.trim());
         }

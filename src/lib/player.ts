@@ -88,7 +88,7 @@ export interface PlayerState {
   positionAt: number;
 }
 
-const REPEAT_KEY = "polski.repeat";
+const REPEAT_KEY = "francais.repeat";
 
 function storedRepeat(): RepeatMode {
   try {
@@ -768,7 +768,7 @@ function updateMediaMetadata(item: QueueItem) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title,
       artist,
-      album: "Polski",
+      album: "Français",
       artwork: image !== null ? [{ src: fileUrl(image), sizes: "512x512" }] : [],
     });
   } catch {

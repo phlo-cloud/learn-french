@@ -1,4 +1,4 @@
-package com.madsbuch.learnpolish.syncbg
+package cloud.phlo.learnfrench.syncbg
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -108,7 +108,7 @@ class OfflineWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
         val builder = builder()
             // A plain system icon, as the app's other work notification.
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle("Polski")
+            .setContentTitle("Français")
             .setContentText(text)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -121,7 +121,7 @@ class OfflineWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
     private fun result(text: String): Notification =
         builder()
             .setSmallIcon(android.R.drawable.stat_sys_download_done)
-            .setContentTitle("Polski")
+            .setContentTitle("Français")
             .setContentText(text)
             .setAutoCancel(true)
             .build()
@@ -149,10 +149,10 @@ class OfflineWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
     }
 
     companion object {
-        const val TAG = "Polski"
-        const val NAME = "polski-offline"
+        const val TAG = "Français"
+        const val NAME = "francais-offline"
         const val KEY_DB_PATH = "dbPath"
-        private const val CHANNEL_ID = "polski-work"
+        private const val CHANNEL_ID = "francais-work"
         private const val NOTIFICATION_ID = 7303
 
         // Shared with the app's own work notification (songplayer's WorkService): the latest result.

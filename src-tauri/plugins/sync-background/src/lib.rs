@@ -29,7 +29,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             #[cfg(target_os = "android")]
             {
                 use tauri::Manager;
-                let handle = _api.register_android_plugin("com.madsbuch.learnpolish.syncbg", "SyncBackgroundPlugin")?;
+                let handle = _api.register_android_plugin("cloud.phlo.learnfrench.syncbg", "SyncBackgroundPlugin")?;
                 _app.manage(Native(handle));
             }
             Ok(())
@@ -120,12 +120,12 @@ pub fn string_from(env: &mut jni::JNIEnv<'_>, run: fn() -> String) -> jni::sys::
     env.new_string(run()).map(|s| s.into_raw()).unwrap_or(std::ptr::null_mut())
 }
 
-/// Defines `SyncNative.syncNow` (Kotlin, `com.madsbuch.learnpolish.syncbg`)
+/// Defines `SyncNative.syncNow` (Kotlin, `cloud.phlo.learnfrench.syncbg`)
 /// as a call to `$run: fn(&str) -> String`, which syncs the database at that
 /// path once and returns a line for the log.
 ///
 /// A JNI method must be an exported, unmangled symbol in the library the
-/// app loads (`learn_polish_lib`), so it has to be defined in the app crate,
+/// app loads (`learn_french_lib`), so it has to be defined in the app crate,
 /// and it needs `#[no_mangle]` — which `unsafe_code = "forbid"` counts as
 /// unsafe. Written here, as a macro, the attribute is this crate's, the way
 /// `tauri::mobile_entry_point` writes the app's other JNI entry points; the
@@ -135,7 +135,7 @@ macro_rules! jni_entry {
     ($run:path) => {
         #[cfg(target_os = "android")]
         #[no_mangle]
-        pub extern "system" fn Java_com_madsbuch_learnpolish_syncbg_SyncNative_syncNow<'local>(
+        pub extern "system" fn Java_cloud_phlo_learnfrench_syncbg_SyncNative_syncNow<'local>(
             mut env: $crate::jni::JNIEnv<'local>,
             _class: $crate::jni::objects::JClass<'local>,
             db_path: $crate::jni::objects::JString<'local>,
@@ -145,7 +145,7 @@ macro_rules! jni_entry {
     };
 }
 
-/// Defines `OfflineNative.downloadNow` (Kotlin, `com.madsbuch.learnpolish.syncbg`)
+/// Defines `OfflineNative.downloadNow` (Kotlin, `cloud.phlo.learnfrench.syncbg`)
 /// as a call to `$run: fn(&str) -> String`, which downloads what the courses
 /// kept offline lack for the database at that path and says how it went,
 /// and `OfflineNative.progress` as a call to `$progress: fn() -> String`,
@@ -156,7 +156,7 @@ macro_rules! offline_jni_entry {
     ($run:path, $progress:path) => {
         #[cfg(target_os = "android")]
         #[no_mangle]
-        pub extern "system" fn Java_com_madsbuch_learnpolish_syncbg_OfflineNative_downloadNow<'local>(
+        pub extern "system" fn Java_cloud_phlo_learnfrench_syncbg_OfflineNative_downloadNow<'local>(
             mut env: $crate::jni::JNIEnv<'local>,
             _class: $crate::jni::objects::JClass<'local>,
             db_path: $crate::jni::objects::JString<'local>,
@@ -166,7 +166,7 @@ macro_rules! offline_jni_entry {
 
         #[cfg(target_os = "android")]
         #[no_mangle]
-        pub extern "system" fn Java_com_madsbuch_learnpolish_syncbg_OfflineNative_progress<'local>(
+        pub extern "system" fn Java_cloud_phlo_learnfrench_syncbg_OfflineNative_progress<'local>(
             mut env: $crate::jni::JNIEnv<'local>,
             _class: $crate::jni::objects::JClass<'local>,
         ) -> $crate::jni::sys::jstring {

@@ -20,8 +20,8 @@ import { api, errorMessage } from "../lib/api";
 import type { PodcastCast, PodcastFormat, Settings, SongLength, TopicIdea, WikiHit } from "../lib/schemas";
 
 const FORMAT_HINTS: Record<PodcastFormat, string> = {
-  pairs: "Each sentence in English, then in Polish — like a song's verses.",
-  immersion: "Only Polish, in simpler sentences. The English meaning shows with the lyrics.",
+  pairs: "Each sentence in English, then in French — like a song's verses.",
+  immersion: "Only French, in simpler sentences. The English meaning shows with the lyrics.",
 };
 
 const MAX_ARTICLES = 5;
@@ -159,7 +159,7 @@ export function PodcastComposer({
           <p>
             Facts come from English Wikipedia articles — up to five. Pick them, or leave the list empty to use the best
             match for the subject. The articles are kept with the episode, so you can read them afterwards in the app
-            (in Polish too). Today's news comes from the news feeds of TVN24, Polsat News and RMF24, told only as far as
+            (in French too). Today's news comes from the news feeds of France 24, RFI and Franceinfo, told only as far as
             the headlines and summaries go. A story is made up, from no articles.
           </p>
         }
@@ -177,7 +177,7 @@ export function PodcastComposer({
             />
             {news ? (
               <Text variant="small" tone="dim">
-                What's going on in Poland: the latest stories from TVN24, Polsat News and RMF24, with Wikipedia for
+                What's going on in France: the latest stories from France 24, RFI and Franceinfo, with Wikipedia for
                 background. The stories are listed with the episode.
               </Text>
             ) : story ? (
@@ -273,8 +273,8 @@ export function PodcastComposer({
                 value={format}
                 onChange={setFormat}
                 options={[
-                  { value: "pairs", label: "English, then Polish" },
-                  { value: "immersion", label: "Only Polish" },
+                  { value: "pairs", label: "English, then French" },
+                  { value: "immersion", label: "Only French" },
                 ]}
               />
             </Field>
@@ -289,7 +289,7 @@ export function PodcastComposer({
                 ]}
               />
             </Field>
-            <Field label={cast === "hosts" ? "Polish voice (first host)" : "Polish voice (narrator)"}>
+            <Field label={cast === "hosts" ? "French voice (first host)" : "French voice (narrator)"}>
               <Segmented
                 value={vocalGender}
                 onChange={setVocalGender}

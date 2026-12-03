@@ -20,7 +20,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             #[cfg(target_os = "android")]
             {
                 use tauri::Manager;
-                let handle = _api.register_android_plugin("com.polski.songplayer", "PlayerPlugin")?;
+                let handle = _api.register_android_plugin("cloud.phlo.francais.songplayer", "PlayerPlugin")?;
                 _app.manage(Native(handle));
             }
             Ok(())

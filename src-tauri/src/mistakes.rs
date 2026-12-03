@@ -18,7 +18,7 @@ use crate::tiles::{self, Ending};
 
 /// Every class, with what the screens call it.
 pub const CLASSES: &[(&str, &str)] = &[
-    ("diacritics", "Polish letters"),
+    ("diacritics", "French accents"),
     ("ending", "Endings"),
     ("word_order", "Word order"),
     ("sound_contrast", "Sounds"),
@@ -41,7 +41,7 @@ pub(crate) const PICKED: &[&str] = &[
 ];
 
 /// Prepositions of place, for a scene's statements.
-const PREPOSITIONS: &[&str] = &["pod", "na", "w", "we", "nad", "przed", "za", "obok", "przy", "między", "koło", "u", "do", "z", "od", "naprzeciwko", "wokół"];
+const PREPOSITIONS: &[&str] = &["sous", "sur", "dans", "devant", "derrière", "à", "au", "aux", "chez", "entre", "contre", "près", "loin", "autour", "avec", "sans", "vers", "en"];
 
 /// An answer, as graded: everything the classes are told apart by.
 #[derive(Debug, Default)]
@@ -393,90 +393,90 @@ mod tests {
     }
 
     #[test]
-    fn polish_letters_left_off() {
-        assert_eq!(wrong("type", "żółw", "zolw").class, "diacritics");
+    fn french_accents_left_off() {
+        assert_eq!(wrong("type", "garçon", "garcon").class, "diacritics");
         // Typing forgives them: right, but noted.
-        let right = classify(&Graded { exercise: "type", expected: "cześć", given: "czesc", correct: true, ..Graded::default() });
-        assert_eq!((right.class, right.detail.as_str()), ("diacritics", "cześć→czesc"));
-        let clean = classify(&Graded { exercise: "type", expected: "cześć", given: "Cześć!", correct: true, ..Graded::default() });
+        let right = classify(&Graded { exercise: "type", expected: "ça va", given: "ca va", correct: true, ..Graded::default() });
+        assert_eq!((right.class, right.detail.as_str()), ("diacritics", "ça va→ca va"));
+        let clean = classify(&Graded { exercise: "type", expected: "ça va", given: "Ça va !", correct: true, ..Graded::default() });
         assert_eq!(clean.class, "");
     }
 
     #[test]
     fn endings_word_order_typos_and_unknown_words() {
-        let ending = wrong("type", "kawę", "kawy");
-        assert_eq!((ending.class, ending.detail.as_str()), ("ending", "kawę→kawy"));
-        assert_eq!(wrong("type", "w domu", "w dom").class, "ending");
-        assert_eq!(wrong("type", "czytam", "czytasz").class, "ending");
-        assert_eq!(wrong("type", "Mam kota", "Kota mam").class, "word_order");
-        assert_eq!(wrong("type", "dziękuję", "dziekjue").class, "typo");
-        assert_eq!(wrong("type", "jabłko", "jablo").class, "typo");
-        assert_eq!(wrong("produce", "kot", "kod").class, "lookalike", "a pick is never a typo");
-        assert_eq!(wrong("type", "pies", "samochód").class, "unknown_word");
-        assert_eq!(wrong("type", "pies", "").detail, "no answer");
+        let ending = wrong("type", "parlons", "parlez");
+        assert_eq!((ending.class, ending.detail.as_str()), ("ending", "parlons→parlez"));
+        assert_eq!(wrong("type", "grande", "grand").class, "ending");
+        assert_eq!(wrong("type", "habite", "habites").class, "ending");
+        assert_eq!(wrong("type", "Je mange", "Mange je").class, "word_order");
+        assert_eq!(wrong("type", "bonjour", "bonjuor").class, "typo");
+        assert_eq!(wrong("type", "fromage", "fromge").class, "typo");
+        assert_eq!(wrong("produce", "vin", "fin").class, "lookalike", "a pick is never a typo");
+        assert_eq!(wrong("type", "chien", "voiture").class, "unknown_word");
+        assert_eq!(wrong("type", "chien", "").detail, "no answer");
         // A gloss with alternatives: the nearest counts.
         assert_eq!(wrong("recognise", "piece, bit", "bite").class, "lookalike");
     }
 
     #[test]
     fn sounds_heard_as_their_neighbour() {
-        let m = wrong("type", "proszę", "prosię");
-        assert_eq!((m.class, m.contrast.as_str(), m.detail.as_str()), ("sound_contrast", "sz or ś", "sz→si"));
-        let options = vec!["kąt".to_string(), "kot".to_string()];
-        let missed = classify(&Graded { exercise: "soundPair", expected: "kąt", given: "kot", options: &options, ..Graded::default() });
-        assert_eq!((missed.class, missed.contrast.as_str(), missed.detail.as_str()), ("sound_contrast", "ą or o, a", "ą→o"));
-        let heard = classify(&Graded { exercise: "soundPair", expected: "kot", given: "kot", correct: true, options: &options, ..Graded::default() });
-        assert_eq!((heard.class, heard.contrast.as_str(), heard.detail.as_str()), ("", "ą or o, a", "o"));
+        let m = wrong("type", "rue", "roue");
+        assert_eq!((m.class, m.contrast.as_str(), m.detail.as_str()), ("sound_contrast", "u or ou", "u→ou"));
+        let options = vec!["vent".to_string(), "vont".to_string()];
+        let missed = classify(&Graded { exercise: "soundPair", expected: "vent", given: "vont", options: &options, ..Graded::default() });
+        assert_eq!((missed.class, missed.contrast.as_str(), missed.detail.as_str()), ("sound_contrast", "an or on", "en→on"));
+        let heard = classify(&Graded { exercise: "soundPair", expected: "vont", given: "vont", correct: true, options: &options, ..Graded::default() });
+        assert_eq!((heard.class, heard.contrast.as_str(), heard.detail.as_str()), ("", "an or on", "on"));
     }
 
     #[test]
     fn prepositions_in_a_scene() {
-        let pick = wrong("sceneWhere", "pod stołem", "na stole");
-        assert_eq!((pick.class, pick.detail.as_str()), ("preposition", "pod→na"));
+        let pick = wrong("sceneWhere", "sous la table", "sur la table");
+        assert_eq!((pick.class, pick.detail.as_str()), ("preposition", "sous→sur"));
         let believed = classify(&Graded {
             exercise: "sceneWhere",
-            expected: "Fałsz",
-            given: "Prawda",
-            prompt: "Kot jest na stole.",
-            pl: "Kot jest pod stołem.",
+            expected: "Faux",
+            given: "Vrai",
+            prompt: "Le chat est sur la table.",
+            pl: "Le chat est sous la table.",
             ..Graded::default()
         });
-        assert_eq!((believed.class, believed.detail.as_str()), ("preposition", "pod→na"));
-        let doubted = classify(&Graded { exercise: "sceneWhere", expected: "Prawda", given: "Fałsz", prompt: "Kot jest pod stołem.", pl: "Kot jest pod stołem.", ..Graded::default() });
-        assert_eq!(doubted.detail, "pod→?");
+        assert_eq!((believed.class, believed.detail.as_str()), ("preposition", "sous→sur"));
+        let doubted = classify(&Graded { exercise: "sceneWhere", expected: "Vrai", given: "Faux", prompt: "Le chat est sous la table.", pl: "Le chat est sous la table.", ..Graded::default() });
+        assert_eq!(doubted.detail, "sous→?");
     }
 
     #[test]
     fn sentences_word_by_word() {
-        let checked = crate::dictation::check("Poproszę kawę z mlekiem.", "Poprosze kawy z mlekiem");
-        let m = classify(&Graded { exercise: "dictation", expected: "Poproszę kawę z mlekiem.", given: "Poprosze kawy z mlekiem", correct: checked.correct, diff: &checked.words, ..Graded::default() });
-        assert_eq!((m.class, m.detail.as_str()), ("ending", "aerr"));
-        let checked = crate::dictation::check("Mieszkam w Krakowie.", "Mieszkam w domu.");
+        let checked = crate::dictation::check("Un café avec lait.", "Un cafe avec laits");
+        let m = classify(&Graded { exercise: "dictation", expected: "Un café avec lait.", given: "Un cafe avec laits", correct: checked.correct, diff: &checked.words, ..Graded::default() });
+        assert_eq!((m.class, m.detail.as_str()), ("ending", "rare"));
+        let checked = crate::dictation::check("J'habite à Lyon.", "J'habite à Paris.");
         let m = classify(&Graded { exercise: "dictation", expected: "", given: "", correct: checked.correct, diff: &checked.words, ..Graded::default() });
         assert_eq!((m.class, m.words.len()), ("partial", 3));
-        let spoken = crate::speaking::check("Chcę żyć", "Chcę szyć");
+        let spoken = crate::speaking::check("La rue", "La roue");
         let m = classify(&Graded { exercise: "sayIt", correct: spoken.correct, diff: &spoken.words, ..Graded::default() });
-        assert_eq!((m.class, m.contrast.as_str()), ("sound_contrast", "ż or sz"));
-        let letters = crate::dictation::check("Dzień dobry", "Dzien dobry");
+        assert_eq!((m.class, m.contrast.as_str()), ("sound_contrast", "u or ou"));
+        let letters = crate::dictation::check("Un café chaud", "Un cafe chaud");
         let m = classify(&Graded { exercise: "dictation", correct: letters.correct, diff: &letters.words, ..Graded::default() });
         assert_eq!(m.class, "diacritics");
     }
 
     #[test]
     fn tiles_tell_endings_from_order() {
-        let endings = vec![Ending { form: "kawę".into(), base: "kawa".into(), wrong: vec!["kawy".into(), "kawą".into()] }];
-        let m = classify(&Graded { exercise: "wordOrder", expected: "Poproszę kawę.", given: "Poproszę kawą.", endings: &endings, ..Graded::default() });
-        assert_eq!((m.class, m.detail.as_str()), ("ending", "kawę→kawą"));
+        let endings = vec![Ending { form: "parlons".into(), base: "parler".into(), wrong: vec!["parlez".into(), "parlent".into()] }];
+        let m = classify(&Graded { exercise: "wordOrder", expected: "Nous parlons.", given: "Nous parlez.", endings: &endings, ..Graded::default() });
+        assert_eq!((m.class, m.detail.as_str()), ("ending", "parlons→parlez"));
         assert_eq!(m.words.iter().map(|w| w.s).collect::<String>(), "re");
-        let m = classify(&Graded { exercise: "wordOrder", expected: "Ja mam kota.", given: "Mam ja kota.", endings: &endings, ..Graded::default() });
+        let m = classify(&Graded { exercise: "wordOrder", expected: "Je vois Camille.", given: "Vois je Camille.", endings: &endings, ..Graded::default() });
         assert_eq!((m.class, m.detail.as_str()), ("word_order", "oor"));
     }
 
     #[test]
     fn gaps_one_by_one() {
-        let m = wrong("gapFill", "kawę | mleka | herbatę", "kawę | mleko | herbatę");
+        let m = wrong("gapFill", "parlons | grande | habite", "parlons | grand | habite");
         assert_eq!((m.class, m.words.iter().map(|w| w.s).collect::<String>().as_str()), ("ending", "rer"));
-        let m = wrong("gapFill", "kawę | mleka | herbatę", "kawę | pies | dom");
+        let m = wrong("gapFill", "parlons | grande | habite", "parlons | chien | maison");
         assert_eq!(m.class, "partial");
     }
 }

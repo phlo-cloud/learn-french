@@ -5,10 +5,10 @@ import { Avatar, Badge, Card, List, ListItem, Screen, Section, Stack, Text } fro
 import { allLessonTypes } from "../lib/lessonTypes";
 
 /** The language taught, and the app's name, as the guide says them. */
-const LANGUAGE = "Polish";
-const APP = "Polski";
+const LANGUAGE = "French";
+const APP = "Français";
 /** How typing is forgiving, in this language. */
-const TYPING = "Polish letters are optional when you type: “czesc” counts as “cześć”.";
+const TYPING = "French accents are optional when you type: “ca va” counts as “ça va”.";
 
 /** One part of the guide: a heading and a few short paragraphs. */
 function Part({ title, children }: { title: string; children: ReactNode }) {
@@ -157,7 +157,7 @@ export function HowToUse({ onBack }: { onBack?: () => void }) {
         <P>
           The <strong>Tutor</strong> tab is where the app grows. Ask in your own words: “a course for ordering in
           restaurants”, “explain when to use this”, “a drill on the numbers”, “a song about my morning”, “what's going
-          on in Poland?”.
+          on in France?”.
         </P>
         <P>
           It knows your progress, and remembers what you tell it — goals, what you like, what you find hard — under

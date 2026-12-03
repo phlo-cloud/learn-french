@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * The app mark: a speech bubble carrying Ł, the letter only Polish has.
+ * The app mark: a speech bubble carrying Ç, the signature letter of Français.
  * Same artwork as public/icon.svg (which the app icons are rendered from),
  * minus the drop shadow so it stays crisp at small sizes.
  */
@@ -10,13 +10,13 @@ export function Logo({ size = 36 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 1024 1024" aria-hidden="true">
       <defs>
         <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7a5cff" />
-          <stop offset="0.55" stopColor="#5236e0" />
-          <stop offset="1" stopColor="#2c1a8c" />
+          <stop offset="0" stopColor="#2d62ed" />
+          <stop offset="0.55" stopColor="#1842b8" />
+          <stop offset="1" stopColor="#0d236e" />
         </linearGradient>
         <linearGradient id="logo-red" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f43f5e" />
-          <stop offset="1" stopColor="#d4103a" />
+          <stop offset="0" stopColor="#e12d53" />
+          <stop offset="1" stopColor="#a61b41" />
         </linearGradient>
       </defs>
       <rect width="1024" height="1024" rx="232" fill="url(#logo-bg)" />
@@ -24,10 +24,9 @@ export function Logo({ size = 36 }: { size?: number }) {
         fill="#fff"
         d="M362 228h300a150 150 0 0 1 150 150v188a150 150 0 0 1-150 150H448l-118 98c-14 12-35 1-32-17l14-92A150 150 0 0 1 212 566V378a150 150 0 0 1 150-150z"
       />
-      <g fill="url(#logo-red)">
-        <rect x="440" y="326" width="92" height="300" rx="20" />
-        <rect x="440" y="542" width="226" height="84" rx="20" />
-        <rect x="386" y="430" width="200" height="62" rx="31" transform="rotate(-30 486 461)" />
+      <g fill="none" stroke="url(#logo-red)" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M598 378A114 114 0 1 0 598 552" strokeWidth="64" />
+        <path d="M512 590v28c0 16 14 26 26 30 14 5 20 14 16 26-4 12-18 18-36 16" strokeWidth="34" />
       </g>
     </svg>
   );

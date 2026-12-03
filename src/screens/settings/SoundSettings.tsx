@@ -11,7 +11,7 @@ import { megabytes } from "../AudioScreen";
 import { useSettingsActions, type SettingsPageProps } from "./actions";
 
 /** Spoken when testing a voice, so you can hear whether it handles Polish. */
-const VOICE_TEST_LINE = "Dzień dobry! Uczę się języka polskiego.";
+const VOICE_TEST_LINE = "Bonjour ! J'apprends le français.";
 
 /** Settings → Voices & sound: the Polish voices and their speed, the audio kept, answer sounds. */
 export function SoundSettings({
@@ -50,10 +50,10 @@ export function SoundSettings({
   return (
     <Screen title="Voices & sound" onBack={onBack} nav={false}>
       <Section
-        title="Polish voices"
+        title="French voices"
         info={
           <p>
-            Android has no built-in Polish speech, so the speaker buttons use Gemini on OpenRouter. Dialogue lines use
+            Android has no built-in French speech, so the speaker buttons use Gemini on OpenRouter. Dialogue lines use
             the voice matching the speaker. Each line is made once, then kept on the device.
           </p>
         }

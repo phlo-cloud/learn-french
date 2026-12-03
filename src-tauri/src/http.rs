@@ -9,7 +9,7 @@ fn build(cell: &'static OnceLock<reqwest::Client>, make: fn() -> reqwest::Client
 }
 
 fn internet() -> reqwest::ClientBuilder {
-    reqwest::Client::builder().user_agent(concat!("learn-polish/", env!("CARGO_PKG_VERSION")))
+    reqwest::Client::builder().user_agent(concat!("learn-french/", env!("CARGO_PKG_VERSION")))
 }
 
 /// OpenRouter's chat answers: no limit of their own on how long an answer
@@ -45,7 +45,7 @@ pub fn wikipedia() -> &'static reqwest::Client {
     static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
     build(&CLIENT, || {
         reqwest::Client::builder()
-            .user_agent(concat!("Polski/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads articles for lessons)"))
+            .user_agent(concat!("Français/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads articles for lessons)"))
             .timeout(Duration::from_secs(30))
     })
 }
@@ -57,7 +57,7 @@ pub fn news() -> &'static reqwest::Client {
     static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
     build(&CLIENT, || {
         reqwest::Client::builder()
-            .user_agent(concat!("Polski/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads news headlines)"))
+            .user_agent(concat!("Français/", env!("CARGO_PKG_VERSION"), " (language-learning app; reads news headlines)"))
             .timeout(Duration::from_secs(20))
     })
 }

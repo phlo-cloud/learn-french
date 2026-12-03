@@ -41,57 +41,82 @@ pub const MAX_STATEMENTS: usize = 6;
 /// The prepositions whose sentences can be checked against the boxes (see
 /// [`holds`]): a sentence the picture does not bear out is never asked.
 // Spec: PIC-4
-pub const PREPOSITIONS: &[&str] = &["pod", "na", "nad", "obok", "przy", "w"];
+pub const PREPOSITIONS: &[&str] = &["sous", "sur", "au-dessus de", "à côté de", "près de", "dans"];
 
-/// What a place preposition means, and the case it takes when it says
-/// where something is (with the endings to look for), for explaining a
-/// "Where is it?" answer. Prepositions the tutor may use only in wrong
-/// phrases ("za", "przed") are here too, so those can be explained as well.
+/// What a place preposition means, and whether it takes a simple article
+/// or `de` (du / de la / de l'), for explaining a "Where is it?" answer.
 pub fn preposition_meaning(word: &str) -> Option<(&'static str, &'static str, &'static str)> {
     Some(match word {
-        "pod" => ("under", "instrumental", "-em, -ą, -ami"),
-        "nad" => ("above", "instrumental", "-em, -ą, -ami"),
-        "za" => ("behind", "instrumental", "-em, -ą, -ami"),
-        "przed" => ("in front of", "instrumental", "-em, -ą, -ami"),
-        "na" => ("on", "locative", "-e, -u, -ach"),
-        "w" | "we" => ("in", "locative", "-e, -u, -ach"),
-        "przy" => ("by", "locative", "-e, -u, -ach"),
-        "obok" => ("next to", "genitive", "-a, -u, -y, -i"),
+        "sous" => ("under", "direct article", "le, la, l', les"),
+        "au-dessus de" => ("above", "de + article", "du, de la, de l', des"),
+        "derrière" => ("behind", "direct article", "le, la, l', les"),
+        "devant" => ("in front of", "direct article", "le, la, l', les"),
+        "sur" => ("on", "direct article", "le, la, l', les"),
+        "dans" => ("in", "direct article", "le, la, l', les"),
+        "près de" => ("near", "de + article", "du, de la, de l', des"),
+        "à côté de" => ("next to", "de + article", "du, de la, de l', des"),
         _ => return None,
     })
 }
 
+fn leading_preposition(phrase: &str) -> String {
+    let lower = phrase.trim().to_lowercase();
+    for (prefix, canonical) in [
+        ("au-dessus de", "au-dessus de"),
+        ("au-dessus du", "au-dessus de"),
+        ("au-dessus des", "au-dessus de"),
+        ("au-dessus d'", "au-dessus de"),
+        ("à côté de", "à côté de"),
+        ("à côté du", "à côté de"),
+        ("à côté des", "à côté de"),
+        ("à côté d'", "à côté de"),
+        ("près de", "près de"),
+        ("près du", "près de"),
+        ("près des", "près de"),
+        ("près d'", "près de"),
+        ("derrière", "derrière"),
+        ("devant", "devant"),
+        ("sous", "sous"),
+        ("sur", "sur"),
+        ("dans", "dans"),
+    ] {
+        if lower.starts_with(prefix) {
+            return canonical.to_string();
+        }
+    }
+    lower.split_whitespace().next().unwrap_or("").to_string()
+}
+
 /// Why a "Where is it?" answer is what it is, in plain English: what the
-/// preposition said means, what the picture shows instead, and — when the
-/// two take different cases — why the ending changes with it. `shown` is
+/// preposition said means, what the picture shows instead, and — when one
+/// uses `de` and the other doesn't — why the article form changes. `shown` is
 /// the place as the card said it (the right phrase, or a wrong one).
 pub fn explain_place(statement: &Statement, shown: &str) -> String {
-    let first = |phrase: &str| phrase.split_whitespace().next().unwrap_or("").to_lowercase();
     let last = |phrase: &str| phrase.split_whitespace().last().unwrap_or("").to_string();
     let right = statement.phrase.as_str();
-    let Some((means, case, endings)) = preposition_meaning(&first(right)) else {
+    let right_prep = leading_preposition(right);
+    let Some((means, pattern, forms)) = preposition_meaning(&right_prep) else {
         return format!("In the picture: “{right}” — {}.", statement.en.trim_end_matches('.'));
     };
-    let truth = format!("In the picture it's “{right}”: {} means {means}.", first(right));
+    let truth = format!("In the picture it's “{right}”: {right_prep} means {means}.");
     if shown.trim().eq_ignore_ascii_case(right.trim()) {
-        return format!("{truth} {} takes the {case} here ({endings}): {}.", first(right), last(right));
+        return format!("{truth} {right_prep} takes {pattern} ({forms}): {}.", last(right));
     }
-    match preposition_meaning(&first(shown)) {
-        Some((wrong_means, wrong_case, wrong_endings)) => {
-            let ending = if wrong_case == case {
-                format!("Both take the {case} ({endings}).")
+    let shown_prep = leading_preposition(shown);
+    match preposition_meaning(&shown_prep) {
+        Some((wrong_means, wrong_pattern, wrong_forms)) => {
+            let ending = if wrong_pattern == pattern {
+                format!("Both take {pattern} ({forms}).")
             } else {
                 format!(
-                    "The ending changes with it: {} takes the {wrong_case} ({wrong_endings}) — {} — and {} the {case} ({endings}) — {}.",
-                    first(shown),
+                    "Notice the article: {shown_prep} takes {wrong_pattern} ({wrong_forms}) — {} — while {right_prep} takes {pattern} ({forms}) — {}.",
                     last(shown),
-                    first(right),
                     last(right)
                 )
             };
             format!("“{shown}” would mean {wrong_means}. {truth} {ending}")
         }
-        None => format!("“{shown}” doesn't fit the picture. {truth} {} takes the {case} ({endings}).", first(right)),
+        None => format!("“{shown}” doesn't fit the picture. {truth} {right_prep} takes {pattern} ({forms})."),
     }
 }
 /// The longest side a scene is kept at: sharp on a large screen, a few
@@ -167,13 +192,13 @@ pub fn holds(preposition: &str, subject: &Area, object: &Area) -> bool {
     let (ox, oy) = object.centre();
     let shared = subject.shared_width(object);
     match preposition {
-        "pod" => sy > oy && shared > 0.3,
-        "na" => sy < oy && shared > 0.3 && subject.y < object.y + object.h / 2.0,
-        "nad" => sy < object.y + object.h * 0.2 && shared > 0.0,
+        "sous" => sy > oy && shared > 0.3,
+        "sur" => sy < oy && shared > 0.3 && subject.y < object.y + object.h / 2.0,
+        "au-dessus de" => sy < object.y + object.h * 0.2 && shared > 0.0,
         // Side by side: further apart across than up and down, and not one
         // inside the other.
-        "obok" | "przy" => (sx - ox).abs() > (sy - oy).abs() * 0.8 && subject.iou(object) < 0.5,
-        "w" => sx > object.x && sx < object.x + object.w && sy > object.y && sy < object.y + object.h,
+        "à côté de" | "près de" => (sx - ox).abs() > (sy - oy).abs() * 0.8 && subject.iou(object) < 0.5,
+        "dans" => sx > object.x && sx < object.x + object.w && sy > object.y && sy < object.y + object.h,
         _ => false,
     }
 }
@@ -312,7 +337,7 @@ fn first_meaning(en: &str) -> &str {
 pub fn image_prompt(description: &str, things: &[Thing], arrangement: &[String]) -> String {
     let list = things.iter().map(|t| first_meaning(&t.en).to_string()).collect::<Vec<_>>().join(", ");
     let mut prompt = format!(
-        "Draw one illustrated scene for a Polish vocabulary lesson: {}. These things must be in it, \
+        "Draw one illustrated scene for a French vocabulary lesson: {}. These things must be in it, \
          each one clearly visible, whole, unmistakable and apart from the others — not overlapping, \
          not hidden behind anything, not cut off at the edges — and each only once: {list}.",
         description.trim().trim_end_matches('.')
@@ -323,7 +348,7 @@ pub fn image_prompt(description: &str, things: &[Thing], arrangement: &[String])
     prompt.push_str(
         " Style: a flat, colourful vector illustration with simple shapes and soft light, like a \
          picture book: one scene seen from the front, every one of those things large enough to \
-         point at, a calm background with few other objects. A hint of Poland where it fits. \
+         point at, a calm background with few other objects. A hint of France where it fits. \
          Landscape, 4:3. No text, letters, words or numbers anywhere in the image.",
     );
     prompt
@@ -334,7 +359,7 @@ pub fn locate_prompt(things: &[Thing]) -> String {
     let list = things
         .iter()
         .enumerate()
-        .map(|(i, t)| format!("{}. {} (Polish: {})", i + 1, first_meaning(&t.en), t.pl))
+        .map(|(i, t)| format!("{}. {} (French: {})", i + 1, first_meaning(&t.en), t.pl))
         .collect::<Vec<_>>()
         .join("\n");
     format!(
@@ -645,7 +670,7 @@ fn check(input: &NewScene) -> Result<()> {
     }
     for (i, thing) in input.things.iter().enumerate() {
         if thing.pl.trim().is_empty() || thing.en.trim().is_empty() {
-            return Err(Error::msg("Every thing needs its Polish and its English."));
+            return Err(Error::msg("Every thing needs its French and its English."));
         }
         if !thing.pos.starts_with("n-") {
             return Err(Error::msg(format!(
@@ -664,7 +689,7 @@ fn check(input: &NewScene) -> Result<()> {
         let named = |pl: &str| input.things.iter().any(|t| same(&t.pl, pl));
         if !named(&s.subject) || !named(&s.object) || same(&s.subject, &s.object) {
             return Err(Error::msg(format!(
-                "“{}”: its subject and object must be two of the scene's things, by their Polish as listed.",
+                "“{}”: its subject and object must be two of the scene's things, by their French as listed.",
                 s.pl
             )));
         }
@@ -1045,27 +1070,27 @@ mod tests {
         let lamp = a(0.42, 0.05, 0.1, 0.1);
         let beside = a(0.75, 0.45, 0.15, 0.25);
         let inside = a(0.4, 0.45, 0.1, 0.1);
-        assert!(holds("pod", &under, &table) && !holds("pod", &on, &table) && !holds("pod", &beside, &table));
-        assert!(holds("na", &on, &table) && !holds("na", &under, &table));
-        assert!(holds("nad", &lamp, &table) && !holds("nad", &under, &table));
-        assert!(holds("obok", &beside, &table) && holds("przy", &beside, &table) && !holds("obok", &on, &table));
+        assert!(holds("sous", &under, &table) && !holds("sous", &on, &table) && !holds("sous", &beside, &table));
+        assert!(holds("sur", &on, &table) && !holds("sur", &under, &table));
+        assert!(holds("au-dessus de", &lamp, &table) && !holds("au-dessus de", &under, &table));
+        assert!(holds("à côté de", &beside, &table) && holds("près de", &beside, &table) && !holds("à côté de", &on, &table));
         // A wrong place is explained: what it means, what the picture
-        // shows, and why the ending changes.
+        // shows, and why the article changes.
         let statement = Statement {
-            pl: "Statek jest przy nabrzeżu.".into(),
-            en: "The ship is by the waterfront.".into(),
+            pl: "Le bateau est près du quai.".into(),
+            en: "The ship is near the waterfront.".into(),
             subject: WordId::new(),
             object: WordId::new(),
-            preposition: "przy".into(),
-            phrase: "przy nabrzeżu".into(),
-            wrong: vec!["pod nabrzeżem".into()],
+            preposition: "près de".into(),
+            phrase: "près du quai".into(),
+            wrong: vec!["sous le quai".into()],
         };
-        let why = explain_place(&statement, "pod nabrzeżem");
-        assert!(why.contains("would mean under") && why.contains("przy means by"), "{why}");
-        assert!(why.contains("instrumental") && why.contains("nabrzeżem") && why.contains("locative") && why.contains("nabrzeżu"), "{why}");
-        let right = explain_place(&statement, "przy nabrzeżu");
-        assert!(right.contains("przy means by") && right.contains("locative"), "{right}");
-        assert!(holds("w", &inside, &table) && !holds("w", &beside, &table));
+        let why = explain_place(&statement, "sous le quai");
+        assert!(why.contains("would mean under") && why.contains("près de means near"), "{why}");
+        assert!(why.contains("direct article") && why.contains("de + article"), "{why}");
+        let right = explain_place(&statement, "près du quai");
+        assert!(right.contains("près de means near") && right.contains("de + article"), "{right}");
+        assert!(holds("dans", &inside, &table) && !holds("dans", &beside, &table));
         assert!(!holds("za", &beside, &table), "a preposition the boxes cannot show is never borne out");
     }
 
@@ -1080,7 +1105,7 @@ mod tests {
         assert!(draw.contains("clock, cat.") && draw.contains("The cat is under the table.") && draw.contains("No text"));
         assert!(!draw.contains("zegar"), "no Polish in the picture prompt, or it may be written into the picture");
         let look = locate_prompt(&things);
-        assert!(look.contains("1. clock (Polish: zegar)") && look.contains("2. cat (Polish: kot)"));
+        assert!(look.contains("1. clock (French: zegar)") && look.contains("2. cat (French: kot)"));
         let schema = spots_schema();
         assert_eq!(schema["properties"]["things"]["items"]["additionalProperties"], false);
     }

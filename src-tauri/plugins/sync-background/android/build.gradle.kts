@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.madsbuch.learnpolish.syncbg"
+    namespace = "cloud.phlo.learnfrench.syncbg"
     compileSdk = 36
 
     defaultConfig {

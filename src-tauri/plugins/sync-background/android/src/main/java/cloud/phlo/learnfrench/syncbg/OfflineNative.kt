@@ -1,4 +1,4 @@
-package com.madsbuch.learnpolish.syncbg
+package cloud.phlo.learnfrench.syncbg
 
 /**
  * The app's Rust library, entered directly for the courses kept offline,
@@ -9,7 +9,7 @@ package com.madsbuch.learnpolish.syncbg
 object OfflineNative {
     init {
         // Already loaded when the app is running; loading again does nothing.
-        System.loadLibrary("learn_polish_lib")
+        System.loadLibrary("learn_french_lib")
     }
 
     /**

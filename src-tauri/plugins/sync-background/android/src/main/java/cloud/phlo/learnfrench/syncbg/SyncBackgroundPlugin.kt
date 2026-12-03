@@ -1,4 +1,4 @@
-package com.madsbuch.learnpolish.syncbg
+package cloud.phlo.learnfrench.syncbg
 
 import android.app.Activity
 import androidx.work.Constraints

@@ -1,14 +1,14 @@
 [package]
-name = "learn-polish"
+name = "learn-french"
 version = "0.1.0"
-description = "Learn Polish from English — daily gamified practice"
+description = "Learn French from English — daily gamified practice"
 authors = ["Mads Buch"]
 edition = "2021"
 rust-version = "1.77.2"
 
 # The lib is what Android/iOS link against; the bin is the desktop entrypoint.
 [lib]
-name = "learn_polish_lib"
+name = "learn_french_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

@@ -199,9 +199,9 @@ fn existing_titles(conn: &mut Conn) -> Result<Vec<String>> {
         .load(conn)?)
 }
 
-const TOPIC_RULES: &str = r#"You suggest subjects for short learning podcasts in Polish for an adult learner who speaks English. An episode is written from English Wikipedia articles (one to five), or it is a short made-up story written from none.
+const TOPIC_RULES: &str = r#"You suggest subjects for short learning podcasts in French for an adult learner who speaks English. An episode is written from English Wikipedia articles (one to five), or it is a short made-up story written from none.
 
-Suggest 6 subjects. Most should follow what the learner is interested in; one or two may be about Poland (its history, places, nature, people, food or customs) in a way that connects to those interests. Prefer concrete, story-like subjects (a person, a place, an event, an animal, an invention) over abstract ones. Usually one article is enough; give two or three when the subject brings several together (a person and their invention). Make one of the six a short story with no articles. Give the exact titles of real English Wikipedia articles. Avoid subjects that already have an episode.
+Suggest 6 subjects. Most should follow what the learner is interested in; one or two may be about France or the Francophone world (its history, places, nature, people, food or customs) in a way that connects to those interests. Prefer concrete, story-like subjects (a person, a place, an event, an animal, an invention) over abstract ones. Usually one article is enough; give two or three when the subject brings several together (a person and their invention). Make one of the six a short story with no articles. Give the exact titles of real English Wikipedia articles. Avoid subjects that already have an episode.
 
 Reply with ONLY a JSON object:
 {"ideas": [{"topic": "short title for the episode", "articles": ["Exact Wikipedia article title"], "why": "a few words on why it suits the learner"}]}"#;
@@ -277,9 +277,9 @@ fn format_of(format: &str) -> &'static str {
 fn format_rules(format: &str) -> &'static str {
     match format {
         "immersion" => {
-            "Format: Polish only. The learner hears ONLY the Polish; the English is never said, it \
+            "Format: French only. The learner hears ONLY the French; the English is never said, it \
              is shown with each line as its meaning.\n\
-             - Simple Polish a beginner can follow by ear: 3–9 words per sentence, one idea each, \
+             - Simple French a beginner can follow by ear: 3–9 words per sentence, one idea each, \
              mostly present tense, the most common words, simple word order.\n\
              - Let the context carry the meaning: say things in an order that makes them easy to \
              guess, and come back to the key words often, in slightly different sentences.\n\
@@ -295,27 +295,27 @@ fn format_rules(format: &str) -> &'static str {
     }
 }
 
-const WRITER_RULES: &str = r#"You write short learning podcasts that teach Polish to an adult who speaks English. Every sentence is written as a pair: the Polish, and the same meaning in English. How the pairs are heard depends on the format below. The learner listens, often more than once, without reading.
+const WRITER_RULES: &str = r#"You write short learning podcasts that teach French to an adult who speaks English. Every sentence is written as a pair: the French, and the same meaning in English. How the pairs are heard depends on the format below. The learner listens, often more than once, without reading.
 
 Rules:
-- The Polish must be natural, grammatical, correct Polish with correct diacritics (ą ć ę ł ń ó ś ź ż) — what a Pole would say, not a word-for-word translation. The English must say the same thing, so the pair teaches.
+- The French must be natural, grammatical, correct French with correct accents (à â ä ç é è ê ë î ï ô ö ù û ü ÿ œ æ) — what a French speaker would say, not a word-for-word translation. The English must say the same thing, so the pair teaches.
 - Split the episode into 3–6 parts, each with its own small focus. The first part opens the subject; the last part sums it up in a few of the most useful sentences again.
 - Work in the learner's words where they fit naturally.
-- Names stay as they are; use the Polish form of a name when Poles use one (Kraków, Niemcy, Londyn).
-- The title is in English; titlePl is the same title in Polish; about is one English sentence saying what the episode is about.
+- Names stay as they are; use the French form of a name when French speakers use one (Londres, Allemagne, États-Unis).
+- The title is in English; titlePl is the same title in French; about is one English sentence saying what the episode is about.
 - "speaker" names who says a line: someone from "cast", or "" for the narrator. Who talks is given below.
 - "how" (optional) is how a line is said, in one to three English words — "surprised", "laughing", "whispering", "proudly". Use it where the feeling matters; leave it out for most lines.
 
 Reply with ONLY a JSON object, no prose, in exactly this shape:
 {
-  "title": "The salt mine under the town",
-  "titlePl": "Kopalnia soli pod miastem",
-  "about": "How the Wieliczka Salt Mine was dug, and what is inside it today.",
-  "cast": [{"name": "Kasia", "gender": "f", "character": "curious"}, {"name": "Marek", "gender": "m", "character": "knowledgeable"}],
+  "title": "The abbey on the tide",
+  "titlePl": "L'abbaye sur la marée",
+  "about": "How Mont-Saint-Michel was built on a tidal island in Normandy.",
+  "cast": [{"name": "Camille", "gender": "f", "character": "curious"}, {"name": "Lucas", "gender": "m", "character": "knowledgeable"}],
   "parts": [
     {"lines": [
-      {"speaker": "Kasia", "en": "Have you been down the mine?", "pl": "Byłeś w kopalni?"},
-      {"speaker": "Marek", "how": "laughing", "en": "Many times!", "pl": "Wiele razy!"}
+      {"speaker": "Camille", "en": "Have you been to the island?", "pl": "Tu es déjà allé sur l'île ?"},
+      {"speaker": "Lucas", "how": "laughing", "en": "Many times!", "pl": "Plusieurs fois !"}
     ]}
   ]
 }"#;
@@ -327,14 +327,14 @@ fn cast_rules(cast: &str) -> &'static str {
             "Who talks: one narrator tells it all. \"cast\" is empty and every \"speaker\" is \"\"."
         }
         "characters" => {
-            "Who talks: a small cast of 2–4 characters with Polish first names (both women and men), \
+            "Who talks: a small cast of 2–4 characters with French first names (both women and men), \
              and a narrator. Tell it mostly through what the characters say to each other — a radio \
              play — with the narrator (speaker \"\") only for a few lines that set the scene. Give each \
              character a one-word character (\"cheerful\", \"grumpy\", \"shy\", \"wise\") and let it \
              show in what they say."
         }
         _ => {
-            "Who talks: two podcast hosts, a woman and a man with Polish first names, talking about the \
+            "Who talks: two podcast hosts, a woman and a man with French first names, talking about the \
              subject together — one curious, asking and reacting; the other knowledgeable, explaining. \
              Short turns, real reactions (\"Really?\", \"Wait — how long?\"), each building on the \
              other. Every line has a speaker; no narrator."
@@ -353,14 +353,14 @@ fn cast_of(cast: &str, story: bool) -> &'static str {
     }
 }
 
-const NEWS_PICKER: &str = r#"You pick stories for a short news podcast for an adult learning Polish. You are given the latest headlines from Polish news outlets, numbered, newest first, some with the start of a summary.
+const NEWS_PICKER: &str = r#"You pick stories for a short news podcast for an adult learning French. You are given the latest headlines from French news outlets, numbered, newest first, some with the start of a summary.
 
-Choose 4–6 different stories worth telling: a mix (politics, society, the economy, culture, science, sport, something light) rather than all crime or accidents, and nothing graphic. When several headlines are the same story, group their numbers. Prefer the last day's news; where there is a choice, prefer stories that touch what the learner cares about. If the learner asked for a subject (perhaps in English — the headlines are Polish), choose only stories about it, as few as there are; if none are, reply {"stories": []}.
+Choose 4–6 different stories worth telling: a mix (politics, society, the economy, culture, science, sport, something light) rather than all crime or accidents, and nothing graphic. When several headlines are the same story, group their numbers. Prefer the last day's news; where there is a choice, prefer stories that touch what the learner cares about. If the learner asked for a subject (perhaps in English — the headlines are French), choose only stories about it, as few as there are; if none are, reply {"stories": []}.
 
 For each story name 0–2 English Wikipedia articles that give useful background — the people, places or organisations it is about — by their exact titles, only articles that surely exist.
 
 Reply with ONLY a JSON object:
-{"stories": [{"headlines": [3, 17], "background": ["Sejm"]}]}"#;
+{"stories": [{"headlines": [3, 17], "background": ["National Assembly (France)"]}]}"#;
 
 /// The most Wikipedia articles a news episode reads for background.
 const BACKGROUND_LIMIT: usize = 5;
@@ -478,9 +478,9 @@ fn parse_picks(reply: &str, count: usize) -> (Vec<Vec<usize>>, Vec<String>) {
 /// and Wikipedia for background.
 fn news_reading(stories: &[Vec<news::Headline>], background: &[wiki::Article], date: &str) -> String {
     let mut out = format!(
-        "\nThis is a NEWS episode for {date}. Open with the date (in the Polish too). Tell only what \
+        "\nThis is a NEWS episode for {date}. Open with the date (in the French too). Tell only what \
          the headlines and summaries below say: add no details, numbers, names or quotes they do not \
-         contain, and say where a story comes from (\"according to PAP\", \"według PAP\"). Explain \
+         contain, and say where a story comes from (\"according to France 24\", \"selon France 24\"). Explain \
          background only from the Wikipedia articles given, and only where it helps. One part per \
          story, with a short opening and a short goodbye.\n"
     );
@@ -544,7 +544,7 @@ fn sources_of(articles: &[wiki::Article]) -> Vec<Source> {
 /// What the writer works from, and how to treat it.
 fn reading(articles: &[wiki::Article], story: bool) -> String {
     if story {
-        return "\nThis is a short original STORY, not a factual piece: invent characters (with Polish \
+        return "\nThis is a short original STORY, not a factual piece: invent characters (with French \
                 names), a place, a small problem and how it is solved, in everyday situations. \
                 Keep it warm and easy to follow by ear.\n"
             .to_string();

@@ -21,7 +21,7 @@ pub const TYPE: LessonType = LessonType {
     id: "story",
     name: "Story",
     icon: "story",
-    description: "A short illustrated story told panel by panel — a picture and one to three Polish sentences under it, to hear and to tap for meanings — with a quick question after each panel, then its new words practised. It stays readable as a picture book on its page.",
+    description: "A short illustrated story told panel by panel — a picture and one to three French sentences under it, to hear and to tap for meanings — with a quick question after each panel, then its new words practised. It stays readable as a picture book on its page.",
     tutor_hint: "For reading and listening in context (create_story_lesson): 4–8 panels at the lesson's level, built from the course's words, with 1–4 characters each described by how they look so every picture shows them the same.",
     run: Run::Exercises(build),
     path: PathGroup::Sentences,
@@ -160,7 +160,7 @@ fn which_first(drill: &Drill, panel: &StoryPanel, shown: &[(StoryPanel, Question
     let mut options = vec![a.pl.clone(), b.pl.clone()];
     options.shuffle(rng);
     Some(Exercise {
-        prompt: if polish { "Co było najpierw?" } else { "Which happened first?" }.into(),
+        prompt: if polish { "Qu'est-ce qui s'est passé en premier ?" } else { "Which happened first?" }.into(),
         hint: "Put the story in order".into(),
         answer: a.pl.clone(),
         options,

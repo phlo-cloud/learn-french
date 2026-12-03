@@ -64,7 +64,7 @@ export function Search({ courses, onBack }: { courses: CourseProgress[]; onBack:
         <input
           type="search"
           value={query}
-          placeholder={`Search ${section} in Polish or English`}
+          placeholder={`Search ${section} in French or English`}
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}

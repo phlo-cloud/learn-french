@@ -48,7 +48,7 @@ export function EpisodeSources({ song, onRead }: { song: Song; onRead: (source: 
         title="News"
         info={
           <p>
-            The stories this episode tells, from Polish news outlets. They belong to their outlets, so they open there.
+            The stories this episode tells, from French news outlets. They belong to their outlets, so they open there.
           </p>
         }
       >
@@ -84,7 +84,7 @@ export function EpisodeSources({ song, onRead }: { song: Song; onRead: (source: 
         title="Sources"
         info={
           <p>
-            The episode is written from these Wikipedia articles. Read them here — in Polish too, when Polish Wikipedia
+            The episode is written from these Wikipedia articles. Read them here — in French too, when French Wikipedia
             has the article. The reader can also open them on Wikipedia.
           </p>
         }
@@ -158,8 +158,8 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
       title="Sound"
       info={
         <p>
-          Try what helps you most. A pause before the Polish gives you time to say it yourself first; hearing it twice,
-          or slowly, makes it easier to catch. Without the English you hear only Polish, with the meaning in the lyrics.
+          Try what helps you most. A pause before the French gives you time to say it yourself first; hearing it twice,
+          or slowly, makes it easier to catch. Without the English you hear only French, with the meaning in the lyrics.
           Making the audio again reuses every sentence already read, so it is quick and free — only a new speed or voice
           has new sentences read.
         </p>
@@ -169,7 +169,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
         <Stack gap={4}>
           <SettingRow
             label="Say the English"
-            description="Off: only Polish is heard; the meaning shows in the lyrics."
+            description="Off: only French is heard; the meaning shows in the lyrics."
             control={
               <Switch
                 checked={audio.english}
@@ -181,7 +181,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
           {audio.english ? (
             <SettingRow
               stacked
-              label="Pause before the Polish"
+              label="Pause before the French"
               description="Time to say it yourself first."
               control={
                 <Segmented
@@ -194,7 +194,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
           ) : null}
           <SettingRow
             stacked
-            label="Say the Polish"
+            label="Say the French"
             control={
               <Segmented
                 value={String(audio.repeats)}
@@ -208,10 +208,10 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
             }
           />
           <SettingRow
-            label="Slow Polish"
+            label="Slow French"
             description="Every syllable clear, a little gap between words."
             control={
-              <Switch checked={audio.slow} label="Slow Polish" onChange={(slow) => setAudio({ ...audio, slow })} />
+              <Switch checked={audio.slow} label="Slow French" onChange={(slow) => setAudio({ ...audio, slow })} />
             }
           />
           {audio.english ? (
@@ -229,7 +229,7 @@ export function PodcastSound({ song, onChanged }: { song: Song; onChanged: () =>
                           { value: "one", label: "Each says their own" },
                         ]
                       : [
-                          { value: "two", label: "English and Polish apart" },
+                          { value: "two", label: "English and French apart" },
                           { value: "one", label: "One voice" },
                         ]
                   }

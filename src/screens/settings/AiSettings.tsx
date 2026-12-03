@@ -37,7 +37,7 @@ export function AiSettings({ settings, onSettings, onBack }: SettingsPageProps) 
         title="OpenRouter"
         info={
           <>
-            <p>Powers the tutor, the songwriter and the Polish voice.</p>
+            <p>Powers the tutor, the songwriter and the French voice.</p>
             <p>
               Get a key at openrouter.ai/keys. It is stored in the app's private database on this device, and requests
               are made from the app's core — the key never reaches the web layer.

@@ -175,7 +175,7 @@ export function LessonPage({
       case "writing":
         return (
           <Text variant="small" tone="dim" as="p">
-            Write only in Polish — your partner doesn't understand anything else. The conversation ends when you've got
+            Write only in French — your partner doesn't understand anything else. The conversation ends when you've got
             every goal across.{" "}
             {lesson.supportLevel === 0
               ? "Guided: a word bank and hints help you, and your partner asks simple questions. Pass it and the help steps back."
@@ -220,7 +220,7 @@ export function LessonPage({
                   }
                 }}
               >
-                🔊 Add players to the Polish
+                🔊 Add players to the French
               </Button>
             ) : null}
           </Section>

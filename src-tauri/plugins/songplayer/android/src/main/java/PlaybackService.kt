@@ -1,4 +1,4 @@
-package com.polski.songplayer
+package cloud.phlo.francais.songplayer
 
 import android.app.PendingIntent
 import android.content.Context
@@ -36,7 +36,7 @@ class PlaybackService : MediaSessionService() {
             private set
 
         /** The notification's Close button. */
-        private val CLOSE = SessionCommand("polski.close", Bundle.EMPTY)
+        private val CLOSE = SessionCommand("francais.close", Bundle.EMPTY)
     }
 
     private lateinit var local: ExoPlayer
@@ -152,12 +152,12 @@ class PlaybackService : MediaSessionService() {
             if (wifiLock == null) {
                 val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
                 @Suppress("DEPRECATION")
-                wifiLock = wifi.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "polski:cast")
+                wifiLock = wifi.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "francais:cast")
                     .apply { setReferenceCounted(false); acquire() }
             }
             if (wakeLock == null) {
                 val power = getSystemService(Context.POWER_SERVICE) as PowerManager
-                wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "polski:cast")
+                wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "francais:cast")
                     .apply { setReferenceCounted(false); acquire() }
             }
         } else {

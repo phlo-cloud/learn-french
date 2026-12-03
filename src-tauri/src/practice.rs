@@ -21,21 +21,31 @@ use crate::ids::*;
 // ---------------------------------------------------------------------------
 
 /// Folds away everything a learner should not be penalised for: case,
-/// punctuation, doubled spaces and missing Polish diacritics. Typing "czesc"
-/// counts as "cześć" — the correct spelling is shown in the feedback anyway.
+/// punctuation, doubled spaces and missing French diacritics. Typing "ca va"
+/// counts as "ça va" — the correct spelling is shown in the feedback anyway.
 pub(crate) fn normalize(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut last_was_space = true;
     for ch in text.trim().chars() {
-        let folded = match ch.to_lowercase().next().unwrap_or(ch) {
-            'ą' => 'a',
-            'ć' => 'c',
-            'ę' => 'e',
-            'ł' => 'l',
-            'ń' => 'n',
-            'ó' => 'o',
-            'ś' => 's',
-            'ź' | 'ż' => 'z',
+        let lower = ch.to_lowercase().next().unwrap_or(ch);
+        if lower == 'œ' {
+            out.push_str("oe");
+            last_was_space = false;
+            continue;
+        }
+        if lower == 'æ' {
+            out.push_str("ae");
+            last_was_space = false;
+            continue;
+        }
+        let folded = match lower {
+            'à' | 'â' | 'ä' => 'a',
+            'ç' => 'c',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'î' | 'ï' => 'i',
+            'ô' | 'ö' => 'o',
+            'ù' | 'û' | 'ü' => 'u',
+            'ÿ' => 'y',
             other => other,
         };
         if folded.is_whitespace() {
@@ -617,10 +627,10 @@ mod tests {
 
     #[test]
     fn typing_is_forgiving_about_diacritics_and_case() {
-        assert!(answers_match("cześć", "Czesc"));
-        assert!(answers_match("dzień dobry", "  dzien   dobry "));
-        assert!(answers_match("Do widzenia!", "do widzenia"));
-        assert!(!answers_match("kot", "pies"));
+        assert!(answers_match("ça va", "Ca va"));
+        assert!(answers_match("un café", "  un   cafe "));
+        assert!(answers_match("Au revoir !", "au revoir"));
+        assert!(!answers_match("chat", "chien"));
     }
 
     #[test]

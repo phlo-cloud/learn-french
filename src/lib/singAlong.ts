@@ -37,11 +37,12 @@ export function tokens(text: string): LyricToken[] {
   return out;
 }
 
-/** Folded for comparing what was typed: no case, no Polish marks. */
+/** Folded for comparing what was typed: no case, no French accents or ligatures. */
 export function fold(text: string): string {
   return text
     .toLowerCase()
-    .replace(/ł/g, "l")
+    .replace(/œ/g, "oe")
+    .replace(/æ/g, "ae")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}]/gu, "");
@@ -49,38 +50,56 @@ export function fold(text: string): string {
 
 /** Short words that make poor blanks when nothing better is there. */
 const SMALL_WORDS = new Set([
-  "jest",
-  "jestem",
-  "jesteś",
-  "się",
-  "nie",
-  "tak",
-  "ale",
-  "albo",
-  "czy",
-  "jak",
-  "też",
-  "tylko",
-  "przez",
-  "przy",
-  "przed",
-  "który",
-  "która",
-  "które",
-  "mnie",
-  "ciebie",
-  "jego",
-  "jej",
-  "nas",
-  "was",
-  "ich",
-  "tam",
+  "le",
+  "la",
+  "les",
+  "un",
+  "une",
+  "des",
+  "de",
+  "du",
+  "au",
+  "aux",
+  "et",
+  "ou",
+  "est",
+  "sont",
+  "suis",
+  "es",
+  "je",
   "tu",
-  "tutaj",
-  "bardzo",
-  "teraz",
-  "jeszcze",
-  "już",
+  "il",
+  "elle",
+  "on",
+  "nous",
+  "vous",
+  "ils",
+  "elles",
+  "ne",
+  "pas",
+  "que",
+  "qui",
+  "dans",
+  "sur",
+  "sous",
+  "avec",
+  "sans",
+  "pour",
+  "par",
+  "ce",
+  "cet",
+  "cette",
+  "ces",
+  "ça",
+  "mais",
+  "si",
+  "oui",
+  "non",
+  "très",
+  "plus",
+  "tout",
+  "ici",
+  "là",
 ]);
 
 export interface Blank {

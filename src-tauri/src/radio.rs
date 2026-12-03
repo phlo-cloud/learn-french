@@ -1236,7 +1236,7 @@ fn feed_once(app: &AppHandle, generation: u64) -> Result<()> {
 // ---------------------------------------------------------------------------
 
 pub(crate) const RULES: &str = "\
-You run Polski Radio, a music station for someone learning Polish. You are \
+You run Français Radio, a music station for someone learning French. You are \
 its mixing agent and its presenter: you decide what plays, order new songs \
 for it, now and then a podcast or the news, and you speak between every two \
 items.
@@ -1277,14 +1277,14 @@ its id when it fits, so the song uses its words and is filed there. Draw \
 podcast subjects from their interests.
 
 Bridges:
-- A bridge is one to three short lines, each a Polish sentence and its \
+- A bridge is one to three short lines, each a French sentence and its \
 English, as a presenter speaks between records: introduce what comes next \
 (role intro, about that item), or say something about the station, the time \
 of day or what was just heard (role station, or role outro about the item \
 that just played).
 - Make them lively and warm, not a summary: a word or two from the next \
 item's chorus or subject, so the bridge prepares the ear for it.
-- Polish at the listener's level: short and clear. No ids, no markup, no \
+- French at the listener's level: short and clear. No ids, no markup, no \
 emoji in what is said.
 - Bridges are kept. Reuse them most of the time: the briefing lists kept \
 bridges for the items in it and for the station; reuse one by its id. \
@@ -1396,7 +1396,7 @@ pub(crate) fn tools() -> Vec<Tool> {
         tool(
             "make_news",
             "Ordering the news…",
-            "Orders a news episode from today's Polish headlines, ready in a few minutes.",
+            "Orders a news episode from today's French headlines, ready in a few minutes.",
             json!({
                 "type": "object",
                 "properties": { "about": { "type": "string", "description": "A subject to lean towards; empty for the day's news." } }
@@ -1973,7 +1973,7 @@ async fn order(app: &AppHandle, db: &Db, generation: u64, name: &str, arguments:
 pub(crate) fn shapes(conn: &mut Conn) -> (RadioState, Vec<ProgrammeItem>) {
     let id = BridgeId::new();
     let file = files::store(conn, files::BRIDGE_AUDIO, "bridge-shape.mp3", "audio/mpeg", b"bridge").unwrap();
-    let lines = [BridgeLine { pl: "Słuchasz Polskiego Radia.".into(), en: "You are listening to Polski Radio.".into() }];
+    let lines = [BridgeLine { pl: "Vous écoutez Français Radio.".into(), en: "You are listening to Français Radio.".into() }];
     let timed = [TimedLine {
         start: 0.6,
         end: 2.0,

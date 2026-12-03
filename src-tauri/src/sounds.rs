@@ -44,54 +44,55 @@ struct Contrast {
 
 const CONTRASTS: &[Contrast] = &[
     Contrast {
-        label: "sz or ś",
-        letters: &["ś", "si"],
-        pairs: &[("proszę", "please", "prosię", "piglet"), ("kasza", "groats", "Kasia", "Kasia (a name)")],
+        label: "u or ou",
+        letters: &["ou"],
+        pairs: &[("rue", "street", "roue", "wheel"), ("dessus", "above", "dessous", "below"), ("tu", "you", "tout", "all")],
     },
     Contrast {
-        label: "cz or ć",
-        letters: &["ć", "ci"],
-        pairs: &[("czy", "whether", "ci", "to you"), ("płacz", "crying", "płać", "pay!")],
+        label: "é or è",
+        letters: &["é", "è"],
+        pairs: &[("pré", "meadow", "près", "near"), ("fée", "fairy", "fait", "fact")],
     },
     Contrast {
-        label: "ż or sz",
-        letters: &["ż", "rz"],
-        pairs: &[("żyć", "to live", "szyć", "to sew"), ("żal", "regret", "szal", "shawl")],
-    },
-    Contrast { label: "rz or r", letters: &["rz"], pairs: &[("Rzym", "Rome", "rym", "rhyme")] },
-    Contrast {
-        label: "ą or o, a",
-        letters: &["ą"],
-        pairs: &[("kąt", "corner", "kot", "cat"), ("wąs", "moustache", "was", "you (plural)"), ("tą", "with this (one)", "ta", "this (one)")],
+        label: "an or on",
+        letters: &["an", "en", "on"],
+        pairs: &[("sans", "without", "son", "sound"), ("vent", "wind", "vont", "they go"), ("temps", "time", "ton", "tone")],
     },
     Contrast {
-        label: "ę or e",
-        letters: &["ę"],
-        pairs: &[("chcę", "I want", "chce", "he wants"), ("tę", "this (one)", "te", "these")],
+        label: "in or an",
+        letters: &["in", "ain", "an", "en"],
+        pairs: &[("vin", "wine", "vent", "wind"), ("bain", "bath", "banc", "bench")],
     },
     Contrast {
-        label: "y or i",
-        letters: &["y"],
-        pairs: &[("być", "to be", "bić", "to beat"), ("my", "we", "mi", "to me"), ("było", "it was", "biło", "it beat")],
+        label: "in or on",
+        letters: &["in", "ain", "on"],
+        pairs: &[("pain", "bread", "pont", "bridge"), ("bain", "bath", "bon", "good")],
     },
     Contrast {
-        label: "ł or l",
-        letters: &["ł"],
-        pairs: &[("łata", "patch", "lata", "years"), ("łaska", "grace", "laska", "walking stick")],
+        label: "s or z",
+        letters: &["ss", "s"],
+        pairs: &[("poisson", "fish", "poison", "poison"), ("dessert", "dessert", "désert", "desert"), ("coussin", "cushion", "cousin", "cousin")],
     },
     Contrast {
-        label: "s or ś",
-        letters: &["ś", "si"],
-        pairs: &[("kasa", "till", "Kasia", "Kasia (a name)"), ("nos", "nose", "noś", "carry!")],
+        label: "ch or j",
+        letters: &["ch", "j"],
+        pairs: &[("chou", "cabbage", "joue", "cheek"), ("chez", "at", "jet", "throw")],
     },
     Contrast {
-        label: "sz or s",
-        letters: &["sz"],
-        pairs: &[("kosz", "basket", "kos", "blackbird"), ("szum", "rustle", "sum", "catfish"), ("nasz", "our", "nas", "us")],
+        label: "eu or ou",
+        letters: &["eu", "ou"],
+        pairs: &[("deux", "two", "doux", "soft"), ("peu", "little", "pou", "louse")],
     },
-    Contrast { label: "c or cz", letters: &["cz"], pairs: &[("cysta", "cyst", "czysta", "clean")] },
-    Contrast { label: "cz or trz", letters: &["trz"], pairs: &[("czy", "whether", "trzy", "three")] },
-    Contrast { label: "z or ż", letters: &["ż"], pairs: &[("że", "that", "ze", "with")] },
+    Contrast {
+        label: "b or v",
+        letters: &["b", "v"],
+        pairs: &[("boire", "to drink", "voir", "to see"), ("bain", "bath", "vin", "wine")],
+    },
+    Contrast {
+        label: "p or b",
+        letters: &["p", "b"],
+        pairs: &[("pain", "bread", "bain", "bath"), ("pas", "step", "bas", "low")],
+    },
 ];
 
 /// A pair of words to tell apart by ear.
@@ -292,57 +293,40 @@ struct Confusion {
     b: Sound,
 }
 
-const SHARP_SZ: &str = "try a sharper sz: the tongue tip up and back, the lips pushed forward";
-const SOFT_S: &str = "try a softer ś: the tongue up behind the teeth, the lips spread as in a smile";
-const HARD_CZ: &str = "try a harder cz: the tongue tip up and back, like the ch in “church”";
-const SOFT_C: &str = "try a softer ć: a light ch with the lips spread";
-const BUZZ_Z: &str = "let the ż buzz: like the s in “pleasure”";
-const PLAIN_S: &str = "try a plain s, as in “sun”";
-const PLAIN_C: &str = "try a plain c, like the ts in “cats”";
-const PLAIN_Z: &str = "try a plain z, as in “zoo”";
+const FRONT_U: &str = "round your lips as for “oo”, but push the tongue forward as for “ee”";
+const BACK_OU: &str = "keep the tongue back for a round “oo” sound, as in “food”";
+const CLOSED_E: &str = "try a tighter é: lips slightly spread, higher than in “bed”";
+const OPEN_E: &str = "open the jaw a touch for è, like the e in “bed”";
+const NASAL_AN: &str = "let the an/en ring open through the nose, jaw relaxed";
+const NASAL_ON: &str = "round the lips tightly and let the on ring through the nose";
+const NASAL_IN: &str = "spread the lips slightly and let the in/ain ring through the nose";
+const SHARP_S: &str = "keep a crisp voiceless s, with no buzz in the throat";
+const BUZZ_Z: &str = "let the s buzz like a z between vowels";
+const SOFT_CH: &str = "try a soft ch, like the sh in “shoe”";
+const SOFT_J: &str = "let the j buzz softly, like the s in “pleasure”";
 
 const CONFUSIONS: &[Confusion] = &[
-    Confusion { label: "sz or ś", a: Sound { spellings: &["sz"], advice: SHARP_SZ }, b: Sound { spellings: &["ś", "si"], advice: SOFT_S } },
-    Confusion { label: "cz or ć", a: Sound { spellings: &["cz"], advice: HARD_CZ }, b: Sound { spellings: &["ć", "ci"], advice: SOFT_C } },
+    Confusion { label: "u or ou", a: Sound { spellings: &["u"], advice: FRONT_U }, b: Sound { spellings: &["ou"], advice: BACK_OU } },
+    Confusion { label: "é or è", a: Sound { spellings: &["é"], advice: CLOSED_E }, b: Sound { spellings: &["è", "ê", "ai"], advice: OPEN_E } },
+    Confusion { label: "an or on", a: Sound { spellings: &["an", "en"], advice: NASAL_AN }, b: Sound { spellings: &["on"], advice: NASAL_ON } },
+    Confusion { label: "in or an", a: Sound { spellings: &["in", "ain", "ein"], advice: NASAL_IN }, b: Sound { spellings: &["an", "en"], advice: NASAL_AN } },
+    Confusion { label: "in or on", a: Sound { spellings: &["in", "ain", "ein"], advice: NASAL_IN }, b: Sound { spellings: &["on"], advice: NASAL_ON } },
+    Confusion { label: "s or z", a: Sound { spellings: &["ss"], advice: SHARP_S }, b: Sound { spellings: &["s", "z"], advice: BUZZ_Z } },
+    Confusion { label: "ch or j", a: Sound { spellings: &["ch"], advice: SOFT_CH }, b: Sound { spellings: &["j"], advice: SOFT_J } },
     Confusion {
-        label: "ż or sz",
-        a: Sound { spellings: &["ż", "rz"], advice: BUZZ_Z },
-        b: Sound { spellings: &["sz"], advice: "try a sharper sz, with no buzz in the throat" },
+        label: "eu or ou",
+        a: Sound { spellings: &["eu", "œu"], advice: "round the lips while saying “eh” for French eu" },
+        b: Sound { spellings: &["ou"], advice: BACK_OU },
     },
     Confusion {
-        label: "ż or ź",
-        a: Sound { spellings: &["ż", "rz"], advice: "try a harder ż: the tongue back, the lips forward" },
-        b: Sound { spellings: &["ź", "zi"], advice: "try a softer ź, with the lips spread" },
+        label: "b or v",
+        a: Sound { spellings: &["b"], advice: "close both lips cleanly for b" },
+        b: Sound { spellings: &["v"], advice: "rest the upper teeth lightly on the lower lip for v" },
     },
     Confusion {
-        label: "rz or r",
-        a: Sound { spellings: &["rz"], advice: "rz sounds like ż: let it buzz, with no roll" },
-        b: Sound { spellings: &["r"], advice: "try a rolled r: one quick tap of the tongue" },
-    },
-    Confusion { label: "s or ś", a: Sound { spellings: &["s"], advice: PLAIN_S }, b: Sound { spellings: &["ś", "si"], advice: SOFT_S } },
-    Confusion { label: "sz or s", a: Sound { spellings: &["sz"], advice: SHARP_SZ }, b: Sound { spellings: &["s"], advice: PLAIN_S } },
-    Confusion { label: "c or cz", a: Sound { spellings: &["c"], advice: PLAIN_C }, b: Sound { spellings: &["cz"], advice: HARD_CZ } },
-    Confusion { label: "c or ć", a: Sound { spellings: &["c"], advice: PLAIN_C }, b: Sound { spellings: &["ć", "ci"], advice: SOFT_C } },
-    Confusion { label: "z or ż", a: Sound { spellings: &["z"], advice: PLAIN_Z }, b: Sound { spellings: &["ż", "rz"], advice: BUZZ_Z } },
-    Confusion {
-        label: "ą or o, a",
-        a: Sound { spellings: &["ą"], advice: "let the ą ring through the nose, like a nasal o" },
-        b: Sound { spellings: &["o", "a", "om", "on"], advice: "keep the vowel plain, not through the nose" },
-    },
-    Confusion {
-        label: "ę or e",
-        a: Sound { spellings: &["ę"], advice: "let the ę ring through the nose" },
-        b: Sound { spellings: &["e", "em", "en"], advice: "keep the e plain, not through the nose" },
-    },
-    Confusion {
-        label: "y or i",
-        a: Sound { spellings: &["y"], advice: "try a darker y: the tongue further back, like the i in “bit”" },
-        b: Sound { spellings: &["i"], advice: "try a clear i, like the ee in “see”" },
-    },
-    Confusion {
-        label: "ł or l",
-        a: Sound { spellings: &["ł"], advice: "ł is like the English w" },
-        b: Sound { spellings: &["l"], advice: "try a clear l, the tongue on the ridge behind the teeth" },
+        label: "p or b",
+        a: Sound { spellings: &["p"], advice: "keep p crisp and unvoiced, without buzzing" },
+        b: Sound { spellings: &["b"], advice: "voice the b lightly in the throat" },
     },
 ];
 
@@ -435,10 +419,18 @@ pub struct Swap {
     pub heard: String,
 }
 
-/// Whether two spellings sound the same: rz and ż, ch and h, ó and u are
-/// one sound each, so a word heard with the other spelling was said right.
+/// Whether two spellings sound the same in French (au/eau/o, ph/f, etc.),
+/// so a word heard with an equivalent spelling was said right.
 pub fn sound_alike(a: &str, b: &str) -> bool {
-    let fold = |s: &str| s.to_lowercase().replace("rz", "ż").replace("ch", "h").replace('ó', "u");
+    let fold = |s: &str| {
+        s.to_lowercase()
+            .replace("eau", "o")
+            .replace("au", "o")
+            .replace("ph", "f")
+            .replace("ain", "in")
+            .replace("ein", "in")
+            .replace("aim", "in")
+    };
     fold(a) == fold(b)
 }
 
@@ -483,10 +475,10 @@ mod tests {
 
     #[test]
     fn the_contrast_is_named() {
-        assert_eq!(label_for("proszę", "prosię"), "sz or ś");
-        assert_eq!(label_for("być", "bić"), "y or i");
-        assert_eq!(label_for("łata", "lata"), "ł or l");
-        assert_eq!(label_for("dom", "tom"), "Listen closely");
+        assert_eq!(label_for("rue", "roue"), "u or ou");
+        assert_eq!(label_for("pré", "près"), "é or è");
+        assert_eq!(label_for("poisson", "poison"), "s or z");
+        assert_eq!(label_for("mer", "lac"), "Listen closely");
     }
 
     fn sentence(pl: &str, endings: &[(&str, &str)]) -> SentenceRow {
@@ -503,39 +495,39 @@ mod tests {
     #[test]
     fn a_words_lesson_plays_only_pairs_with_its_own_words() {
         let mut rng = rand::rngs::StdRng::seed_from_u64(7);
-        // "szkoła" shares sounds with built-in pairs but is in none, and has
+        // "maison" shares sounds with built-in pairs but is in none, and has
         // no neighbour: no round.
-        let plain = [row("szkoła", None), row("dom", None)];
+        let plain = [row("maison", None), row("table", None)];
         let refs: Vec<&WordRow> = plain.iter().collect();
         assert!(for_words(&refs, &mut rng).is_empty());
         assert!(round(&refs, LessonId::new(), &mut rng).is_empty());
         // A word that is itself in a built-in pair gets that pair.
-        let own = [row("szkoła", None), row("Kot", None)];
+        let own = [row("maison", None), row("Rue", None)];
         let refs: Vec<&WordRow> = own.iter().collect();
         let pairs = for_words(&refs, &mut rng);
         assert_eq!(pairs.len(), 1);
-        assert_eq!((pairs[0].a.as_str(), pairs[0].b.as_str()), ("kąt", "kot"));
+        assert_eq!((pairs[0].a.as_str(), pairs[0].b.as_str()), ("rue", "roue"));
         assert!(pairs[0].id.is_some());
         let card = exercise(&pairs[0], LessonId::new(), &mut rng);
         assert!(card.options.contains(&card.answer));
         assert_eq!(card.options, [pairs[0].a.clone(), pairs[0].b.clone()]);
         // A near neighbour is used, first, and not again as the built-in pair
         // of the same two words.
-        let near = [row("kawa", None), row("proszę", Some(("prosię", "piglet"))), row("mleko", None)];
+        let near = [row("café", None), row("rue", Some(("roue", "wheel"))), row("lait", None)];
         let refs: Vec<&WordRow> = near.iter().collect();
         let pairs = for_words(&refs, &mut rng);
         assert_eq!(pairs.len(), 1);
-        assert_eq!((pairs[0].a.as_str(), pairs[0].b.as_str(), pairs[0].id), ("proszę", "prosię", None));
+        assert_eq!((pairs[0].a.as_str(), pairs[0].b.as_str(), pairs[0].id), ("rue", "roue", None));
     }
 
     // Spec: SPK-9, SPK-11
     #[test]
     fn a_round_has_at_most_round_pairs() {
         let mut rng = rand::rngs::StdRng::seed_from_u64(3);
-        let many = [row("czy", None), row("kot", None), row("my", None), row("łata", Some(("lata", "years")))];
+        let many = [row("rue", None), row("vin", None), row("pain", None), row("deux", Some(("doux", "soft")))];
         let refs: Vec<&WordRow> = many.iter().collect();
         assert_eq!(for_words(&refs, &mut rng).len(), ROUND);
-        let s = [sentence("Czy my mamy kota? Nasz kot i trzy psy.", &[])];
+        let s = [sentence("Tu as du pain, du vin et deux roues.", &[])];
         let refs: Vec<&SentenceRow> = s.iter().collect();
         assert_eq!(for_sentences(&refs, &[], &mut rng).len(), ROUND);
     }
@@ -544,68 +536,66 @@ mod tests {
     #[test]
     fn a_sentences_lesson_plays_pairs_with_words_of_its_sentences() {
         let mut rng = rand::rngs::StdRng::seed_from_u64(11);
-        // "Czy" stands in a sentence: a built-in pair with "czy".
-        let s = [sentence("Czy to jest szkoła?", &[])];
+        // "rue" stands in a sentence: a built-in pair with "rue".
+        let s = [sentence("La rue est calme.", &[])];
         let refs: Vec<&SentenceRow> = s.iter().collect();
         let pairs = for_sentences(&refs, &[], &mut rng);
         assert!(!pairs.is_empty() && pairs.len() <= ROUND);
-        assert!(pairs.iter().all(|p| p.a == "czy"), "{pairs:?}");
-        // Whole words only: "czyta" is not "czy", and shared sounds bring nothing.
-        let none = [sentence("Szkoła jest duża, Ola czyta.", &[])];
+        assert!(pairs.iter().all(|p| p.a == "rue"), "{pairs:?}");
+        // Whole words only: "ruelle" is not "rue", and shared sounds bring nothing.
+        let none = [sentence("La ruelle est calme, Camille lit.", &[])];
         let refs: Vec<&SentenceRow> = none.iter().collect();
         assert!(for_sentences(&refs, &[], &mut rng).is_empty());
-        let plain = [sentence("Mam dom.", &[])];
+        let plain = [sentence("La table.", &[])];
         let refs: Vec<&SentenceRow> = plain.iter().collect();
         assert!(sentence_round(&refs, &[], LessonId::new(), &mut rng).is_empty());
         // A course word's near neighbour, where the word stands in a sentence,
         // as it is or in a form its endings give; not where it doesn't.
-        let words = [row("proszę", Some(("prosię", "piglet"))), row("łata", Some(("lata", "years"))), row("kasza", Some(("Kasia", "Kasia")))];
+        let words = [row("rue", Some(("roue", "wheel"))), row("boire", Some(("voir", "to see")))];
         let said = |pl: &str, endings: &[(&str, &str)], rng: &mut rand::rngs::StdRng| {
             let s = [sentence(pl, endings)];
             let refs: Vec<&SentenceRow> = s.iter().collect();
             for_sentences(&refs, &words, rng).into_iter().map(|p| format!("{}/{}", p.a, p.b)).collect::<Vec<_>>()
         };
-        assert_eq!(said("Proszę, mam łatę.", &[("łatę", "łata")], &mut rng).len(), 2);
-        assert_eq!(said("Mam łatę.", &[("łatę", "łata")], &mut rng), ["łata/lata"]);
-        assert!(said("Mam łatę.", &[], &mut rng).is_empty(), "no form given: no match");
-        assert_eq!(said("Proszę bardzo!", &[], &mut rng), ["proszę/prosię"]);
+        assert_eq!(said("Dans la rue, je bois.", &[("bois", "boire")], &mut rng).len(), 2);
+        assert_eq!(said("Je bois.", &[("bois", "boire")], &mut rng), ["boire/voir"]);
+        assert!(said("Je bois.", &[], &mut rng).is_empty(), "no form given: no match");
+        assert_eq!(said("Dans la rue !", &[], &mut rng), ["rue/roue"]);
     }
 
     #[test]
     fn a_near_word_is_one_other_word() {
-        assert_eq!(clean_near("proszę", " prosię "), Some("prosię".into()));
-        assert_eq!(clean_near("proszę", "Proszę"), None);
-        assert_eq!(clean_near("proszę", "two words"), None);
-        assert_eq!(clean_near("proszę", ""), None);
+        assert_eq!(clean_near("rue", " roue "), Some("roue".into()));
+        assert_eq!(clean_near("rue", "Rue"), None);
+        assert_eq!(clean_near("rue", "two words"), None);
+        assert_eq!(clean_near("rue", ""), None);
     }
 
     #[test]
     fn a_word_heard_as_another_names_the_sound() {
-        let tip = misheard("szyć", "żyć").expect("sz heard as ż");
-        assert_eq!(tip.label, "ż or sz");
-        assert!(tip.advice.contains("sharper sz"), "{}", tip.advice);
+        let tip = misheard("rue", "roue").expect("u heard as ou");
+        assert_eq!(tip.label, "u or ou");
+        assert!(tip.advice.contains("round your lips"), "{}", tip.advice);
         assert!(tip.pair.is_some(), "the contrast has a pair to hear");
-        let tip = misheard("żyć", "szyć").unwrap();
-        assert!(tip.advice.contains("buzz"));
-        assert_eq!(misheard("proszę", "prosię").unwrap().label, "sz or ś");
-        assert!(misheard("prosię", "proszę").unwrap().advice.contains("softer ś"));
-        assert_eq!(misheard("być", "bić").unwrap().label, "y or i");
-        assert_eq!(misheard("łata", "lata").unwrap().label, "ł or l");
-        assert_eq!(misheard("kąt", "kot").unwrap().label, "ą or o, a");
-        assert_eq!(misheard("chcę", "chce").unwrap().label, "ę or e");
-        assert_eq!(misheard("czysta", "cysta").unwrap().label, "c or cz");
-        assert_eq!(misheard("Kasia", "kasa").unwrap().label, "s or ś");
+        let tip = misheard("roue", "rue").unwrap();
+        assert!(tip.advice.contains("tongue back"));
+        assert_eq!(misheard("poisson", "poison").unwrap().label, "s or z");
+        assert_eq!(misheard("vent", "vont").unwrap().label, "an or on");
+        assert_eq!(misheard("pain", "pan").unwrap().label, "in or an");
+        assert_eq!(misheard("tin", "ton").unwrap().label, "in or on");
+        assert_eq!(misheard("deux", "doux").unwrap().label, "eu or ou");
+        assert_eq!(misheard("bain", "vain").unwrap().label, "b or v");
+        assert_eq!(misheard("pain", "bain").unwrap().label, "p or b");
         // Not a sound: another word, another ending, or the same word.
-        assert_eq!(misheard("kawa", "herbata"), None);
-        assert_eq!(misheard("kawę", "kawa"), None);
-        assert_eq!(misheard("dom", "Dom"), None);
+        assert_eq!(misheard("café", "thé"), None);
+        assert_eq!(misheard("table", "Table"), None);
     }
 
     #[test]
     fn spellings_of_one_sound_sound_alike() {
-        assert!(sound_alike("może", "morze"));
-        assert!(sound_alike("Chleb", "hleb"));
-        assert!(sound_alike("góra", "gura"));
-        assert!(!sound_alike("szyć", "żyć"));
+        assert!(sound_alike("eau", "au"));
+        assert!(sound_alike("photo", "foto"));
+        assert!(sound_alike("faim", "fin"));
+        assert!(!sound_alike("rue", "roue"));
     }
 }

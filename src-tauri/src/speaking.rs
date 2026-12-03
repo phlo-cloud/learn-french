@@ -108,17 +108,17 @@ fn transcript_schema() -> serde_json::Value {
 /// The prompt for a speaking card: Polish, verbatim, mistakes kept. The
 /// sentence to be said is not given — a model told what to expect hears it.
 pub const SAY_PROMPT: &str = "\
-You will hear a learner of Polish saying a Polish sentence or word aloud. \
-Write down exactly what you hear, word for word, in Polish spelling.\n\
+You will hear a learner of French saying a French sentence or word aloud. \
+Write down exactly what you hear, word for word, in French spelling.\n\
 - Do not correct anything: not the grammar, not the endings, not the pronunciation, not the word choice. \
-If a word sounds like a different Polish word (for example \"żyć\" instead of \"szyć\"), write the word you heard.\n\
+If a word sounds like a different French word (for example \"roue\" instead of \"rue\"), write the word you heard.\n\
 - Do not add words that were not said, and do not finish a sentence that was cut off.\n\
-- If you hear nothing, only noise, or speech that is not Polish, the transcript is empty.\n\
+- If you hear nothing, only noise, or speech that is not French, the transcript is empty.\n\
 Reply with JSON only: {\"transcript\": \"...\"}";
 
 /// The prompt for the mic in a chat box: whatever language, as said.
 pub const COMPOSE_PROMPT: &str = "\
-You will hear a voice message to a Polish tutor from someone learning Polish. They may speak English, Polish or a mix. \
+You will hear a voice message to a French tutor from someone learning French. They may speak English, French or a mix. \
 Write down exactly what was said, word for word, each word in the language it was spoken, with ordinary punctuation and capitals. \
 Do not translate, correct, answer or summarise it. Leave out filler sounds (um, uh). \
 If you hear nothing, the transcript is empty.\n\
@@ -203,39 +203,39 @@ mod tests {
 
     #[test]
     fn a_word_heard_as_another_is_marked_with_the_sound_to_try() {
-        let spoken = check("Muszę szyć sukienkę.", "Muszę żyć sukienkę");
+        let spoken = check("Dans la rue calme.", "Dans la roue calme");
         assert!(!spoken.correct);
-        assert_eq!(statuses(&spoken)[1], ("szyć", "żyć", "wrong"));
+        assert_eq!(statuses(&spoken)[2], ("rue", "roue", "wrong"));
         assert_eq!(spoken.tips.len(), 1);
         let tip = &spoken.tips[0];
-        assert_eq!((tip.word.as_str(), tip.heard.as_str()), ("szyć", "żyć"));
-        assert!(tip.advice.contains("sharper sz"));
+        assert_eq!((tip.word.as_str(), tip.heard.as_str()), ("rue", "roue"));
+        assert!(tip.advice.contains("round your lips"));
     }
 
     #[test]
     fn a_wrong_word_that_is_no_sound_slip_gets_no_tip() {
-        let spoken = check("Gdzie jest dworzec?", "Gdzie jest dom");
+        let spoken = check("Où est la gare ?", "Où est la maison");
         assert!(!spoken.correct);
-        assert_eq!(statuses(&spoken)[2], ("dworzec", "dom", "wrong"));
+        assert_eq!(statuses(&spoken)[3], ("gare", "maison", "wrong"));
         assert!(spoken.tips.is_empty());
         // Left out: missing, and no tip.
-        let spoken = check("Gdzie jest dworzec?", "Gdzie dworzec");
-        assert_eq!(statuses(&spoken)[1], ("jest", "", "missing"));
+        let spoken = check("Où est la gare ?", "Où la gare");
+        assert_eq!(statuses(&spoken)[1], ("est", "", "missing"));
         assert!(!spoken.correct);
     }
 
     #[test]
     fn a_nasal_heard_plain_is_accepted_but_pointed_out() {
-        let spoken = check("Chcę kawę.", "Chce kawę");
-        assert!(spoken.correct, "an ending's ę is often said plain");
-        assert_eq!(spoken.tips[0].label, "ę or e");
+        let spoken = check("Le pré vert.", "Le pre vert");
+        assert!(spoken.correct, "accent difference is accepted");
+        assert_eq!(statuses(&spoken)[1], ("pré", "pre", "accents"));
     }
 
     #[test]
     fn spellings_of_the_same_sound_are_right() {
-        let spoken = check("Może jutro.", "Morze jutro");
+        let spoken = check("Le beau jardin.", "Le bo jardin");
         assert!(spoken.correct);
-        assert_eq!(statuses(&spoken)[0].2, "right");
+        assert_eq!(statuses(&spoken)[1].2, "right");
     }
 
     #[test]

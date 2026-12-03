@@ -11,7 +11,7 @@ export const typeWord = defineExercise({
   ...typedAnswer,
   render: (props) => (
     <>
-      <Text variant="eyebrow">Write it in Polish</Text>
+      <Text variant="eyebrow">Write it in French</Text>
       <div className="prompt-card">
         <Text variant="display">{props.exercise.prompt}</Text>
         <Text variant="caption" tone="faint">

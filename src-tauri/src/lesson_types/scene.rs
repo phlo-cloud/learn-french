@@ -19,8 +19,8 @@ pub const TYPE: LessonType = LessonType {
     id: "scene",
     name: "Scene",
     icon: "scene",
-    description: "One illustrated scene — a market stall, a kitchen, a station — with its things to explore: tap a thing to hear its name, find a thing in the picture by its Polish name, name a thing that lights up, and say where things are.",
-    tutor_hint: "For a place full of everyday things (create_scene_lesson): 6–10 things you can point at, nouns only, the course's own words where they fit. Add “Where is it?” sentences (pod, na, nad, obok, przy, w) when the learner is ready for prepositions with cases.",
+    description: "One illustrated scene — a market stall, a kitchen, a station — with its things to explore: tap a thing to hear its name, find a thing in the picture by its French name, name a thing that lights up, and say where things are.",
+    tutor_hint: "For a place full of everyday things (create_scene_lesson): 6–10 things you can point at, nouns only, the course's own words where they fit. Add “Where is it?” sentences (sur, sous, dans, devant, derrière, à côté de, près de) when the learner is ready for spatial prepositions.",
     run: Run::Exercises(build),
     path: PathGroup::Words,
     // Made with its own tutor tool (create_scene_lesson): a scene and its things.
@@ -159,7 +159,7 @@ fn name(w: &WordRow, typed: bool, card: &SceneCard, drill: &Drill, rng: &mut imp
         item_kind: "word".into(),
         item_id: w.id.to_string(),
         is_new: false,
-        prompt: "Co to jest?".into(),
+        prompt: "Qu'est-ce que c'est ?".into(),
         hint: session::pretty_pos(&w.pos),
         answer: w.pl.clone(),
         options,
@@ -170,9 +170,9 @@ fn name(w: &WordRow, typed: bool, card: &SceneCard, drill: &Drill, rng: &mut imp
     }
 }
 
-/// The two Polish words for true and false, the options of a true-or-false card.
-pub const TRUE: &str = "Prawda";
-pub const FALSE: &str = "Fałsz";
+/// The two French words for true and false, the options of a true-or-false card.
+pub const TRUE: &str = "Vrai";
+pub const FALSE: &str = "Faux";
 
 /// "Where is it?": a sentence about the scene, true or not (`truth`), or with
 /// the place left out to choose. The two things it is about are pointed out.

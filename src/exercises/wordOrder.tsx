@@ -49,8 +49,8 @@ function tiles<const K extends ExerciseKind>(kind: K, eyebrow: string) {
  * from two, each from every form the sentence keeps.
  */
 // Spec: DRILL-10
-export const wordOrderSet = tiles("wordOrderSet", "Put the Polish in order");
+export const wordOrderSet = tiles("wordOrderSet", "Put the French in order");
 // Spec: DRILL-10
-export const wordOrderTwo = tiles("wordOrderTwo", "Build the Polish sentence");
+export const wordOrderTwo = tiles("wordOrderTwo", "Build the French sentence");
 // Spec: DRILL-10
-export const wordOrder = tiles("wordOrder", "Build the Polish sentence");
+export const wordOrder = tiles("wordOrder", "Build the French sentence");

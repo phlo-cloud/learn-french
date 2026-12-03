@@ -16,7 +16,7 @@ const VERSION: u32 = 1;
 
 #[derive(Serialize, Deserialize, Debug, PartialEq)]
 struct Payload {
-    polski: u32,
+    francais: u32,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     openrouter: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -32,7 +32,7 @@ fn saved(conn: &mut Conn, key: &str) -> Result<Option<String>> {
 /// The keys saved on this device, as the text a QR code carries.
 fn payload(conn: &mut Conn) -> Result<String> {
     let payload = Payload {
-        polski: VERSION,
+        francais: VERSION,
         openrouter: saved(conn, "openrouter_api_key")?,
         kie: saved(conn, "kie_api_key")?,
     };
@@ -57,13 +57,13 @@ pub fn qr_svg(conn: &mut Conn) -> Result<String> {
         .build())
 }
 
-/// Reads a scanned QR code. Errors when it is not one of Polski's.
+/// Reads a scanned QR code. Errors when it is not one of Français's.
 fn parse(text: &str) -> Result<(Option<String>, Option<String>)> {
-    let not_ours = || Error::msg("That QR code does not hold Polski API keys.");
+    let not_ours = || Error::msg("That QR code does not hold Français API keys.");
     let payload: Payload = serde_json::from_str(text.trim()).map_err(|_| not_ours())?;
-    if payload.polski != VERSION {
+    if payload.francais != VERSION {
         return Err(Error::msg(
-            "That QR code comes from a different version of Polski. Update both devices and try again.",
+            "That QR code comes from a different version of Français. Update both devices and try again.",
         ));
     }
     let clean = |key: Option<String>| key.map(|k| k.trim().to_string()).filter(|k| !k.is_empty());
@@ -93,7 +93,7 @@ mod tests {
     #[test]
     fn reads_what_it_writes() {
         let text = serde_json::to_string(&Payload {
-            polski: VERSION,
+            francais: VERSION,
             openrouter: Some("sk-or-v1-abc".into()),
             kie: None,
         })

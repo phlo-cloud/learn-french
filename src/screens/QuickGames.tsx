@@ -421,7 +421,7 @@ function MatchPairs({
 
   return (
     <>
-      <Text variant="eyebrow">Tap a Polish word, then its meaning</Text>
+      <Text variant="eyebrow">Tap a French word, then its meaning</Text>
       <div className="match-grid">
         <div className="match-column">
           {left.map((pair) => (

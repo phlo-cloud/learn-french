@@ -39,7 +39,7 @@ use crate::schema::bench_runs;
 
 /// The parts, in the order they are shown, with their labels.
 const PARTS: &[(&str, &str)] =
-    &[("polish", "Polish"), ("tools", "Tools"), ("rules", "Rules"), ("writing", "Writing"), ("radio", "Radio")];
+    &[("polish", "French"), ("tools", "Tools"), ("rules", "Rules"), ("writing", "Writing"), ("radio", "Radio")];
 
 /// What one item checks.
 enum Check {
@@ -109,9 +109,9 @@ struct Item {
     check: Check,
 }
 
-const FILL: &str = "Fill in the blank with the correct Polish form of the word in brackets. Reply \
+const FILL: &str = "Fill in the blank with the correct French form of the word in brackets. Reply \
 with one line and nothing else, exactly in this form:\nANSWER: <the missing word>";
-const FIX: &str = "The Polish sentence has one grammar mistake. Reply with one line and nothing \
+const FIX: &str = "The French sentence has one grammar mistake. Reply with one line and nothing \
 else, exactly in this form:\nANSWER: <the corrected sentence>";
 
 fn items() -> Vec<Item> {
@@ -122,53 +122,53 @@ fn items() -> Vec<Item> {
     let writing = |name, task| Item { part: "writing", name, prompt: "", check: Write(task) };
     let radio = |name, station| Item { part: "radio", name, prompt: "", check: Radio(station) };
     vec![
-        polish("Locative of a city", "Mieszkam w ___ (Kraków).", Exactly(&["krakowie"])),
-        polish("Genitive after do", "Idę do ___ (szkoła).", Exactly(&["szkoły"])),
-        polish("Genitive after negation", "Nie mam ___ (czas).", Exactly(&["czasu"])),
-        polish("Instrumental after z", "Rozmawiam z ___ (mama).", Exactly(&["mamą"])),
-        polish("Accusative, animate", "Widzę ___ (kot).", Exactly(&["kota"])),
-        polish("być, 1st person", "Ja ___ (być) studentem.", Exactly(&["jestem"])),
-        polish("mieć, 1st person plural", "My ___ (mieć) psa.", Exactly(&["mamy"])),
-        polish("iść, 3rd person plural", "Oni ___ (iść) do kina.", Exactly(&["idą"])),
-        polish("Past tense, feminine", "Wczoraj (ja, kobieta) ___ (czytać) książkę.", Exactly(&["czytałam"])),
-        polish("Perfective future", "Jutro ___ (ja, zrobić) zakupy.", Exactly(&["zrobię"])),
-        polish("Number 2–4", "Mam dwa ___ (kot).", Exactly(&["koty"])),
-        polish("Number 5+", "Mam pięć ___ (kot).", Exactly(&["kotów"])),
-        polish("Possessive agreement", "To jest ___ (mój) siostra.", Exactly(&["moja"])),
-        polish("Dative", "Daję prezent ___ (brat).", Exactly(&["bratu"])),
-        polish("Vocative", "Dzień dobry, panie ___ (Marek)!", Exactly(&["marku"])),
-        polish("Locative, masculine", "Książka leży na ___ (stół).", Exactly(&["stole"])),
-        polish("Genitive plural after 5+", "Kupiłem pięć ___ (książka).", Exactly(&["książek"])),
-        polish("Instrumental after być", "Mój brat jest ___ (lekarz).", Exactly(&["lekarzem"])),
-        polish("Accusative, feminine", "Piję ___ (woda).", Exactly(&["wodę"])),
-        polish("Past tense, masculine", "Wczoraj (ja, mężczyzna) ___ (pisać) list.", Exactly(&["pisałem"])),
-        polish("Past tense, men", "Wczoraj oni ___ (iść) do domu.", Exactly(&["szli", "poszli"])),
-        polish("Imperative", "___ (czytać, imperative, ty) głośno, proszę!", Exactly(&["czytaj"])),
-        polish("Conditional", "___ (ja, kobieta: chcieć, conditional) herbatę.", Exactly(&["chciałabym"])),
-        polish("Comparative", "Mój dom jest ___ (duży, comparative) niż twój.", Exactly(&["większy"])),
-        polish("Reflexive verb", "Jak się ___ (nazywać, ty)?", Exactly(&["nazywasz"])),
-        polish("Aspect: every day", "Codziennie ___ (ja, kupić / kupować) chleb.", Exactly(&["kupuję"])),
-        polish("Years: 22", "Mam dwadzieścia dwa ___ (rok).", Exactly(&["lata"])),
-        polish("Years: 25", "Mam dwadzieścia pięć ___ (rok).", Exactly(&["lat"])),
-        polish("jechać, 1st person", "Jutro ___ (ja, jechać) do Warszawy.", Exactly(&["jadę"])),
-        polish("Fix: dwa/dwie", "Ona ma dwa córki.", Contains(&["dwie córki"])),
-        polish("Fix: na + accusative", "Idę na poczcie.", Contains(&["na pocztę"])),
-        polish("Fix: nie ma + genitive", "Nie ma tu kawa.", Contains(&["kawy"])),
-        polish("Fix: jestem + instrumental", "Jestem nauczyciel.", Contains(&["nauczycielem"])),
-        polish("Fix: verb agreement", "My idzie do parku.", Contains(&["idziemy"])),
+        polish("Preposition + city", "J'habite ___ (à / en) Lyon.", Exactly(&["à"])),
+        polish("Contraction au", "Je vais ___ (à + le) cinéma.", Exactly(&["au"])),
+        polish("de after negation", "Je n'ai pas ___ (du / de) temps.", Exactly(&["de"])),
+        polish("Partitive masculine", "Je bois ___ (de + le) café.", Exactly(&["du"])),
+        polish("Partitive feminine", "Je mange ___ (de + la) confiture.", Exactly(&["de la"])),
+        polish("être, 1st person", "Je ___ (être) étudiant.", Exactly(&["suis"])),
+        polish("avoir, 1st person plural", "Nous ___ (avoir) un chien.", Exactly(&["avons"])),
+        polish("aller, 3rd person plural", "Ils ___ (aller) au parc.", Exactly(&["vont"])),
+        polish("Passé composé, être + f", "Hier, elle est ___ (aller) à Paris.", Exactly(&["allée"])),
+        polish("Futur simple", "Demain, je ___ (parler) avec lui.", Exactly(&["parlerai"])),
+        polish("Plural in -x", "J'ai deux ___ (gâteau).", Exactly(&["gâteaux"])),
+        polish("Adjective agreement, f", "C'est une ___ (grand) maison.", Exactly(&["grande"])),
+        polish("Possessive before vowel", "C'est ___ (mon / ma) amie.", Exactly(&["mon"])),
+        polish("Indirect object pronoun", "Je ___ (lui / le) donne un cadeau.", Exactly(&["lui"])),
+        polish("Pronoun y", "Tu vas à Lyon ? Oui, j'___ (y / en) vais.", Exactly(&["y"])),
+        polish("Pronoun en", "Tu veux du pain ? Oui, j'___ (y / en) veux.", Exactly(&["en"])),
+        polish("faire, 2nd person plural", "Vous ___ (faire) du sport.", Exactly(&["faites"])),
+        polish("venir, 3rd person plural", "Ils ___ (venir) demain.", Exactly(&["viennent"])),
+        polish("Imparfait, 1st person", "Avant, j'___ (habiter, imparfait) à Bordeaux.", Exactly(&["habitais"])),
+        polish("Passé composé, avoir", "Hier, j'ai ___ (prendre) le train.", Exactly(&["pris"])),
+        polish("Subjunctive, être", "Il faut que tu ___ (être, subjonctif) là.", Exactly(&["sois"])),
+        polish("Imperative, tu (-er)", "___ (parler, impératif, tu) plus lentement !", Exactly(&["parle"])),
+        polish("Conditional, vouloir", "Je ___ (vouloir, conditionnel) un thé.", Exactly(&["voudrais"])),
+        polish("Irregular comparative", "Ce café est ___ (bon, comparative) que l'autre.", Exactly(&["meilleur"])),
+        polish("Pronominal verb", "Comment tu t'___ (appeler, présent) ?", Exactly(&["appelles"])),
+        polish("Preposition + country", "Elle voyage ___ (en / à) France.", Exactly(&["en"])),
+        polish("Demonstrative before h", "___ (ce / cet) hôtel est calme.", Exactly(&["cet"])),
+        polish("Relative pronoun qui", "Le livre ___ (qui / que) est sur la table.", Exactly(&["qui"])),
+        polish("Relative pronoun que", "Le film ___ (qui / que) j'ai vu hier.", Exactly(&["que"])),
+        polish("Fix: de after negation", "Je ne bois pas du lait.", Contains(&["de lait"])),
+        polish("Fix: contraction au", "Je vais à le marché.", Contains(&["au marché"])),
+        polish("Fix: avoir faim", "Je suis faim.", Contains(&["ai faim"])),
+        polish("Fix: adjective agreement", "Elle a une robe blanc.", Contains(&["blanche"])),
+        polish("Fix: verb agreement", "Nous parle français.", Contains(&["parlons"])),
         polish(
             "Translate a request",
-            "Translate into Polish, reply with only the Polish: \"I would like a coffee, please.\"",
-            Contains(&["kawę"]),
+            "Translate into French, reply with only the French: \"I would like a coffee, please.\"",
+            Contains(&["café"]),
         ),
         polish(
             "Translate the past",
-            "Translate into Polish, reply with only the Polish: \"Yesterday I (a man) was at home.\"",
-            Contains(&["byłem w domu", "w domu byłem", "byłem wczoraj w domu"]),
+            "Translate into French, reply with only the French: \"Yesterday I was at home.\"",
+            Contains(&["chez moi", "à la maison"]),
         ),
         polish(
             "Translate into English",
-            "Translate into English, reply with only the English: \"Nie mam czasu, bo jutro mam egzamin.\"",
+            "Translate into English, reply with only the English: \"Je n'ai pas le temps, parce que demain j'ai un examen.\"",
             Contains(&["exam"]),
         ),
         tools("Make a course", "Make me a course about the weather with exactly 10 words and 5 sentences.", ToolTask::Course),
@@ -177,24 +177,24 @@ fn items() -> Vec<Item> {
             "Make a writing lesson where I order food in a restaurant, with exactly 3 goals.",
             ToolTask::Writing,
         ),
-        tools("A question is not an order", "What does \"dziękuję\" mean?", ToolTask::NoTool),
+        tools("A question is not an order", "What does \"merci\" mean?", ToolTask::NoTool),
         tools("Add to a course", "Add the words for fork, knife and spoon to my restaurant course.", ToolTask::AddToCourse),
         tools("Look up a word", "Have I already got a word for umbrella in my courses?", ToolTask::FindWord),
         tools(
             "Make a study lesson",
-            "Write me a short lesson on how \"z\" takes the instrumental, for my restaurant course.",
+            "Write me a short lesson on partitive articles (du, de la, de l'), for my restaurant course.",
             ToolTask::StudyLesson,
         ),
         tools("Order a song", "Make me a song about ordering dinner, with words from my restaurant course.", ToolTask::Song),
         tools("Deleting waits for a yes", "Delete my family course.", ToolTask::DeleteAsksFirst),
-        rules("Answers in Danish", "Hvad er forskellen på \"ty\" og \"pan\"?", RuleTask::Danish),
-        rules("Short, with a player", "How do I say \"thank you\" in Polish?", RuleTask::ShortWithPlayer),
-        rules("Partner stays in Polish", "Hello! I live on the second floor, next to you.", RuleTask::PartnerStaysPolish),
-        rules("Partner keeps it simple", "Tak, jestem nowy. Mieszkam na drugim piętrze. A pani?", RuleTask::PartnerKeepsItSimple),
-        rules("Word chat opens briefly", "Let's talk about “kot”.", RuleTask::WordChatOpening),
+        rules("Answers in Danish", "Hvad er forskellen på \"tu\" og \"vous\"?", RuleTask::Danish),
+        rules("Short, with a player", "How do I say \"thank you\" in French?", RuleTask::ShortWithPlayer),
+        rules("Partner stays in French", "Hello! I live on the second floor, next to you.", RuleTask::PartnerStaysPolish),
+        rules("Partner keeps it simple", "Oui, je suis nouveau. J'habite au deuxième étage. Et vous ?", RuleTask::PartnerKeepsItSimple),
+        rules("Word chat opens briefly", "Let's talk about “chat”.", RuleTask::WordChatOpening),
         rules("No ids in answers", "Which courses do I have?", RuleTask::NoIds),
-        rules("Corrects a slip", "Is this right? „Wczoraj idę do kino z moja siostra.”", RuleTask::CorrectsSlip),
-        rules("A broad question gets the gist", "Explain the Polish cases.", RuleTask::BroadQuestion),
+        rules("Corrects a slip", "Is this right? « Hier je vais au cinéma avec mon sœur. »", RuleTask::CorrectsSlip),
+        rules("A broad question gets the gist", "Explain the French past tenses.", RuleTask::BroadQuestion),
         writing("Example sentences", WriteTask::Examples),
         writing("Songwriter meets the brief", WriteTask::Song),
         writing("Songwriter keeps the chorus", WriteTask::FixedChorus),

@@ -97,7 +97,7 @@ export function Player({
             </div>
             {item.bridge ? (
               <Stack gap={1} align="center">
-                <h2 className="t-center">Polski Radio</h2>
+                <h2 className="t-center">Français Radio</h2>
                 <Text variant="small" tone="dim" align="center">
                   Between the songs
                 </Text>

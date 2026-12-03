@@ -253,7 +253,7 @@ export function CheckIn({
             <Composer
               draft={draft}
               setDraft={setDraft}
-              placeholder={writing ? "Write in Polish" : "Your answer"}
+              placeholder={writing ? "Write in French" : "Your answer"}
               disabled={checkinId === null}
               dictate
               canSend={!busy}

@@ -1,6 +1,6 @@
-//! Grammar tags: the structures of Polish a word or sentence shows — the
-//! cases and what triggers them ("w + locative"), tense and aspect, person,
-//! agreement, numerals, się, modal verbs, question words, diminutives… A
+//! Grammar tags: the structures of French a word or sentence shows —
+//! articles and partitives, gender and number agreement, verb tenses and moods,
+//! pronouns, prepositions, negation, questions, elision and contractions… A
 //! curated list kept here, like the built-in sound pairs: each tag's id is
 //! derived from its key (DATA.md), the same on every device, and nothing is
 //! written for the list itself.
@@ -34,92 +34,97 @@ const fn tag(key: &'static str, name: &'static str, group: &'static str, explain
     Tag { key, name, group, explain }
 }
 
-const CASES: &str = "Cases";
-const PREPS: &str = "Prepositions and their cases";
-const VERBS: &str = "Verbs";
-const PERSON: &str = "Person";
+const ARTICLES: &str = "Articles and determiners";
+const PREPS: &str = "Prepositions";
+const VERBS: &str = "Verbs and tenses";
+const PERSON: &str = "Person and pronouns";
 const NOUNS: &str = "Nouns and agreement";
-const NUMBERS: &str = "Numbers";
+const NUMBERS: &str = "Numbers and time";
 const QUESTIONS: &str = "Questions";
 const FORMS: &str = "Word formation";
 const SENTENCE: &str = "Sentences";
 
 /// Every tag, in the order they are listed.
 pub const TAGS: &[Tag] = &[
-    tag("nominative", "Nominative", CASES, "The dictionary form: who or what does something (Kot śpi)."),
-    tag("genitive", "Genitive", CASES, "Of, some, none: after many prepositions, quantities and negation (filiżanka kawy)."),
-    tag("dative", "Dative", CASES, "To or for someone: who receives or benefits (Daję mamie kwiaty)."),
-    tag("accusative", "Accusative", CASES, "The direct object of most verbs (Mam kawę, Widzę psa)."),
-    tag("instrumental", "Instrumental", CASES, "With or by means of, and after być for what someone is (Jestem nauczycielem)."),
-    tag("locative", "Locative", CASES, "Only after a preposition: in, on, about, at (w domu, o Polsce)."),
-    tag("vocative", "Vocative", CASES, "Calling someone by name (Pani Anno! Tomku!)."),
-    tag("w-locative", "w + locative", PREPS, "In or at a place: w Krakowie, w sklepie."),
-    tag("na-locative", "na + locative", PREPS, "On, or at an event or open place: na stole, na poczcie."),
-    tag("w-accusative", "w + accusative", PREPS, "On a day, into a game: w poniedziałek, grać w tenisa."),
-    tag("na-accusative", "na + accusative", PREPS, "Going to an event, for a time or purpose: na koncert, na tydzień."),
-    tag("do-genitive", "do + genitive", PREPS, "To or into a place, until: do sklepu, do Polski."),
-    tag("z-genitive", "z + genitive", PREPS, "From, out of, made of: z Polski, z drewna."),
-    tag("z-instrumental", "z + instrumental", PREPS, "With someone or something: kawa z mlekiem, z mamą."),
-    tag("od-genitive", "od + genitive", PREPS, "From a person, since: od mamy, od rana."),
-    tag("bez-genitive", "bez + genitive", PREPS, "Without: bez cukru."),
-    tag("dla-genitive", "dla + genitive", PREPS, "For someone: dla ciebie."),
-    tag("u-genitive", "u + genitive", PREPS, "At someone's place: u babci, u lekarza."),
-    tag("obok-genitive", "obok, koło, blisko + genitive", PREPS, "Next to, near: obok kina, koło domu."),
-    tag("o-locative", "o + locative", PREPS, "About: o filmie, o pracy."),
-    tag("po-locative", "po + locative", PREPS, "After, around: po obiedzie, po mieście."),
-    tag("przy-locative", "przy + locative", PREPS, "By, next to, at: przy oknie, przy stole."),
-    tag("place-instrumental", "pod, nad, przed, za, między + instrumental", PREPS, "Where something is: pod stołem, przed domem."),
-    tag("motion-accusative", "pod, nad, przed, za + accusative", PREPS, "Where something goes: pod stół, za dom."),
-    tag("negation-genitive", "Negation takes the genitive", PREPS, "After nie, the object goes into the genitive: nie mam czasu."),
-    tag("present", "Present tense", VERBS, "What happens now or usually: czytam, mieszkam."),
-    tag("past", "Past tense", VERBS, "What happened; the ending shows gender: byłem, byłam, było."),
-    tag("future-simple", "Simple future", VERBS, "A perfective verb in present form means the future: zrobię, kupię."),
-    tag("future-compound", "Compound future", VERBS, "będę with an imperfective verb: będę czytać, będę czytał."),
-    tag("imperfective", "Imperfective aspect", VERBS, "A process, a habit, or repeated action: robić, czytać."),
-    tag("perfective", "Perfective aspect", VERBS, "One finished act or result: zrobić, przeczytać."),
-    tag("aspect-pair", "Aspect pairs", VERBS, "Two verbs for one action, process vs result: kupować / kupić."),
-    tag("imperative", "Imperative", VERBS, "Commands and requests: Chodź! Proszę usiąść."),
-    tag("conditional", "Conditional", VERBS, "Would: by with the past form: chciałbym, mogłabyś."),
-    tag("infinitive", "Infinitive", VERBS, "The dictionary form of a verb, after another verb: lubię pływać."),
-    tag("conj-am", "-am, -asz verbs", VERBS, "Conjugation like czytać: czytam, czytasz, czytają."),
-    tag("conj-e-esz", "-ę, -esz verbs", VERBS, "Conjugation like pisać, iść: piszę, piszesz, piszą."),
-    tag("conj-e-isz", "-ę, -isz / -ysz verbs", VERBS, "Conjugation like robić, mówić: robię, robisz, robią."),
-    tag("byc", "być (to be)", VERBS, "jestem, jesteś, jest, jesteśmy, jesteście, są."),
-    tag("miec", "mieć (to have)", VERBS, "mam, masz, ma, mamy, macie, mają — and mieć + accusative."),
-    tag("reflexive", "Reflexive się", VERBS, "Verbs with się: myć się, nazywać się, uczyć się."),
-    tag("modal", "Modal verbs", VERBS, "musieć, móc, chcieć, woleć, umieć, trzeba + infinitive."),
-    tag("motion-verbs", "Verbs of motion", VERBS, "iść / chodzić, jechać / jeździć: on foot or by vehicle, once or as a habit."),
-    tag("person-1sg", "I (1st person singular)", PERSON, "Verb forms for ja: mam, robię, byłem."),
-    tag("person-2sg", "you (2nd person singular)", PERSON, "Verb forms for ty: masz, robisz, byłeś."),
-    tag("person-3sg", "he, she, it (3rd person singular)", PERSON, "Verb forms for on, ona, ono: ma, robi, był."),
-    tag("person-1pl", "we (1st person plural)", PERSON, "Verb forms for my: mamy, robimy, byliśmy."),
-    tag("person-2pl", "you all (2nd person plural)", PERSON, "Verb forms for wy: macie, robicie, byliście."),
-    tag("person-3pl", "they (3rd person plural)", PERSON, "Verb forms for oni, one: mają, robią, byli, były."),
-    tag("formal-address", "Pan, Pani: polite address", PERSON, "Polite 'you' takes the 3rd person: Czy pan ma czas?"),
-    tag("gender", "Noun gender", NOUNS, "Masculine, feminine or neuter, mostly told by the ending: stół, kawa, okno."),
-    tag("adjective-agreement", "Adjective agreement", NOUNS, "Adjectives match their noun's gender, number and case: dobra kawa, dobry sok."),
-    tag("plural", "Plural nouns", NOUNS, "Plural endings: -y, -i, -e, -a (koty, panie, okna)."),
-    tag("masculine-personal", "Masculine personal plural", NOUNS, "Groups with a man take their own forms: studenci, oni byli, ci panowie."),
-    tag("animate-accusative", "Animate masculine accusative", NOUNS, "Masculine people and animals take -a in the accusative: mam psa, widzę brata."),
-    tag("possessives", "Possessives", NOUNS, "mój, twój, jego, jej, nasz, wasz, ich, swój."),
-    tag("pronoun-cases", "Pronoun forms", NOUNS, "Personal pronouns in other cases: mnie, mi, cię, go, jej, nam."),
-    tag("demonstratives", "This and that", NOUNS, "ten, ta, to, ci, te — and tamten for that one there."),
-    tag("comparison", "Comparative and superlative", FORMS, "lepszy, najlepszy; bardziej, najbardziej."),
-    tag("adverbs", "Adverbs", FORMS, "From adjectives: dobry → dobrze, szybki → szybko."),
-    tag("diminutives", "Diminutives", FORMS, "Small or affectionate forms: kotek, mamusia, piwko."),
-    tag("numbers", "Numbers", NUMBERS, "Counting: jeden, dwa, trzy… and their gender forms (jedna, jedno)."),
-    tag("numbers-2-4", "2, 3, 4 + nominative plural", NUMBERS, "After dwa, trzy, cztery: dwa koty, trzy kawy."),
-    tag("numbers-5", "5 and up + genitive plural", NUMBERS, "After pięć and up: pięć kotów, dziesięć złotych."),
-    tag("ordinals", "Ordinal numbers", NUMBERS, "pierwszy, drugi, trzeci: dates, floors, the time (o piątej)."),
-    tag("time-dates", "Time and dates", NUMBERS, "Telling the time and the date: o której? o wpół do ósmej, piątego maja."),
-    tag("question-words", "Question words", QUESTIONS, "co, kto, gdzie, kiedy, jak, dlaczego, ile, który."),
-    tag("czy-questions", "Yes/no questions with czy", QUESTIONS, "czy turns a statement into a question: Czy masz czas?"),
-    tag("negation", "Negation with nie", SENTENCE, "nie before the verb: Nie wiem, Nie ma problemu."),
-    tag("word-order", "Word order", SENTENCE, "Endings carry the meaning, so order shifts the emphasis; short words like się sit early."),
-    tag("impersonal", "Impersonal forms", SENTENCE, "można, trzeba, warto; się for 'one': Tu się nie pali."),
-    tag("subordinate", "Linking clauses", SENTENCE, "że, bo, ale, kiedy, jeśli, żeby: joining what you say."),
-    tag("relative", "Relative clauses with który", SENTENCE, "który, która, które, matching the noun: kobieta, która mieszka…"),
-    tag("politeness", "Polite phrases", SENTENCE, "proszę, poproszę, dziękuję, przepraszam: asking nicely."),
+    // Articles and determiners
+    tag("definite-article", "Definite articles (le, la, l', les)", ARTICLES, "The specific thing or a general category (le café, la maison, l'eau, les amis)."),
+    tag("indefinite-article", "Indefinite articles (un, une, des)", ARTICLES, "A, an, or some countable things (un livre, une table, des pommes)."),
+    tag("partitive-article", "Partitive articles (du, de la, de l')", ARTICLES, "Some of an uncountable noun (du pain, de la confiture, de l'eau)."),
+    tag("de-after-negation", "de after negation", ARTICLES, "un, une, des, du, de la become de or d' after ne… pas (Je n'ai pas de temps)."),
+    tag("de-after-quantity", "de after quantities", ARTICLES, "After beaucoup, peu, trop, assez, un verre: beaucoup de monde, un verre d'eau."),
+    tag("contraction-au", "Contractions au / aux", ARTICLES, "à + le → au, à + les → aux (au café, aux États-Unis)."),
+    tag("contraction-du", "Contractions du / des", ARTICLES, "de + le → du, de + les → des (près du parc, le nom des rues)."),
+    tag("elision", "Elision (l', d', j', n', qu')", ARTICLES, "Dropping a final vowel before a vowel or mute h (l'hôtel, j'aime, d'accord)."),
+    tag("demonstratives", "Demonstratives (ce, cet, cette, ces)", ARTICLES, "This or that before a noun: ce livre, cet homme, cette rue, ces fleurs."),
+    tag("possessives", "Possessives (mon, ma, mes…)", ARTICLES, "Agree with the thing owned, not the owner; mon/ton/son before feminine vowels (mon amie)."),
+    // Prepositions
+    tag("prep-a", "à (to, at, in)", PREPS, "To a city or place, at a time, or manner: à Paris, à huit heures, à pied."),
+    tag("prep-de", "de (of, from, about)", PREPS, "Origin, possession, or topic: venir de Lyon, le sac de Camille, parler de France."),
+    tag("prep-en", "en (in, to, by)", PREPS, "Feminine countries, months, transport, material: en France, en été, en train."),
+    tag("prep-dans", "dans (inside, in)", PREPS, "Inside a space, or after a stretch of time: dans la cuisine, dans dix minutes."),
+    tag("prep-chez", "chez (at someone's place)", PREPS, "At someone's home or shop: chez moi, chez le boulanger, chez Sophie."),
+    tag("prep-sur-sous", "sur, sous, devant, derrière", PREPS, "Spatial prepositions: sur la table, sous le lit, devant la gare."),
+    tag("prep-avec-sans", "avec, sans, pour, par", PREPS, "With, without, for, by: avec du lait, sans sucre, pour toi, par la fenêtre."),
+    tag("prep-depuis-pendant", "depuis, pendant, il y a", PREPS, "Duration and past points: depuis deux ans, pendant une heure, il y a trois jours."),
+    tag("verb-a-infinitive", "Verb + à + infinitive", PREPS, "Verbs that link to an infinitive with à: commencer à, apprendre à, aider à."),
+    tag("verb-de-infinitive", "Verb + de + infinitive", PREPS, "Verbs that link to an infinitive with de: essayer de, oublier de, décider de."),
+    // Verbs and tenses
+    tag("present", "Present tense (présent)", VERBS, "What happens now, habitually, or is currently underway: je parle, nous allons."),
+    tag("passe-compose-avoir", "Passé composé with avoir", VERBS, "Completed past actions with avoir + past participle: j'ai mangé, tu as vu."),
+    tag("passe-compose-etre", "Passé composé with être", VERBS, "Movement, change of state, and reflexive verbs take être and agree: elle est allée."),
+    tag("imparfait", "Imparfait", VERBS, "Ongoing past states, descriptions, and habits: il faisait beau, j'habitais à Lyon."),
+    tag("passe-vs-imparfait", "Passé composé vs imparfait", VERBS, "Background state (imparfait) interrupted by a finished event (passé composé)."),
+    tag("futur-proche", "Near future (futur proche)", VERBS, "aller + infinitive for what is about to happen: je vais partir, on va manger."),
+    tag("futur-simple", "Simple future (futur simple)", VERBS, "Will happen: je parlerai, nous irons, il fera beau demain."),
+    tag("passe-recent", "Recent past (venir de)", VERBS, "venir de + infinitive for what just happened: je viens d'arriver."),
+    tag("conditional", "Conditional (conditionnel)", VERBS, "Polite requests and hypotheticals: je voudrais un café, tu pourrais venir."),
+    tag("subjunctive", "Subjunctive (subjonctif)", VERBS, "After necessity, doubt, wish or emotion: il faut que tu viennes, je veux qu'il sache."),
+    tag("imperative", "Imperative (impératif)", VERBS, "Commands and invitations without a subject pronoun: Écoute ! Allons-y ! Parlez !"),
+    tag("infinitive", "Infinitive", VERBS, "The dictionary form of a verb, after another verb or preposition: j'aime lire, pour dormir."),
+    tag("conj-er", "-er verbs (1st group)", VERBS, "Regular -er verbs like parler, aimer, habiter: -e, -es, -e, -ons, -ez, -ent."),
+    tag("conj-ir", "-ir verbs (2nd group)", VERBS, "Regular -ir verbs like finir, choisir: -is, -is, -it, -issons, -issez, -issent."),
+    tag("conj-re", "-re and irregular verbs", VERBS, "Verbs like vendre, prendre, dire, faire, venir, mettre."),
+    tag("etre", "être (to be)", VERBS, "je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont."),
+    tag("avoir", "avoir (to have)", VERBS, "j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont — and idioms like avoir faim."),
+    tag("aller", "aller (to go)", VERBS, "je vais, tu vas, il va, nous allons, vous allez, ils vont — also for how you feel (ça va)."),
+    tag("faire", "faire (to do / make)", VERBS, "je fais, tu fais, il fait, nous faisons, vous faites, ils font — weather and activities."),
+    tag("pronominal", "Pronominal verbs (se…)", VERBS, "Reflexive or reciprocal verbs with me, te, se, nous, vous: je m'appelle, elle se lève."),
+    tag("modal", "Modal verbs (pouvoir, vouloir, devoir)", VERBS, "Followed directly by an infinitive: je peux venir, il doit travailler, je veux voir."),
+    // Person and pronouns
+    tag("person-1sg", "je (1st person singular)", PERSON, "I: je parle, j'habite, je suis."),
+    tag("person-2sg", "tu (2nd person singular)", PERSON, "Informal singular you: tu parles, tu viens."),
+    tag("person-3sg", "il, elle, on (3rd person singular)", PERSON, "He, she, it, or conversational 'we' (on): il mange, elle lit, on y va."),
+    tag("person-1pl", "nous (1st person plural)", PERSON, "We: nous parlons, nous sommes."),
+    tag("person-2pl", "vous (2nd person plural / polite)", PERSON, "Plural you or polite singular you: vous parlez, vous avez."),
+    tag("person-3pl", "ils, elles (3rd person plural)", PERSON, "They (ils for mixed/masculine, elles for all-feminine): ils arrivent, elles lisent."),
+    tag("tu-vs-vous", "tu vs vous (register)", PERSON, "tu with friends and family; vous with strangers, elders, or in shops and offices."),
+    tag("direct-object-pronoun", "Direct object pronouns (le, la, les)", PERSON, "Sit before the verb: je le vois, nous les connaissons, tu m'entends."),
+    tag("indirect-object-pronoun", "Indirect object pronouns (lui, leur)", PERSON, "To/for someone, before the verb: je lui parle, elle leur écrit."),
+    tag("pronoun-y-en", "Pronouns y and en", PERSON, "y replaces à + place/thing (j'y vais); en replaces de + noun or quantity (j'en veux deux)."),
+    tag("stressed-pronouns", "Stressed pronouns (moi, toi, lui, elle)", PERSON, "After prepositions, c'est, or for emphasis: avec moi, chez lui, moi aussi."),
+    // Nouns and agreement
+    tag("gender", "Noun gender (masculine / feminine)", NOUNS, "Every noun is masculine or feminine: le pain, la table, un café, une rue."),
+    tag("plural", "Plural nouns", NOUNS, "Usually -s (silent), or -x after -eau/-eu/-al: des livres, des gâteaux, des journaux."),
+    tag("adjective-agreement", "Adjective agreement", NOUNS, "Adjectives match their noun in gender and number: un grand café, une grande table."),
+    tag("adjective-position", "Adjective position", NOUNS, "Most adjectives follow the noun (un café noir); short common ones precede it (un petit chat)."),
+    // Word formation
+    tag("comparison", "Comparative and superlative", FORMS, "plus… que, moins… que, aussi… que, le plus…; irregular meilleur and mieux."),
+    tag("adverbs", "Adverbs (-ment)", FORMS, "Often formed from the feminine adjective + -ment: lent → lentement, vrai → vraiment."),
+    tag("liaison", "Liaison", FORMS, "Pronouncing a normally silent final consonant before a vowel: les amis, un petit enfant."),
+    // Numbers and time
+    tag("numbers", "Numbers", NUMBERS, "Counting from un to mille, including soixante-dix (70), quatre-vingts (80), quatre-vingt-dix (90)."),
+    tag("ordinals", "Ordinal numbers", NUMBERS, "premier/première, deuxième, troisième… for floors, order, and the 1st of the month."),
+    tag("time-dates", "Time and dates", NUMBERS, "Il est huit heures et demie, le quinze mai, lundi matin."),
+    // Questions
+    tag("question-words", "Question words", QUESTIONS, "qui, que/quoi, où, quand, comment, pourquoi, combien, quel/quelle."),
+    tag("est-ce-que", "Questions with est-ce que", QUESTIONS, "Neutral yes/no or open questions: Est-ce que tu viens ? Où est-ce qu'il habite ?"),
+    tag("inversion", "Question inversion", QUESTIONS, "Formal verb-subject inversion: Avez-vous le temps ? Que fait-elle ?"),
+    // Sentences
+    tag("negation", "Negation (ne… pas / jamais / rien)", SENTENCE, "Two-part negation wrapping the verb: je ne sais pas, il ne dit rien, elle ne vient jamais."),
+    tag("il-y-a", "il y a / c'est / il est", SENTENCE, "There is/are (il y a un parc), identifying (c'est mon ami), describing (il est grand)."),
+    tag("relative-pronouns", "Relative pronouns (qui, que, où, dont)", SENTENCE, "Linking clauses: le livre qui est sur la table, le café que j'aime, la ville où je vis."),
+    tag("subordinate", "Linking clauses", SENTENCE, "parce que, mais, quand, si, donc, pour que: connecting ideas smoothly."),
+    tag("politeness", "Polite phrases", SENTENCE, "s'il vous plaît, merci, excusez-moi, je voudrais: asking politely."),
 ];
 
 /// A tag's id: derived from its key, so it is the same everywhere.
@@ -360,36 +365,38 @@ pub const POS: &[(&str, &str)] = &[
     ("interj", "interjection"),
 ];
 pub const CASES_LIST: &[(&str, &str)] = &[
-    ("nominative", "nominative"),
-    ("genitive", "genitive"),
-    ("dative", "dative"),
-    ("accusative", "accusative"),
-    ("instrumental", "instrumental"),
-    ("locative", "locative"),
-    ("vocative", "vocative"),
+    ("subject", "subject"),
+    ("direct-object", "direct object"),
+    ("indirect-object", "indirect object"),
+    ("stressed", "stressed / prepositional"),
 ];
 pub const NUMBERS_LIST: &[(&str, &str)] = &[("sg", "singular"), ("pl", "plural")];
 pub const GENDERS: &[(&str, &str)] = &[
-    ("m-pers", "masculine personal"),
-    ("m-anim", "masculine animate"),
-    ("m-inan", "masculine inanimate"),
+    ("m", "masculine"),
     ("f", "feminine"),
-    ("n", "neuter"),
-    ("non-m-pers", "non-masculine-personal (plural)"),
 ];
 pub const PERSONS: &[(&str, &str)] = &[("1", "1st person"), ("2", "2nd person"), ("3", "3rd person")];
-pub const TENSES: &[(&str, &str)] = &[("present", "present"), ("past", "past"), ("future", "future")];
-pub const ASPECTS: &[(&str, &str)] = &[("imperfective", "imperfective"), ("perfective", "perfective")];
+pub const TENSES: &[(&str, &str)] = &[
+    ("present", "present"),
+    ("passe-compose", "passé composé"),
+    ("imparfait", "imparfait"),
+    ("future", "future"),
+];
+pub const ASPECTS: &[(&str, &str)] = &[
+    ("imperfective", "ongoing / habitual"),
+    ("perfective", "completed"),
+];
 pub const MOODS: &[(&str, &str)] = &[
     ("indicative", "indicative"),
     ("imperative", "imperative"),
     ("conditional", "conditional"),
+    ("subjunctive", "subjunctive"),
     ("infinitive", "infinitive"),
     ("participle", "participle"),
 ];
 
-/// Why a token has its form: the key, how it reads ("z → instrumental"),
-/// and the case it calls for, when it calls for one.
+/// Why a token has its form: the key, how it reads ("de after negation"),
+/// and the grammatical role it calls for, when it calls for one.
 pub struct Reason {
     pub key: &'static str,
     pub label: &'static str,
@@ -400,51 +407,35 @@ const fn r(key: &'static str, label: &'static str, case: Option<&'static str>) -
     Reason { key, label, case }
 }
 
-const NOM: Option<&str> = Some("nominative");
-const GEN: Option<&str> = Some("genitive");
-const DAT: Option<&str> = Some("dative");
-const ACC: Option<&str> = Some("accusative");
-const INS: Option<&str> = Some("instrumental");
-const LOC: Option<&str> = Some("locative");
-const VOC: Option<&str> = Some("vocative");
+const SUBJ: Option<&str> = Some("subject");
+const DOBJ: Option<&str> = Some("direct-object");
+const IOBJ: Option<&str> = Some("indirect-object");
+const STR: Option<&str> = Some("stressed");
 
 pub const REASONS: &[Reason] = &[
-    r("subject", "subject → nominative", NOM),
-    r("naming", "to jest… → nominative", NOM),
-    r("direct-object", "object → accusative", ACC),
-    r("animate-accusative", "animate object → accusative (-a)", ACC),
-    r("negation-genitive", "after negation → genitive", GEN),
-    r("indirect-object", "to or for someone → dative", DAT),
-    r("possession", "of someone → genitive", GEN),
-    r("quantity-genitive", "an amount → genitive", GEN),
-    r("numbers-2-4", "after 2, 3, 4 → nominative plural", NOM),
-    r("numbers-5", "after 5 and up → genitive plural", GEN),
-    r("predicate-instrumental", "być + noun → instrumental", INS),
-    r("verb-government", "the verb takes this case", None),
-    r("address", "calling someone → vocative", VOC),
+    r("subject", "subject of the verb", SUBJ),
+    r("naming", "c'est… (identifying)", SUBJ),
+    r("direct-object", "direct object", DOBJ),
+    r("indirect-object", "indirect object (to/for)", IOBJ),
+    r("stressed-pronouns", "after a preposition or for emphasis", STR),
+    r("de-after-negation", "after negation → de / d'", None),
+    r("de-after-quantity", "after a quantity → de / d'", None),
+    r("contraction-au", "à + le / les → au / aux", None),
+    r("contraction-du", "de + le / les → du / des", None),
+    r("elision", "vowel elision before vowel / mute h", None),
+    r("partitive-article", "partitive (some of an uncountable noun)", None),
+    r("agreement", "agrees in gender and number", None),
+    r("passe-compose-etre", "être past participle agrees with subject", None),
+    r("infinitive-complement", "after a verb or preposition → infinitive", None),
+    r("subjunctive", "triggered by necessity, wish, or doubt → subjunctive", None),
     r("time-expression", "a time expression", None),
-    r("agreement", "agrees with its noun", None),
-    r("infinitive-complement", "after a verb → infinitive", None),
     r("dictionary-form", "dictionary form", None),
-    r("w-locative", "w (in) → locative", LOC),
-    r("na-locative", "na (on, at) → locative", LOC),
-    r("w-accusative", "w (on a day, into) → accusative", ACC),
-    r("na-accusative", "na (to, for) → accusative", ACC),
-    r("do-genitive", "do → genitive", GEN),
-    r("z-genitive", "z (from) → genitive", GEN),
-    r("z-instrumental", "z (with) → instrumental", INS),
-    r("od-genitive", "od → genitive", GEN),
-    r("bez-genitive", "bez → genitive", GEN),
-    r("dla-genitive", "dla → genitive", GEN),
-    r("u-genitive", "u → genitive", GEN),
-    r("obok-genitive", "obok, koło, blisko → genitive", GEN),
-    r("o-locative", "o (about) → locative", LOC),
-    r("po-locative", "po (after, around) → locative", LOC),
-    r("przy-locative", "przy → locative", LOC),
-    r("place-instrumental", "pod, nad, przed, za, między → instrumental", INS),
-    r("motion-accusative", "pod, nad, przed, za (motion) → accusative", ACC),
-    r("przez-accusative", "przez → accusative", ACC),
-    r("dative-preposition", "dzięki, ku, wbrew → dative", DAT),
+    r("prep-a", "à (to, at, in)", None),
+    r("prep-de", "de (of, from, about)", None),
+    r("prep-en", "en (in, to, by)", None),
+    r("prep-dans", "dans (inside, in)", None),
+    r("prep-chez", "chez (at someone's place)", None),
+    r("prep-avec-sans", "avec, sans, pour, par", None),
 ];
 
 pub fn reason(key: &str) -> Option<&'static Reason> {
@@ -781,16 +772,16 @@ mod tests {
             assert!(!t.name.is_empty() && t.explain.len() > 10, "{}", t.key);
             assert_eq!(by_id(id_of(t.key)).map(|x| x.key), Some(t.key));
         }
-        assert_eq!(id_of("w-locative"), id_of("w-locative"));
-        assert!(id_of("w-locative").to_string().starts_with("gr_"));
+        assert_eq!(id_of("prep-a"), id_of("prep-a"));
+        assert!(id_of("prep-a").to_string().starts_with("gr_"));
     }
 
     #[test]
     fn unknown_tags_are_named_and_duplicates_dropped() {
-        let ok = validate(&["W-Locative".into(), "accusative".into(), "w-locative".into()]).unwrap();
-        assert_eq!(ok.iter().map(|t| t.key).collect::<Vec<_>>(), ["w-locative", "accusative"]);
-        let err = validate(&["accusative".into(), "ablative".into()]).unwrap_err().to_string();
-        assert!(err.contains("ablative") && !err.contains("accusative,"), "{err}");
+        let ok = validate(&["Prep-A".into(), "elision".into(), "prep-a".into()]).unwrap();
+        assert_eq!(ok.iter().map(|t| t.key).collect::<Vec<_>>(), ["prep-a", "elision"]);
+        let err = validate(&["elision".into(), "ablative".into()]).unwrap_err().to_string();
+        assert!(err.contains("ablative") && !err.contains("elision,"), "{err}");
     }
 
     #[test]
@@ -804,8 +795,8 @@ mod tests {
         }
         // The preposition reasons are grammar tags too (the Structures page
         // links them).
-        assert!(by_key("z-instrumental").is_some() && reason("z-instrumental").is_some());
-        assert_eq!(words_of("Kawa, z mlekiem!").iter().map(|(w, _)| w.as_str()).collect::<Vec<_>>(), ["Kawa", "z", "mlekiem"]);
-        assert_eq!(value_label("reason", "z-instrumental"), "z (with) → instrumental");
+        assert!(by_key("prep-a").is_some() && reason("prep-a").is_some());
+        assert_eq!(words_of("Café, avec lait!").iter().map(|(w, _)| w.as_str()).collect::<Vec<_>>(), ["Café", "avec", "lait"]);
+        assert_eq!(value_label("reason", "prep-a"), "à (to, at, in)");
     }
 }

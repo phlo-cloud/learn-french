@@ -1,5 +1,5 @@
-//! Today's news in Polish, for news podcasts: the latest stories from the
-//! RSS feeds of Polish news outlets, and each chosen story's own short
+//! Today's news in French, for news podcasts: the latest stories from the
+//! RSS feeds of French news outlets, and each chosen story's own short
 //! summary.
 //!
 //! A feed gives a headline, a link, when it was published, usually a picture,
@@ -13,15 +13,15 @@ use serde::{Deserialize, Serialize};
 use crate::error::{Error, Result};
 
 /// The country, as episodes name it.
-pub const PLACE: &str = "Poland";
+pub const PLACE: &str = "France";
 
 /// The feeds read, as (outlet, address). Several sections of one outlet
 /// give a broader mix; the same story in two of them is told once. A feed
 /// that does not answer is left out.
 const FEEDS: &[(&str, &str)] = &[
-    ("tvn24.pl", "https://tvn24.pl/najnowsze.xml"),
-    ("polsatnews.pl", "https://www.polsatnews.pl/rss/wszystkie.xml"),
-    ("rmf24.pl", "https://www.rmf24.pl/feed"),
+    ("france24.com", "https://www.france24.com/fr/rss"),
+    ("rfi.fr", "https://www.rfi.fr/fr/rss"),
+    ("francetvinfo.fr", "https://www.francetvinfo.fr/titres.rss"),
 ];
 
 /// How many headlines the writer chooses from, newest first.

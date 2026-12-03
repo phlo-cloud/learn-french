@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    learn_polish_lib::run()
+    learn_french_lib::run()
 }

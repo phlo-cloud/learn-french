@@ -130,7 +130,7 @@ export function DictationGame({
               </Verdict>
             </>
           ) : (
-            <Field label="What you heard" hint="Polish letters are optional: missing ones are pointed out.">
+            <Field label="What you heard" hint="French accents are optional: missing ones are pointed out.">
               <input
                 ref={input}
                 value={typed}

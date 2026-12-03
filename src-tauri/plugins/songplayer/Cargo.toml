@@ -2,7 +2,7 @@
 name = "tauri-plugin-songplayer"
 version = "0.1.0"
 edition = "2021"
-description = "Native song playback for Polski: Android media session, lock screen and Bluetooth controls."
+description = "Native song playback for Français: Android media session, lock screen and Bluetooth controls."
 publish = false
 links = "tauri-plugin-songplayer"
 

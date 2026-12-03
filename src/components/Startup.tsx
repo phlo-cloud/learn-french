@@ -112,7 +112,7 @@ export function Startup({
         ) : null}
         {failed || slow ? <Button onClick={onRetry}>Try again</Button> : null}
         <Text variant="caption" tone="faint">
-          {version ? `Polski ${version} · ${buildLabel()}` : ""}
+          {version ? `Français ${version} · ${buildLabel()}` : ""}
         </Text>
       </Stack>
     </div>

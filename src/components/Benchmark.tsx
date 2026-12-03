@@ -29,7 +29,7 @@ const ABOUT: Record<string, string> = {
   tools:
     "The tutor's real prompt and tools, with an example learner who has a Restaurant and a Family course. Tools that only look are answered from that example, so the model may look before it acts; the first tool that would change something ends the item, and nothing is made.",
   rules:
-    "What the prompts ask: answer in the learner's language, keep turns short, give Polish a player, show no ids, correct a slip, and stay in simple Polish as the writing partner.",
+    "What the prompts ask: answer in the learner's language, keep turns short, give French a player, show no ids, correct a slip, and stay in simple French as the writing partner.",
   writing:
     "The songwriter and the example sentences on their real prompts: is the answer readable by the app, and does it meet what was asked.",
   radio:
@@ -114,7 +114,7 @@ export function Benchmark({ onClose }: { onClose: () => void }) {
     <Sheet title="Benchmark" onClose={onClose}>
       <Stack gap={4}>
         <Text variant="small" tone="dim">
-          About 60 tests of the jobs this app gives a model: correct Polish, the tutor's tools, the app's rules, the
+          About 60 tests of the jobs this app gives a model: correct French, the tutor's tools, the app's rules, the
           songwriter and the radio. Scored by fixed rules, not by another model. Tap a test to see what the model was
           sent and what it answered.
         </Text>

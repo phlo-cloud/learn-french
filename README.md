@@ -1,6 +1,6 @@
-# Polski
+# Français
 
-A Polish learning app for English speakers. Everything is a small lesson —
+A French learning app for English speakers. Everything is a small lesson —
 a quick drill, or a conversation with an examiner — filed in courses: the
 small First steps demo, and courses on any theme you like, built for you by
 the tutor.
@@ -36,7 +36,7 @@ item and id for id; a requirement added or changed here is ported there.
 
 ## What's in it
 
-The app starts with one small **First steps / Pierwsze kroki** demo course
+The app starts with one small **First steps / Premiers pas** demo course
 with a lesson of every type: a dialogue, words, typing, memory cards,
 pictures, a scene, sentences, gaps, a story, a study lesson, a listening
 lesson and a writing lesson, on saying hello and introducing yourself. The
@@ -79,8 +79,8 @@ it — how it is practised, what its page shows, what mastering it takes (see
 
 - **Writing lessons** are a situation played out in writing — tell a new
   neighbour where you live, order dinner — with an AI partner who writes and
-  understands only Polish. It answers anything else with "Przepraszam, nie
-  rozumiem…". The conversation ends, with a verdict and corrections, as soon
+  understands only French. It answers anything else with "Pardon, je ne
+  comprends pas…". The conversation ends, with a verdict and corrections, as soon
   as you have got every goal across (or when you tap End). The partner runs on
   its own model (Settings → Writing partner), so a small, fast one can be used.
   Writing lessons without a course go in *Other lessons*.

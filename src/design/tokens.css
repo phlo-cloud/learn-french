@@ -113,25 +113,25 @@
 
   /* ---- Colours that read the same in both themes (they sit on the brand
      gradient, or are the brand itself). */
-  --hero: linear-gradient(150deg, #7a5cff 0%, #5236e0 52%, #2c1a8c 100%);
-  --hero-ring: #3a24a6;
+  --hero: linear-gradient(150deg, #2d62ed 0%, #1842b8 52%, #0d236e 100%);
+  --hero-ring: #123191;
   --on-hero: #ffffff;
   --on-hero-dim: rgba(255, 255, 255, 0.78);
   --on-hero-tint: rgba(255, 255, 255, 0.16);
-  --brand-gradient: linear-gradient(135deg, #7c5cff 0%, #5b3ff0 100%);
+  --brand-gradient: linear-gradient(135deg, #2d62ed 0%, #1d4ed8 100%);
   --on-brand: #ffffff;
   /* A white control on the brand gradient (the hero's main button). */
   --inverse-bg: #ffffff;
-  --inverse-ink: #3b22c4;
+  --inverse-ink: #16389c;
   --success-gradient: linear-gradient(135deg, #16a34a 0%, #059669 100%);
   --gold-gradient: linear-gradient(90deg, #fbbf24, #f97316);
   /* The tiny mark on an icon, e.g. repeat-one. */
   --font-micro: 10px;
-  --crimson: #e11d48;
+  --crimson: #c81e45;
   --gold: #fbbf24;
   --mint: #34d399;
   --sky: #38bdf8;
-  --scrim: rgba(8, 6, 20, 0.55);
+  --scrim: rgba(8, 12, 24, 0.58);
   /* A scene lesson's picture: rings and labels sit on the drawing itself,
      so they read the same in both themes — white with a dark edge, labels
      dark with white letters. */
@@ -164,31 +164,31 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0c0b16;
-  --bg-glow: rgba(110, 80, 255, 0.16);
-  --surface: #1a1933;
-  --surface-raised: #15142a;
-  --surface-sunken: #110f23;
-  --line: #2e2b52;
-  --line-soft: #23203f;
+  --bg: #0a0d16;
+  --bg-glow: rgba(45, 98, 237, 0.16);
+  --surface: #141a2b;
+  --surface-raised: #111626;
+  --surface-sunken: #0d111e;
+  --line: #252f4a;
+  --line-soft: #1c243b;
 
-  --text: #f2f0fb;
-  --text-dim: #aba7c9;
-  --text-faint: #75719b;
+  --text: #f1f3f9;
+  --text-dim: #a3acc4;
+  --text-faint: #6e7896;
 
-  --brand: #7c5cff;
-  --brand-ink: #a99bff;
-  --brand-tint: rgba(124, 92, 255, 0.16);
+  --brand: #4f7cff;
+  --brand-ink: #86a7ff;
+  --brand-tint: rgba(79, 124, 255, 0.16);
 
   --tint: rgba(255, 255, 255, 0.07);
   --tint-strong: rgba(255, 255, 255, 0.12);
-  --nav-bg: rgba(17, 16, 34, 0.86);
-  --bubble-mine: #2a2152;
+  --nav-bg: rgba(13, 17, 30, 0.88);
+  --bubble-mine: #1b2952;
 
   --gold-ink: #fbbf24;
   --mint-ink: #34d399;
   --sky-ink: #38bdf8;
-  --crimson-ink: #fb7185;
+  --crimson-ink: #f27490;
 
   --ok: #22c55e;
   --ok-bg: #0e2e1e;
@@ -204,41 +204,41 @@
   --shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85);
   --card-shadow: none;
   /* A card under the mouse: lifted by its shadow alone (see Motion). */
-  --hover-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(124, 92, 255, 0.28);
+  --hover-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(79, 124, 255, 0.28);
   /* Glows for a moment of success: a right answer, a full ring, a level. */
   --glow-ok: rgba(34, 197, 94, 0.5);
   --glow-gold: rgba(251, 191, 36, 0.55);
-  --glow-brand: rgba(124, 92, 255, 0.55);
+  --glow-brand: rgba(79, 124, 255, 0.55);
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f6f5fb;
-  --bg-glow: rgba(110, 80, 255, 0.1);
+  --bg: #f7f5f0;
+  --bg-glow: rgba(29, 78, 216, 0.08);
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-sunken: #f2f1f9;
-  --line: #dcd9ee;
-  --line-soft: #eae8f4;
+  --surface-sunken: #efece5;
+  --line: #dfd9ce;
+  --line-soft: #ece7de;
 
-  --text: #16132d;
-  --text-dim: #54506f;
-  --text-faint: #8a86a5;
+  --text: #141928;
+  --text-dim: #50576b;
+  --text-faint: #858b9e;
 
-  --brand: #5b3df5;
-  --brand-ink: #5b3df5;
-  --brand-tint: rgba(91, 61, 245, 0.09);
+  --brand: #1d4ed8;
+  --brand-ink: #1d4ed8;
+  --brand-tint: rgba(29, 78, 216, 0.09);
 
-  --tint: rgba(40, 25, 110, 0.05);
-  --tint-strong: rgba(40, 25, 110, 0.09);
+  --tint: rgba(20, 40, 110, 0.05);
+  --tint-strong: rgba(20, 40, 110, 0.09);
   --nav-bg: rgba(255, 255, 255, 0.88);
-  --bubble-mine: #ece8ff;
+  --bubble-mine: #e6eeff;
 
   --gold-ink: #b45309;
   --mint-ink: #047857;
   --sky-ink: #0369a1;
-  --crimson-ink: #be123c;
+  --crimson-ink: #a61b41;
 
   --ok: #16a34a;
   --ok-bg: #eaf8ef;
@@ -251,10 +251,10 @@
   --info-line: rgba(3, 105, 161, 0.25);
   --info-ink: #075985;
 
-  --shadow: 0 18px 36px -18px rgba(60, 40, 160, 0.45);
-  --card-shadow: 0 1px 2px rgba(30, 20, 80, 0.04), 0 6px 18px -10px rgba(30, 20, 80, 0.12);
-  --hover-shadow: 0 2px 4px rgba(30, 20, 80, 0.05), 0 14px 28px -14px rgba(60, 40, 160, 0.3);
+  --shadow: 0 18px 36px -18px rgba(20, 40, 120, 0.42);
+  --card-shadow: 0 1px 2px rgba(20, 30, 70, 0.04), 0 6px 18px -10px rgba(20, 30, 70, 0.12);
+  --hover-shadow: 0 2px 4px rgba(20, 30, 70, 0.05), 0 14px 28px -14px rgba(20, 40, 120, 0.28);
   --glow-ok: rgba(22, 163, 74, 0.4);
   --glow-gold: rgba(245, 158, 11, 0.45);
-  --glow-brand: rgba(91, 61, 245, 0.4);
+  --glow-brand: rgba(29, 78, 216, 0.4);
 }

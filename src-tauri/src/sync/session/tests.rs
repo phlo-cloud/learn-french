@@ -445,7 +445,7 @@ async fn a_different_schema_or_build_is_refused() {
 
     let newer = Hello { schema: theirs.schema + 1, ..theirs.clone() };
     let err = check_peer(&mut joiner.db.lock(), &mine, &newer, &host_key, None).unwrap_err().to_string();
-    assert!(err.contains("different version of Polski"), "{err}");
+    assert!(err.contains("different version of Français"), "{err}");
 
     let release = Hello { build: "release".into(), ..theirs.clone() };
     let err = check_peer(&mut joiner.db.lock(), &mine, &release, &host_key, None).unwrap_err().to_string();
@@ -504,11 +504,11 @@ fn pairing_codes_round_trip_and_garbage_is_rejected() {
         addrs: vec!["192.168.1.20:47812".into()],
     };
     let code = o.encode().unwrap();
-    assert!(code.starts_with("polski-pair:1:"), "{code}");
+    assert!(code.starts_with("francais-pair:1:"), "{code}");
     assert_eq!(PairingOffer::decode(&code).unwrap(), o);
     assert!(PairingOffer::decode("hello").is_err());
-    assert!(PairingOffer::decode("polski-pair:1:@@@").is_err());
-    assert!(PairingOffer::decode(&code.replace("polski-pair:1:", "dansk-pair:1:")).is_err());
+    assert!(PairingOffer::decode("francais-pair:1:@@@").is_err());
+    assert!(PairingOffer::decode(&code.replace("francais-pair:1:", "dansk-pair:1:")).is_err());
     let mut s = code;
     s.truncate(s.len() - 10);
     assert!(PairingOffer::decode(&s).is_err());

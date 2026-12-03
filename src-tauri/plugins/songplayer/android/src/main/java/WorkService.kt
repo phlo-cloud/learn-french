@@ -1,4 +1,4 @@
-package com.polski.songplayer
+package cloud.phlo.francais.songplayer
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -53,7 +53,7 @@ class WorkService : Service() {
         if (wakeLock == null) {
             val power = getSystemService(POWER_SERVICE) as PowerManager
             // A ceiling, in case the app never says it is done.
-            wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "polski:work").apply {
+            wakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "francais:work").apply {
                 setReferenceCounted(false)
                 acquire(30 * 60 * 1000L)
             }
@@ -98,11 +98,11 @@ class WorkService : Service() {
         const val EXTRA_TOTAL = "total"
         const val EXTRA_ADDRESS = "address"
         /** On the app's launch intent: the page a tapped notification opens (an address of the app's). */
-        const val OPEN_ADDRESS = "com.polski.songplayer.OPEN_ADDRESS"
+        const val OPEN_ADDRESS = "cloud.phlo.francais.songplayer.OPEN_ADDRESS"
         private const val OPEN_WORK = 7301
         private const val OPEN_RESULT = 7302
         const val OPEN_PLAYER = 7303
-        const val ACTION_STOP = "com.polski.songplayer.WORK_STOP"
+        const val ACTION_STOP = "cloud.phlo.francais.songplayer.WORK_STOP"
 
         /** In the foreground right now. */
         @Volatile
@@ -115,7 +115,7 @@ class WorkService : Service() {
         /** Why the service last could not come to the foreground, until the app is told. */
         @Volatile
         var lastFailure: String? = null
-        private const val CHANNEL_ID = "polski-work"
+        private const val CHANNEL_ID = "francais-work"
         private const val NOTIFICATION_ID = 7301
         private const val RESULT_ID = 7302
 
@@ -134,7 +134,7 @@ class WorkService : Service() {
             try {
                 val notification = builder(context)
                     .setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("Polski")
+                    .setContentTitle("Français")
                     .setContentText(text)
                     .setAutoCancel(true)
                     .setContentIntent(openApp(context, address, OPEN_RESULT))
@@ -150,7 +150,7 @@ class WorkService : Service() {
                 // A plain system icon: launcher icons (adaptive) can be refused
                 // as a notification icon, which crashes the app.
                 .setSmallIcon(android.R.drawable.ic_popup_sync)
-                .setContentTitle("Polski")
+                .setContentTitle("Français")
                 .setContentText(label)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)

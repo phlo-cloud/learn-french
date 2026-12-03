@@ -53,8 +53,8 @@ pub fn missing(conn: &mut Conn, lesson_ids: &[LessonId]) -> Result<Vec<WordId>> 
 /// What the AI is asked for a word's examples (also by the benchmark).
 pub(crate) fn prompt(pl: &str, pos: &str, en: &str) -> String {
     format!(
-        "A beginner learning Polish just got this word wrong: \"{pl}\" ({pos}) — \"{en}\".\n\
-         Write two short, natural, everyday Polish sentences (A1–A2, at most 8 words each) that \
+        "A beginner learning French just got this word wrong: \"{pl}\" ({pos}) — \"{en}\".\n\
+         Write two short, natural, everyday French sentences (A1–A2, at most 8 words each) that \
          use it in the meaning \"{en}\", each with its English translation. Use the word in \
          different contexts, in the form shown where natural. Reply with only JSON: \
          {{\"examples\": [{{\"pl\": \"…\", \"en\": \"…\"}}, {{\"pl\": \"…\", \"en\": \"…\"}}]}}"
