@@ -3357,7 +3357,7 @@ mod integration {
         }
 
         fn look(&self, prompt: &str, mime: &str, image: &[u8]) -> impl std::future::Future<Output = error::Result<ai::Reply>> + Send {
-            assert!(prompt.contains("1. table (French: stół)") && mime == "image/jpeg" && !image.is_empty());
+            assert!(prompt.contains("1. table (French: table)") && mime == "image/jpeg" && !image.is_empty());
             self.looks.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             let mut replies = self.replies.lock().unwrap();
             let text = if replies.is_empty() { "no idea".to_string() } else { replies.remove(0) };
@@ -3384,22 +3384,22 @@ mod integration {
         let course = db::require_course_id(&mut conn, 1).unwrap();
         let thing = |pl: &str, en: &str, pos: &str| serde_json::json!({ "pl": pl, "en": en, "pos": pos });
         let things = vec![
-            thing("stół", "table", "n-m"),
-            thing("kot", "cat", "n-m"),
-            thing("krzesło", "chair", "n-n"),
-            thing("lampa", "lamp", "n-f"),
-            thing("okno", "window", "n-n"),
-            thing("zegar", "clock", "n-m"),
-            thing("kubek", "mug", "n-m"),
+            thing("table", "table", "n-f"),
+            thing("chat", "cat", "n-m"),
+            thing("chaise", "chair", "n-f"),
+            thing("lampe", "lamp", "n-f"),
+            thing("fenêtre", "window", "n-f"),
+            thing("horloge", "clock", "n-f"),
+            thing("tasse", "mug", "n-f"),
         ];
-        let under = serde_json::json!({ "pl": "Le chat est sous la table.", "en": "The cat is under the table.", "subject": "kot",
-            "preposition": "sous", "object": "stół", "phrase": "sous la table", "wrong": ["sur la table", "près de la table"] });
-        let above = serde_json::json!({ "pl": "La lampe est au-dessus de la table.", "en": "The lamp is above the table.", "subject": "lampa",
-            "preposition": "au-dessus de", "object": "stół", "phrase": "au-dessus de la table", "wrong": ["sous la table"] });
-        let on = serde_json::json!({ "pl": "La tasse est sur la table.", "en": "The mug is on the table.", "subject": "kubek",
-            "preposition": "sur", "object": "stół", "phrase": "sur la table", "wrong": ["sous la table"] });
+        let under = serde_json::json!({ "pl": "Le chat est sous la table.", "en": "The cat is under the table.", "subject": "chat",
+            "preposition": "sous", "object": "table", "phrase": "sous la table", "wrong": ["sur la table", "près de la table"] });
+        let above = serde_json::json!({ "pl": "La lampe est au-dessus de la table.", "en": "The lamp is above the table.", "subject": "lampe",
+            "preposition": "au-dessus de", "object": "table", "phrase": "au-dessus de la table", "wrong": ["sous la table"] });
+        let on = serde_json::json!({ "pl": "La tasse est sur la table.", "en": "The mug is on the table.", "subject": "tasse",
+            "preposition": "sur", "object": "table", "phrase": "sur la table", "wrong": ["sous la table"] });
         let args = |things: &[serde_json::Value], statements: &[serde_json::Value]| serde_json::json!({
-            "title": "W kuchni", "scene": "A sunny kitchen in the morning", "complexity": "medium",
+            "title": "Dans la cuisine", "scene": "A sunny kitchen in the morning", "complexity": "medium",
             "things": things, "statements": statements, "course_id": course,
         });
 
@@ -3408,18 +3408,18 @@ mod integration {
         let few = tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things[..4], &[]));
         assert!(few["error"].as_str().unwrap().contains("6–10 things"), "{few}");
         let mut verb = things.clone();
-        verb[6] = thing("jeść", "to eat", "v");
+        verb[6] = thing("manger", "to eat", "v");
         let verb = tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&verb, &[]));
         assert!(verb["error"].as_str().unwrap().contains("not a thing you can point at"), "{verb}");
         let mut stray = under.clone();
-        stray["object"] = "pies".into();
+        stray["object"] = "chien".into();
         let stray = tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things, &[stray]));
         assert!(stray["error"].as_str().unwrap().contains("two of the scene's things"), "{stray}");
         let mut unseen = under.clone();
-        unseen["preposition"] = "za".into();
+        unseen["preposition"] = "autour de".into();
         assert!(tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things, &[unseen]))["error"].is_string());
         let mut misquoted = under.clone();
-        misquoted["phrase"] = "pod stół".into();
+        misquoted["phrase"] = "sous table".into();
         assert!(tutor::run_tool_for_test(&mut conn, "create_scene_lesson", args(&things, &[misquoted]))["error"].is_string());
         assert_eq!(t::lessons::table.count().get_result::<i64>(&mut conn).unwrap(), lessons_before);
 
@@ -3486,8 +3486,10 @@ mod integration {
             assert!(screens.contains(&format!("\"{}\"", exercise.kind)), "the screens know {}", exercise.kind);
             assert!(exercise.scene.as_ref().is_some_and(|c| c.image == card.image), "every card shows the scene");
         }
-        let find = plan.exercises.iter().find(|e| e.kind == "sceneFind" && e.pl == "stół").unwrap();
-        assert_eq!(find.prompt, "Où est stół ?");
+        let find = plan.exercises.iter().find(|e| e.kind == "sceneFind" && e.pl == "table").unwrap();
+        assert_eq!(find.prompt, "Où est la table ?");
+        let find_cat = plan.exercises.iter().find(|e| e.kind == "sceneFind" && e.pl == "chat").unwrap();
+        assert_eq!(find_cat.prompt, "Où est le chat ?");
         assert!(find.scene.as_ref().unwrap().spots.iter().all(|s| !s.lit), "nothing is pointed out when finding");
         let name = plan.exercises.iter().find(|e| e.kind == "sceneName").unwrap();
         assert_eq!(name.options.len(), 4);
@@ -3513,12 +3515,12 @@ mod integration {
         assert_eq!(explored.xp_gained, 0);
         let found = practice::submit_answer_in(conn, practice::SubmitAnswer {
             kind: "sceneFind".into(), item_kind: "word".into(), item_id: find.item_id.clone(), is_new: true,
-            expected: "stół".into(), given: "stół".into(), lesson_id: Some(lesson_id), ..Default::default()
+            expected: "table".into(), given: "table".into(), lesson_id: Some(lesson_id), ..Default::default()
         }).unwrap();
         assert!(found.correct && found.xp_gained == 8, "{found:?}");
         let missed = practice::submit_answer_in(conn, practice::SubmitAnswer {
             kind: "sceneFind".into(), item_kind: "word".into(), item_id: find.item_id.clone(),
-            expected: "stół".into(), given: "krzesło".into(), ..Default::default()
+            expected: "table".into(), given: "chaise".into(), ..Default::default()
         }).unwrap();
         assert!(!missed.correct && missed.xp_gained == 0);
         let said = practice::submit_answer_in(conn, practice::SubmitAnswer {

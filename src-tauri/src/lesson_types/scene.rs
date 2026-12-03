@@ -1,7 +1,7 @@
 //! Scenes: one illustrated scene full of things to find. Explore it (tap a
-//! thing to hear it), find a thing by its Polish name, name a thing that
-//! lights up, and — when the tutor wrote some — say where things are ("Kot
-//! jest pod stołem"). The things are the lesson's own words; the picture
+//! thing to hear it), find a thing by its French name, name a thing that
+//! lights up, and — when the tutor wrote some — say where things are ("Le chat
+//! est sous la table"). The things are the lesson's own words; the picture
 //! and where each thing is in it are made in the background (crate::scenes).
 //! Until it is ready, the words are practised as a plain word drill.
 
@@ -120,16 +120,49 @@ fn explore(drill: &Drill, card: &SceneCard) -> Exercise {
     }
 }
 
-/// "Où est l'horloge ?" — tap it in the picture.
+/// Adds `le`, `la`, `l'` or `les` to a bare French scene noun ("table" →
+/// "la table", "horloge" → "l'horloge", "clés" → "les clés"), leaving words
+/// that already carry an article untouched.
+fn with_definite_article(word: &str, pos: &str) -> String {
+    let trimmed = word.trim();
+    let lower = trimmed.to_lowercase();
+    if ["le ", "la ", "l'", "l’", "les ", "un ", "une ", "des "]
+        .iter()
+        .any(|p| lower.starts_with(p))
+    {
+        return trimmed.to_string();
+    }
+    if pos == "n-pl" {
+        return format!("les {trimmed}");
+    }
+    const H_ASPIRE: &[&str] = &[
+        "hache", "haie", "hamac", "hamburger", "hangar", "haricot", "harpe",
+        "haut-parleur", "hérisson", "hibou", "homard", "hublot",
+    ];
+    let elides = lower.chars().next().is_some_and(|c| {
+        "aàâeéèêëiîïoôœuùûüy".contains(c)
+            || (c == 'h' && !H_ASPIRE.iter().any(|h| lower == *h || lower.starts_with(&format!("{h} "))))
+    });
+    if elides {
+        format!("l'{trimmed}")
+    } else if pos == "n-f" {
+        format!("la {trimmed}")
+    } else {
+        format!("le {trimmed}")
+    }
+}
+
+/// "Où est la table ?" / "Où est l'horloge ?" — tap it in the picture.
 fn find(w: &WordRow, is_new: bool, card: &SceneCard) -> Exercise {
     let verb = if w.pos == "n-pl" { "sont" } else { "est" };
+    let noun = with_definite_article(&w.pl, &w.pos);
     Exercise {
         key: format!("w{}-find", w.id),
         kind: "sceneFind".into(),
         item_kind: "word".into(),
         item_id: w.id.to_string(),
         is_new,
-        prompt: format!("Où {verb} {} ?", w.pl),
+        prompt: format!("Où {verb} {noun} ?"),
         answer: w.pl.clone(),
         pl: w.pl.clone(),
         meaning: w.meaning.clone(),
