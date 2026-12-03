@@ -3487,7 +3487,7 @@ mod integration {
             assert!(exercise.scene.as_ref().is_some_and(|c| c.image == card.image), "every card shows the scene");
         }
         let find = plan.exercises.iter().find(|e| e.kind == "sceneFind" && e.pl == "stół").unwrap();
-        assert_eq!(find.prompt, "Gdzie jest stół?");
+        assert_eq!(find.prompt, "Où est stół ?");
         assert!(find.scene.as_ref().unwrap().spots.iter().all(|s| !s.lit), "nothing is pointed out when finding");
         let name = plan.exercises.iter().find(|e| e.kind == "sceneName").unwrap();
         assert_eq!(name.options.len(), 4);

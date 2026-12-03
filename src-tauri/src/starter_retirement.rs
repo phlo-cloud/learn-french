@@ -28,7 +28,7 @@ const LEGACY_COURSES: &[(&str, &str)] = &[
     ("health", "e0ea8d970505cde13856a322f37cb3129a59fd6d17d9673256a7381240242922"),
     ("time-nature", "e4cbcf0b4949f73b80fb323aa50bd46fd6e4e4047be521a238d418e7eeb4e5aa"),
     ("leisure", "2adf2169082039e2e0bb08e8189282504ed2a4d4b28e8a2ec53f335baf1b83e4"),
-    ("grammar-essentials", "fe74f3c0448e09c9af96bfbf1641e6e9d1ffc0392932201f88c2a6194ff6bffb"),
+    ("grammar-essentials", "095b444b871fd60997f0176bd1647b86b3eaac8f03b0ffac78beb5744b0a1a11"),
 ];
 
 /// Hash the complete editable definition, without database IDs or review state.
